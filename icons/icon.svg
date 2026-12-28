@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 120 120">
-<defs><linearGradient id="brass" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#ffe6b4"/><stop offset=".5" stop-color="#dab57a"/><stop offset="1" stop-color="#b38a51"/></linearGradient></defs>
-<g fill="url(#brass)"><path d="M6 15H80L60 34H49V84L30 68V34H16Z"/><path d="M89 15H114L104 34H90V69L71 85V43L56 54V44Z"/><path d="M14 64L60 103L106 64V77L60 116L14 77Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 240 240">
+<title>Tier One Commando</title>
+<g fill="#d6bc92">
+<path d="M26 129h54v16H26zm134 0h54v16h-54zM26 159h54v16H26zm134 0h54v16h-54z"/>
+<path fill-rule="evenodd" d="M108 97h24v93l-12 49-12-49zm10 10h4v81l-2 16-2-16z"/>
+<path d="M109 14c-5-9 2-12 11-12s16 3 11 12zm1 2h20l1 6h-22zm-2 8h24l1 7h-26zm-1 9h26l1 7h-28zm-1 9h28v7h-28zm0 9h28l-1 7h-26zm1 9h26l-1 7h-24zm2 9h22l-1 6h-20zm1 8h20l3 6h-26zm-4 8h28l2 2h16q4 0 4 4v3H84v-3q0-4 4-4h16z"/>
+</g></svg>
