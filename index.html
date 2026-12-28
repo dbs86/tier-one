@@ -16,6 +16,7 @@
 <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
+<meta name="application-version" content="TIER ONE · 1.0.1">
 
 
 
@@ -1577,6 +1578,20 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .yoga-stage .ring{background:#0a0d0cc9;border-radius:50%}
 #app .saga50 .trophy45{background-image:linear-gradient(90deg,#171911 20%,#171911 50%,#17191130 90%),url(reward-sail.webp)}
 
+</style><style>
+#app .medals,.sheet .medals{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 5px;padding:8px 10px;background:#0a0c0b;border-radius:8px}
+.medals svg.ribbon47{max-width:none;display:block;width:100%}
+#app .banner15,.sheet .banner15{border:1px solid var(--hair45);border-radius:14px;background:linear-gradient(90deg,#121512 27%,#121512cc 54%,transparent),url(evo5.webp) right 26% / 51% auto no-repeat,#121512;color:#faf8ee;padding:22px 16px;text-align:left}
+.banner15 h2{letter-spacing:-.04em;font-size:24px}
+#app .banner15 .tiny,.sheet .banner15 .tiny,.trial13 small{color:var(--accent-text)}
+#app .banner15 small,.sheet .banner15 small{color:#dddcd4;display:block;max-width:65%}
+.sheet .shelf15 button{background:var(--tint45);border:1px solid var(--hair45);color:var(--text)}
+.sheet .shelf15 button small{color:var(--accent-text)}
+.sheet .trial13 .mbar i{background:var(--accent-text)}
+.sheet .trial13 .mbar{background:var(--surface2)}
+.jewel15:after,.jewel15:before{display:none}
+.jewel15:has(.ribbon47){background:transparent;box-shadow:none}
+.jewel15 .ribbon47{max-width:220px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -6848,9 +6863,9 @@ function evoCard(clickable=true){
  <span class="mbar"><i style="width:${next?100*(level-levels[i])/(next-levels[i]):100}%"></i></span>
  <span class="small">${next?names[i+1]+" in "+(next-level)+" level"+(next-level===1?"":"s"):"Highest rank attained"}</span></${tag}>`
 }
-function vSaga(){return `${S.progWeek[R40]?btn40("review","Selection · 2027 review"):""}<h3 class="title41">Milestones</h3><div class="grid2 x17">${btn20("physic","Operator Physique")}${btn20("challenges","Monthly trials")}</div>
- <div class="eGrid">${[["Hall","Trophy hall","Trophies & records","Z"],["Chronicle","The Chronicle","Sunday report","O"],["Smith","Instructor","Next weights","T"],["Story","Training log","Your timeline","D"]].map(([k,t,x,r])=>`<button class="card eTool" data-a="vr${k}"><span aria-hidden="true">${fieldIcon(({Z:"cup",O:"week",T:"bar",D:"month"})[r])}</span><b>${t}</b><small>${x}</small></button>`).join("")}</div>
- <button class="banner15" data-a="vrLegends15"><div class="tiny">Lifetime records</div><h2>Hall of Legends</h2><small>Medals, milestones & strongest lifts ›</small></button>
+function vSaga(){return `${S.progWeek[R40]?btn40("review","Selection · 2027 review"):""}<h3 class="title41">Milestones</h3><div class="grid2 x17">${btn20("physic","Operator Physique")}${btn20("challenges","Monthly challenges")}</div>
+ <div class="eGrid">${[["Hall","Trophy hall","Trophies & records","Z"],["Chronicle","Weekly intel","Sunday report","O"],["Smith","Instructor","Next weights","T"],["Story","Training log","Your timeline","D"]].map(([k,t,x,r])=>`<button class="card eTool" data-a="vr${k}"><span aria-hidden="true">${fieldIcon(({Z:"cup",O:"week",T:"bar",D:"month"})[r])}</span><b>${t}</b><small>${x}</small></button>`).join("")}</div>
+ <button class="banner15" data-a="vrLegends15"><div class="tiny">Lifetime records</div><h2>Service record</h2><small>Ribbons, milestones & best lifts ›</small></button>
  ${trialCard13()}<div class="vbuttons">${vBtn("Compare","Compare sessions")}${vBtn("Raven","Briefing")}</div>${vHeat()}`}
 function vRunes(){
  const {i,names,kit,levels,sessions,weeks}=vRank();
@@ -6864,7 +6879,7 @@ function vRunes(){
 }
 function vHall(){
  const {weeks,sessions}=vRank(),recs=Object.values(allRecords()).sort((a,b)=>b.est-a.est);
- const goals=[["First raid",sessions.length,1,"workout"],["Iron will",sessions.length,10,"workouts"],["Steadfast",weeks,4,"active weeks"],["Shield wall",sessions.length,50,"workouts"],["New heights",sessions.filter(c=>c.prs?.length).length,1,"record session"],["Still waters",Object.keys(S.yoga).length,7,"yoga days"],["Command scholar",Math.max(0,...Object.values(BR().done||{}).map(x=>Object.keys(x||{}).length)),5,"puzzles in a day"],["Century",sessions.length,100,"workouts"]];
+ const goals=[["First session",sessions.length,1,"workout"],["Iron will",sessions.length,10,"workouts"],["Steadfast",weeks,4,"active weeks"],["Fifty sessions",sessions.length,50,"workouts"],["New heights",sessions.filter(c=>c.prs?.length).length,1,"record session"],["Still waters",Object.keys(S.yoga).length,7,"yoga days"],["Command scholar",Math.max(0,...Object.values(BR().done||{}).map(x=>Object.keys(x||{}).length)),5,"puzzles in a day"],["Century",sessions.length,100,"workouts"]];
  vPanel("Trophy hall",`${trialCard13()}<div class="tiny muted">${goals.filter(([,a,b])=>a>=b).length} / ${goals.length} trophies earned</div><div class="eGrid">${goals.map(([n,a,b,u],j)=>`<div class="card trophy ${a>=b?"won":""}"><span aria-hidden="true">${fieldIcon(a>=b?"cup":"lock")}</span><b>${n}</b><small>${a>=b?"Earned · "+b: a+" / "+b} ${u}</small></div>`).join("")}</div>
  <h3>Personal bests</h3><div class="small muted">Best logged set per lift by estimated one-rep max.</div><div>${recs.map(r=>`<div class="eRow"><div><b>${esc(r.name)}</b><small>${r.t?fmtDate(r.t):"Logged set"}</small></div><b>${r.w} kg × ${r.r}</b></div>`).join("")||"Complete a weighted set to start your records."}</div>`)
 }
@@ -6875,7 +6890,7 @@ function vEye(offset=0){
  return {days,cs,food,sleep,vol:cs.reduce((a,c)=>a+(+c.volume||0),0),sets:cs.reduce((a,c)=>a+(+c.sets||0),0)}
  }
  const a=stats(start),b=stats(shiftDay(start,-7)),mean=l=>(l.reduce((x,y)=>x+y,0)/l.length).toFixed(1),T=targets();
- vPanel("The Chronicle",`<div class="row between"><button class="icon-btn" data-a="vrEye" data-i="${offset-1}" aria-label="Previous week">‹</button><b>${fmtDate(start)} – ${fmtDate(a.days.at(-1))}</b><button class="icon-btn" data-a="vrEye" data-i="${offset+1}" aria-label="Next week" ${offset>=0?"disabled":""}>›</button></div>
+ vPanel("Weekly intel",`<div class="row between"><button class="icon-btn" data-a="vrEye" data-i="${offset-1}" aria-label="Previous week">‹</button><b>${fmtDate(start)} – ${fmtDate(a.days.at(-1))}</b><button class="icon-btn" data-a="vrEye" data-i="${offset+1}" aria-label="Next week" ${offset>=0?"disabled":""}>›</button></div>
  ${chronicle14(a,b)}<div class="card"><div class="tiny muted">Training · ${offset||sunday14()===0?"Full week":"Week so far"}</div><h2>${a.cs.length} workouts · ${a.sets} sets</h2><p>${Math.round(a.vol).toLocaleString("en-GB")} kg lifted${b.vol&&offset?" · "+fmtSigned((a.vol/b.vol-1)*100,0)+"% vs previous week":""}</p><div class="eDays">${a.days.map((k,i)=>`<b class="${a.cs.some(c=>todayKey(toDate(c.date))===k)?"hit":""}">${"MTWTFSS"[i]}</b>`).join("")}</div></div>
  <div class="card"><div class="tiny muted">Nutrition · ${a.food.length} days logged</div><h3>${a.food.length?Math.round(mean(a.food.map(f=>f.kcal)))+" kcal · "+Math.round(mean(a.food.map(f=>f.p)))+" g protein per logged day":"No meals logged"}</h3>${a.food.length?a.food.filter(f=>f.p>=T.p).length+" days reached your current protein target of "+T.p+" g. Partial days count.":""}</div>
  <div class="card"><div class="tiny muted">Recovery · ${a.sleep.length} nights logged</div><h3>${a.sleep.length?mean(a.sleep)+" h average sleep":"No sleep logged"}</h3>${a.sleep.length&&b.sleep.length?fmtSigned(mean(a.sleep)-mean(b.sleep),1)+" h vs previous week":""}</div>`+vBtn("Coach","Debrief"),true)
@@ -7250,7 +7265,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · 6.5.1</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.1</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7337,12 +7352,10 @@ function command20(){
 }
 const trials20=[
  ["Patrol","Log your step goal on 12 days","raven"],
- ["The Anvil","Complete 10 training days","anvil"],
- ["Golden Sail","Meet your protein goal on 16 days","sail"]
+ ["Field training","Complete 10 training days","anvil"],
+ ["Fuel standard","Meet your protein goal on 16 days","sail"]
 ];
-function badge20(i){
- return `<svg width="48" height="55" viewBox="0 0 60 68" aria-hidden="true"><path fill="var(--accent)" d="M8 1H24L31 20L37 1H52L41 30H19Z"/><path fill="var(--surface2)" stroke="currentColor" stroke-width="3" d="M30 14L54 27V52L30 65L6 52V27Z"/><path fill="none" stroke="currentColor" stroke-width="3" d="${["M13 29L30 50L47 29L30 38ZM30 38V24","M16 28H44V35H16ZM30 35V52M21 52H39","M14 45H47L41 52H21ZM30 44V23L43 40H19L30 23"][i]}"/></svg>`
-}
+function badge20(i){return '<span style="width:62px;display:inline-block">'+medal13([3,0,2][i],true)+'</span>'}
 function challenge20(){
  const k=todayKey(),month=k.slice(0,7),all=VP().events20||{},round=all[month]||{};
  const days=Array.from({length:+k.slice(8)},(_,i)=>month+"-"+pad(i+1));
@@ -7352,38 +7365,19 @@ function challenge20(){
  return `<div class="card"><div class="bar20" style="color:${e?.win?"#eab966":"var(--accent-text)"}">${badge20(i)}<h3>${name}</h3>${e?.win?"Earned":e?count+" / "+n:btn20("join","Join",i)}</div><p>${desc}${e&&i!==1?" · "+e.goal+(i===0?" steps":" g"):""}</p>${e?`<progress max="${n}" value="${count}"></progress>`:""}</div>`
  }).join("");
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
- panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
+ panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=46;
+const build20=47;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE 6.5.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
- ${box17("6.5 · Field edition","New T1 insignia, operator portraits, illustrated Daily Yoga and redesigned training records and coaching reviews.")}
- ${box17("6.4 · Training check","In Settings, check offline files and storage, then try Vanguard in a temporary practice profile. Exit to return to your own programme.")}
- ${box17("6.3 · Overwatch","Tap the headset for lifting targets and Day One trends. Coach guides the next set. Review your physique and weekly nutrition or open the Trophy hall in Progress.")}
- ${box17("6.2 · Training portraits","Workout titles use the display type. Airfield now pairs each Selection session with its own training portrait in the Home and Training.")}
- ${box17("6.1 · Day One","Open Progress to record your 28 December baseline. Compare your measurements and week-one lifts at four milestones. Confirm your backup after saving it in Files.")}
- ${box17("6.0 · Adaptive coaching","Tap Start workout in Selection for an optional check-in. Set increments and record technique in Coach. Find weekly, nutrition and four-week reviews in Progress. Calculations stay on this device.")}
- ${box17("5.0 · TIER ONE","A redesigned Home, lighter navigation, a daily nutrition dial and seven days of training at a glance in Progress. Your programmes and logs stay on this device.")}
- ${box17("4.1 · Training","Find Task Force alongside your other plans in the programme library. Training, nutrition, recovery and progress have new layouts.")}
- ${box17("4.0 · Selection","52 weeks from 28 December 2026. Open Training to choose Selection or continue your current programme. Explore the library, compare plans and try standalone workouts.")}
- ${box17("3.1.5 · Operator Evolution","Tap an unlocked portrait to open it. Tap × to return.")}
- ${box17("3.1.4 · Operator portraits","Open an unlocked rank in Operator Evolution to view the full photo. The Home crest and greeting now sit lower.")}
- ${box17("3.1.3 · Home","The headset and settings icons now sit directly on the artwork.")}
- ${box17("3.1.2 · Home","Food, Scan and Fasting now share one row. Log food and water in Nutrition, and weight in Progress.")}
- ${box17("3.1.1 · Home","A single steel divider separates shortcuts from daily stats.")}
- ${box17("3.1 · Across the environments","New artwork for each hall, a cleaner home screen and matching controls throughout TIER ONE.")}
- ${box17("3.0 · The Home","A cinematic home screen, full-width workout button, live timer dial and new navigation.")}
- ${box17("2.1.1 · Home","The greeting now uses Operator lettering. The same wing insignia appear throughout TIER ONE.")}
- ${box17("2.1 · Overwatch","Tap the headset for commands or your daily briefing. Review entries before saving. Tap Overwatch during training to log a set. AI chat requires a private server.")}
- ${box17("2.0 · The Home","<p>Updated Home controls. Fixed workout history across cycles, quick set entries after app switching and shortcuts to today’s diary and check-in. Log sets one-handed, resume rests, track physique goals, check daily objectives in the Raven and earn three portraits in Selection.</p><p>New backup checks and weekly reminders. Keep the app open during an update. Active sessions can be resumed.</p>")}
- ${box17("1.7 · Task Force","<p>Five-day programme, Campaign, Intelligence, the Armoury, Raid mode, Overwatch, Banquet and live workout cues.</p>")}
- ${box17("1.6 · Environments","<p>Four themes with personalised artwork, weather effects and improved mobile controls.</p>")}`)
+ ${box17("v1.0.1 · Service record","Six service ribbons recognise training and nutrition milestones. Updated Progress, coaching reviews, operator portraits and Daily Yoga.")}
+ ${box17("v1.0.0 · Initial release","TIER ONE launched with the 52-week Selection programme, nutrition tracking, recovery, progress reports and Overwatch.")}`)
 }
 async function vUpdates(manual=false){
  if(location.protocol==="file:"){if(manual)toast("Use TIER ONE online to check");return}
@@ -7394,7 +7388,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE 6.5.1 is current")
+ }else if(manual)toast("TIER ONE v1.0.1 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7704,24 +7698,24 @@ function trials13(){
  for(const c of cs){const m=todayKey(toDate(c.date)).slice(0,7);months[m]=(months[m]||0)+1;weeks.add(todayKey(weekStart(toDate(c.date))))}
  for(const e of FD().entries)if(e.kcal>0)days.add(e.date);
  function streak(s,step){let n=0,max=0,last;for(const k of [...s].sort()){n=last&&shiftDay(last,step)===k?n+1:1;max=Math.max(max,n);last=k}return max}
- return [["The Iron Oath","workouts in one calendar month",Math.max(0,...Object.values(months)),12,"M20 12L32 7L44 12V29Q44 43 32 50Q20 43 20 29ZM32 15V40M26 22L32 16L38 22"],
- ["Heavy Lifter","record lifts across completed workouts",cs.reduce((n,c)=>n+(c.prs?.length||0),0),5,"M14 14H50L46 28H35V48H29V28H18ZM25 19H39"],
- ["Discipline","consecutive days with calories logged",streak(days,1),14,"M10 30Q32 5 54 30Q32 55 10 30ZM32 20L40 30L32 40L24 30Z"],
- ["The Long Winter","consecutive weeks with a workout",streak(weeks,7),12,"M32 9V51M14 20L50 40M14 40L50 20M25 14L32 21L39 14M25 46L32 39L39 46"],
- ["Heavy Duty","kg lifted across completed workouts",Math.floor(cs.reduce((s,c)=>s+(+c.volume||0),0)),100000,"M17 12L46 48M47 12L18 48M17 12L8 26L26 23M47 12L56 26L38 23"],
- ["Road to Campaign","completed workouts",cs.length,100,"M14 48V25L32 10L50 25V48M23 48V29L32 21L41 29V48M10 48H54"]]
+ return [["Operational tempo","workouts in one calendar month",Math.max(0,...Object.values(months)),12],
+ ["Strength standard","record lifts across completed workouts",cs.reduce((n,c)=>n+(c.prs?.length||0),0),5],
+ ["Discipline","consecutive days with calories logged",streak(days,1),14],
+ ["Sustained effort","consecutive weeks with a workout",streak(weeks,7),12],
+ ["Load bearing","kg lifted across completed workouts",Math.floor(cs.reduce((s,c)=>s+(+c.volume||0),0)),100000],
+ ["Century","completed workouts",cs.length,100]]
 }
 function medal13(j,on){
- const colour=["#a6dafa","#ffc974","#96dfd2","#b1cbff","#ffac79","#ffdb8c"][j];
- return `<svg class="medal13" viewBox="0 0 76 84" aria-hidden="true" style="color:${on?colour:"#647b92"}"><path d="M14 2H30L45 24L31 30Z M62 2H46L31 24L45 30Z" fill="currentColor" opacity=".5"/><g transform="translate(6 20)" stroke="currentColor" fill="#091b2e"><path stroke-width="2" d="M32 0L54 8L63 30L54 52L32 61L10 52L1 30L10 8Z"/><circle cx="32" cy="30" r="26" stroke-dasharray="2 3"/><path d="${trials13Paths[j]}" fill="none" stroke-width="2.5" stroke-linejoin="round"/></g></svg>`
+ const [base,stripe,edge]=[["#54634b","#d7b77a","#272e28"],["#743d31","#e0c49b","#302722"],["#355253","#add9ce","#202f2e"],["#384858","#bdc2c7","#252d36"],["#806039","#e2c084","#392f24"],["#282c2b","#f3d28b","#894333"]][j];
+ const device=["M43 24L50 19L57 24M43 30L50 25L57 30","M39 25H61M42 20V30M46 18V32M54 18V32M58 20V30","M42 25L48 31L58 19","M42 25H46L49 19L52 31L55 25H59","M42 31L48 19L52 26L55 22L60 31Z","M50 16L53 22L60 23L55 28L56 35L50 31L44 35L45 28L40 23L47 22Z"][j];
+ return `<svg class="medal13 ribbon47" viewBox="0 0 100 50" aria-hidden="true" opacity="${on?1:.67}"><rect x="1" y="5" width="98" height="40" rx="3" fill="${base}" stroke="${on?"#eccd93":"#828379"}"/><path stroke="${edge}" stroke-width="10" d="M12 6V44M88 6V44"/><path stroke="${stripe}" stroke-width="${j%2?7:4}" d="M22 6V44M78 6V44M${j%2?32:8} 6V44M${j%2?68:92} 6V44"/><path stroke="#fff" opacity=".12" d="${Array.from({length:47},(_,i)=>"M"+(4+i*2)+" 6v38").join("")}"/><path d="M2 7H98" stroke="#fff6" stroke-width="2"/><path d="M2 43H98" stroke="#0006" stroke-width="3"/><path stroke="${on?"#ffe3a5":"#e2dfcf"}" d="${device}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`
 }
-const trials13Paths=[];
 function trialCard13(){
  const a=trials13(),n=a.filter(x=>x[2]>=x[3]).length;
- return `<button class="card medalCard" data-a="pxTrials"><div class="row between"><h3>The Trials</h3><span class="pill acc">${n} / 6 earned ›</span></div><div class="medals">${a.map((x,i)=>{trials13Paths[i]=x[4];return medal13(i,x[2]>=x[3])}).join("")}</div></button>`
+ return `<button class="card medalCard" data-a="pxTrials"><div class="row between"><h3>Service ribbons</h3><span class="pill acc">${n} / 6 earned ›</span></div><div class="medals">${a.map((x,i)=>{return medal13(i,x[2]>=x[3])}).join("")}</div></button>`
 }
 function openTrials13(){
- pxPanel("The Trials",`<div class="small muted">Medals reflect your saved history. Streaks use your best run. Training weeks start on Monday.</div>${trials13().map(([name,u,n,goal,path],j)=>{trials13Paths[j]=path;return `<div class="card trial13">${medal13(j,n>=goal)}<div><h3>${name}</h3><small>${u}</small><div class="mbar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><div class="small">${n>=goal?"Earned · ":""}${n.toLocaleString("en-GB")} / ${goal.toLocaleString("en-GB")}</div></div></div>`}).join("")}`)
+ pxPanel("Service ribbons",`<div class="small muted">Ribbons reflect your saved history. Streaks use your best run. Training weeks start on Monday.</div>${trials13().map(([name,u,n,goal],j)=>{return `<div class="card trial13">${medal13(j,n>=goal)}<div><h3>${name}</h3><small>${u}</small><div class="mbar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><div class="small">${n>=goal?"Earned · ":""}${n.toLocaleString("en-GB")} / ${goal.toLocaleString("en-GB")}</div></div></div>`}).join("")}`)
 }
 function bodyAct13(a,d){
  const i=+d.i;
@@ -8065,14 +8059,14 @@ function paint15(){
  const sec=elapsed15(),str=mmss(sec);if(t.textContent===str)return;
  t.textContent=str;const e=$("#energy15");if(e)e.textContent=energy15(sec,+e.dataset.kg)
 }
-function awards15(){return trials13().map((x,j)=>{trials13Paths[j]=x[4];return x[2]>=x[3]})}
+function awards15(){return trials13().map((x,j)=>{return x[2]>=x[3]})}
 function show15(list){
  if(!list.length)return;
  const panel=document.createElement("dialog");panel.className="prize15";panel.setAttribute("aria-label","Achievements");document.body.append(panel);
  let i=0;
  function reveal(){
  const {rank,j}=list[i],isRank=rank!=null,a=isRank?vRank():trials13()[j];
- panel.innerHTML=`<div class="reveal15"><div class="tiny">${isRank?"Rank unlocked":"Medal earned"}</div>
+ panel.innerHTML=`<div class="reveal15"><div class="tiny">${isRank?"Rank unlocked":"Ribbon awarded"}</div>
  <div class="jewel15">${isRank?`<img alt="" src="${evoPic(rank)}">`:medal13(j,true)}</div>
  <h2>${isRank?a.names[rank]:a[0]}</h2><p>${isRank?"Level "+a.level+" · "+a.kit[rank]:a[3].toLocaleString("en-GB")+" "+a[1]}</p>
  <button class="btn block">${i+1<list.length?"Next · "+(i+1)+" / "+list.length:"Continue"}</button></div>`;
@@ -8090,10 +8084,10 @@ function legends15(){
  const xs=byMetric13(k);if(xs.length<2)return "";
  const unit=j===0?(S.unit==="lb"?" lb":" kg"):j===1?" pts":" cm",first=xs[0],end=xs.at(-1);
  return `<div class="vrow"><span>${k}<small>${first.v.toFixed(1)} → ${end.v.toFixed(1)}</small></span><b>${fmtSigned(end.v-first.v,1)}${unit}</b></div>`}).join("");
- vPanel("Hall of Legends",`<div class="banner15"><div class="tiny">${VP().ranks===false?"Lifetime":names[i]+" · Level "+level}</div><h2>${cs.reduce((s,x)=>s+(+x.volume||0),0).toLocaleString("en-GB",{maximumFractionDigits:0})} kg</h2><small>${plural(cs.length,"workout")} · Best streak of ${plural(best,"day")}</small></div>
+ vPanel("Service record",`<div class="banner15"><div class="tiny">${VP().ranks===false?"Lifetime":names[i]+" · Level "+level}</div><h2>${cs.reduce((s,x)=>s+(+x.volume||0),0).toLocaleString("en-GB",{maximumFractionDigits:0})} kg</h2><small>${plural(cs.length,"workout")} · Best streak of ${plural(best,"day")}</small></div>
  <div class="card"><h3>Greatest sessions</h3>${peak?`<div class="vrow"><span>Most lifted<small>${fmtDate(peak.date)}</small></span><b>${Math.round(peak.volume).toLocaleString("en-GB")} kg</b></div>`:"<p>Finish a session with logged sets to start your history.</p>"}
  <div class="vrow">Longest training streak<b>${plural(all[3][2],"week")}</b></div><div class="vrow">Best nutrition streak<b>${plural(all[2][2],"day")}</b></div></div>
- <div class="card"><h3>Medals · ${earned.filter(Boolean).length} / 6</h3><div class="shelf15">${all.map((x,j)=>`<button data-a="${earned[j]?"vrReplay15":"pxTrials"}" data-i="${j}">${medal13(j,earned[j])}<span>${x[0]}</span><small>${earned[j]?"Replay":"Locked"}</small></button>`).join("")}</div></div>
+ <div class="card"><h3>Ribbons · ${earned.filter(Boolean).length} / 6</h3><div class="shelf15">${all.map((x,j)=>`<button data-a="${earned[j]?"vrReplay15":"pxTrials"}" data-i="${j}">${medal13(j,earned[j])}<span>${x[0]}</span><small>${earned[j]?"Replay":"Locked"}</small></button>`).join("")}</div></div>
  <div class="card"><h3>Strongest lifts</h3><small>Ranked by estimated one-rep max</small>${records.slice(0,5).map(r=>`<div class="vrow"><span>${esc(r.name)}</span><b>${r.w} kg × ${r.r}</b></div>`).join("")||"<p>Log a weighted set to record your first lift.</p>"}${vBtn("Hall","All records & trophies")}</div>
  <div class="card"><h3>Transformation</h3><small>First to latest measurement</small>${journey||"<p>Add two readings for a measurement to see your change.</p>"}${vBtn("Story","Open timeline")}</div>`,true)
 }
