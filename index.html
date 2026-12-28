@@ -16,7 +16,8 @@
 <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
-<meta name="application-version" content="TIER ONE · 1.0.2">
+
+<meta name="application-version" content="TIER ONE · 1.0.3">
 
 
 
@@ -1600,6 +1601,11 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #dawn20 b{font:600 clamp(16px,5vw,25px) Inter;letter-spacing:.36em;padding-left:.36em;color:#d6bc92;animation-delay:.25s}
 #app .hall3 .hHero .hCrest img.brand211{height:min(6.8cqh,52px)!important}
 .welcome50 img[src="axes.webp"]{width:42px;height:48px;object-fit:contain}
+</style><style>
+#dawn20 .metal20{width:min(55vw,238px);aspect-ratio:1.25}
+#app .hall3 .hHero .hCrest img.brand211{width:auto!important;height:min(7cqh,55px)!important;max-height:100%}
+#app .wrap .top img.brand211{width:46px!important;height:37px!important;max-width:100%}
+.welcome50 img[src="axes.webp"]{width:54px;height:44px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -7273,7 +7279,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.2</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.3</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7375,15 +7381,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=48;
+const build20=49;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.2</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.3</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.0.3 · Embroidered patch","The embroidered Commando patch now appears across TIER ONE, including the app icon and workout cards.")}
  ${box17("v1.0.2 · Commando","New dagger insignia on the home screen, app icon, opening screen and workout cards.")}
  ${box17("v1.0.1 · Service record","Six service ribbons recognise training and nutrition milestones. Updated Progress, coaching reviews, operator portraits and Daily Yoga.")}
  ${box17("v1.0.0 · Initial release","TIER ONE launched with the 52-week Selection programme, nutrition tracking, recovery, progress reports and Overwatch.")}`)
@@ -7397,7 +7404,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.0.2 is current")
+ }else if(manual)toast("TIER ONE v1.0.3 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7874,7 +7881,7 @@ function flush14(){
  const k=todayKey();return vStore("readwrite",s=>{s.put(backupData(),k);const r=s.getAllKeys();r.onsuccess=()=>r.result.filter(d=>d!=="Before restore").slice(0,-7).forEach(d=>s.delete(d))}).then(()=>vQueue.failed=false).catch(()=>{vQueue.failed=true})
 }
 
-const markSource15="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"800\" viewBox=\"0 0 240 240\">\n<title>Tier One Commando</title>\n<g fill=\"#d6bc92\">\n<path d=\"M26 129h54v16H26zm134 0h54v16h-54zM26 159h54v16H26zm134 0h54v16h-54z\"/>\n<path fill-rule=\"evenodd\" d=\"M108 97h24v93l-12 49-12-49zm10 10h4v81l-2 16-2-16z\"/>\n<path d=\"M109 14c-5-9 2-12 11-12s16 3 11 12zm1 2h20l1 6h-22zm-2 8h24l1 7h-26zm-1 9h26l1 7h-28zm-1 9h28v7h-28zm0 9h28l-1 7h-26zm1 9h26l-1 7h-24zm2 9h22l-1 6h-20zm1 8h20l3 6h-26zm-4 8h28l2 2h16q4 0 4 4v3H84v-3q0-4 4-4h16z\"/>\n</g></svg>\n";
+const markSource15="axes.webp";
 function move15(n){
  const tests=[
  [/seated calf/i,"Seated calf raise"],[/seated (db |dumbbell )?(shoulder |overhead )?press/i,"Seated press"],[/seated dumbbell curl/i,"Seated curl"],
@@ -8117,7 +8124,7 @@ async function makeShareFile(s){
  const g=x.createLinearGradient(525,0,1080,0);g.addColorStop(0,"#102e45");g.addColorStop(1,"#09233b22");x.fillStyle=g;x.fillRect(525,0,555,560);
  const fade=x.createLinearGradient(0,120,0,555);fade.addColorStop(0,"#0a203000");fade.addColorStop(1,"#071c2b");x.fillStyle=fade;x.fillRect(0,120,1080,445)
  }catch{}
- try{const mark=new Image();mark.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markSource15);await mark.decode();x.drawImage(mark,64,48,104,104)}catch{paint("TIER ONE",130,68)}
+ try{const mark=new Image();mark.src=markSource15;await mark.decode();x.drawImage(mark,64,48,130,104)}catch{paint("TIER ONE",130,68)}
  paint(s.date.toUpperCase(),243,30,ice);paint(s.title,350,84);paint(s.workout15||s.eyebrow,416,34,ash);
  x.fillStyle="#071c2b";x.fillRect(0,550,1080,800);
  s.stats.slice(0,4).forEach((item,i)=>{const X=72+i%2*490,Y=490+Math.floor(i/2)*186;x.fillStyle="#123249";x.beginPath();x.roundRect(X,Y,446,162,24);x.fill();
