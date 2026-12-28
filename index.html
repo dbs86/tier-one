@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.2.7">
+<meta name="application-version" content="TIER ONE · 1.2.8">
 
 
 
@@ -1788,6 +1788,56 @@ html[data-operator="0"] #app .vrportrait[style*="day62-0.webp"] .atmos:after{dis
  .sheet .seg.meal61{grid-template-columns:repeat(3,minmax(0,1fr))}
  #app .controls50 .vbuttons .btn{white-space:normal;height:auto;min-height:44px;line-height:1.25;padding:5px 3px}
 }
+</style><style>#app .fold62{border-top:1px solid var(--hair45);margin:0}
+#app .fold62>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:10px 3px;text-align:left}
+#app .fold62>summary:before,#app .fold62>summary:after{content:none}
+#app .fold62>summary strong{display:block;font:600 22px/1 Teko;letter-spacing:.035em;text-transform:uppercase}
+#app .fold62>summary small,.rail62 small{display:block;color:var(--muted);font:400 13px/1.3 Inter,sans-serif;margin-top:4px}
+#app .fold62>summary svg{color:var(--accent-text)}
+#app .fold62[open]>summary svg{transform:rotate(90deg)}
+#app .fold62>.stack{padding-bottom:14px}
+#app .fold62+.fold62{margin-top:-8px}
+#app .fast62{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:6px}
+#app .fast62 .btn{min-height:46px;padding:0 3px;font-size:clamp(12px,3.3vw,15px);white-space:normal;gap:4px}
+#app .repeat62{display:flex;gap:7px;justify-content:center;align-items:center;width:100%;min-height:44px;background:var(--accent);color:var(--accent-ink);font:650 14px Inter;border-radius:9px;margin:10px 0}
+#app .recent62{min-width:0}
+#app .rail62{display:flex;gap:7px;overflow:auto;padding:8px 0 2px;scroll-snap-type:x proximity}
+#app .rail62 button{flex:0 0 46%;min-width:0;display:block;background:var(--metal53);border:1px solid var(--hair45);border-radius:10px;padding:11px;text-align:left;scroll-snap-align:start}
+#app .rail62 b{display:block;font-size:14px;color:var(--accent-text)}
+#app .rail62 small{font-size:12px}
+.toast.undo62{pointer-events:auto;display:flex;align-items:center;padding:0 6px 0 16px;gap:12px;white-space:nowrap}
+.toast.undo62 button{padding:0 12px;min-height:44px;font-weight:700;text-decoration:underline;color:inherit}
+#app .check62{display:grid;grid-template-columns:minmax(85px,1fr) 2.2fr;gap:8px;align-items:center;padding:7px 0}
+#app .check62+.check62{border-top:1px solid var(--line)}
+#app .check62 .dots5{gap:4px}
+#app .check62 .dots5 button{height:40px;border-radius:7px}
+#app .check62 b{font-size:14px}
+#app .check62 .tiny{font-size:10px;letter-spacing:0;text-transform:none}
+#app .check62 button.on{box-shadow:inset 0 0 0 1px var(--accent-text)}
+#app .daily62 h3{margin:0}
+#app .daily62 .sleeprow{margin:10px 0 6px}
+#app .daily62 .sbig{min-height:0;padding:9px}
+#app .quickWeight62{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0}
+#app .quickWeight62 button{min-height:44px;flex:1;background:var(--surface2);border-radius:9px;font-weight:600;font-size:14px}
+#app .quickWeight62 button:first-child{background:var(--accent);color:var(--accent-ink)}
+#app .settings50>.btn[data-a=vrUpdates]{width:100%;font-size:14px}
+#app .wrap .stack .card.meal50{padding:8px 0!important;border-left:0;border-radius:0}
+#app .stack>.meal50+.meal50{margin-top:-12px}
+#app .meal50 h3{font-size:19px!important}
+#app .meal50 .small{font-size:12px}
+#app .meal50 button.mini{width:43px;height:43px}
+#app .meal50 button.copyMeal62{width:auto;padding:0 10px;font-size:12px;border-radius:9px}
+#app .meal50 .row>div:first-child{min-width:0}
+#app .meal50 .row>div:last-child{flex:none}
+.sheet .minutes62{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sheet .minutes62 button{height:42px;background:var(--surface2);border-radius:8px;font-size:13px}
+.sheet .minutes62 button.on{background:var(--accent);color:var(--accent-ink)}
+.sheet .options62 summary{padding:10px 0;color:var(--accent-text);font-size:14px}
+#app .setrow.isdone .tick.on{background:var(--sage-soft);border:1px solid var(--sage);color:var(--sage)}
+#app .setrow.cur .tick:not(.on){background:transparent;border:1px solid var(--accent-text);color:var(--accent-text)}
+#app .setrow.cur .tick:not(.on) svg{opacity:.65}
+#app .repeat62{background:var(--surface2);color:var(--accent-text);border:1px solid var(--hair45)}
+#app .rail62 .portion62{font-size:12px;color:var(--text);margin-top:5px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3184,12 +3234,15 @@ function vTrain(){
      return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${operatorPhoto(portrait62(p,d))}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
    </div>
    ${p.id===R40?"":`<button class="btn ghost" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Selection</button>`}
-   <h3 class="title41">Training tools</h3>
-   <div class="tools41">${vBtn("Search","Exercises")}${vBtn("Smith","Instructor")}${bt17("arm","The Armoury")}${vBtn("Forge14","Training insights")}</div>
+${fold62("tools","Training tools","Exercises, equipment & quick workouts",`   <div class="tools41">${vBtn("Search","Exercises")}${vBtn("Smith","Instructor")}${bt17("arm","The Armoury")}${vBtn("Forge14","Training insights")}</div>
    ${paused40(p)?"":btn40("pause","Pause programme")}
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="random"><span class="bico">⚄</span><div style="flex:1;min-width:0"><div style="font-weight:700">Quick workout</div><div class="small muted">Make me a workout now: push, pull, legs and more</div></div><span class="muted">${ic("chev",18)}</span></button>
-   ${spTrainCard(p,w)}
-   <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="brain"><span class="bico">✎</span><div style="flex:1;min-width:0"><div style="font-weight:700">Mindset</div><div class="small muted">${bCount()}/${GAMES.length} puzzles today${bStreak()?` · ${bStreak()}-day streak`:""}</div></div><span class="muted">${ic("chev",18)}</span></button>
+   ${spTrainCard(p,w)}`)}
+
+
+
+
+
   </div>`;
 }
 
@@ -3273,7 +3326,7 @@ function exBlock(p,w,day,e,ei,g){
    ${bwHint?`<div class="small muted" style="margin-top:6px">${esc(bwHint)}</div>`:""}
    ${kg?`<div class="colhead"><span>Set</span><span>Last</span><span>kg</span><span>Reps</span><span></span></div>`:bw?`<div class="colhead one"><span>Set</span><span>Last</span><span>Reps</span><span></span></div>`:`<div class="colhead zero"><span>Set</span><span>Last</span><span>Target</span><span></span></div>`}
    ${U.mode==="battle"?`<div class="tiny muted" style="margin-top:12px">${kg?"Weight (kg) · Reps":bw?"Reps":"Target"} · Tap ✓ to log</div>`:""}
-   ${rows}
+   ${rows}${repeatSet62(en,e,curIdx)}
    ${kg||bw?`<div class="rpe"><span class="tiny muted">RPE</span>${[6,7,8,9,10].map(n=>`<button class="${String(en.rpe)===String(n)?"on":""}" data-a="rpe" data-ex="${esc(e.n)}" data-n="${n}">${n}</button>`).join("")}</div>${feedback60(e.n,en,kg)}`:""}`;
 }
 
@@ -3558,12 +3611,56 @@ function ready54(){
  <button class="btn block" data-a="enter54">Enter TIER ONE</button>${button61("edit","Record Day One measurements")}${btn20("go","Fitness tests","tests")}`,true)
 }
 
+const expanded62=new Set();
+function fold62(id,title,hint,content){
+ return `<details class="fold62" data-fold="${id}" ${expanded62.has(id)?"open":""}><summary><span><strong>${title}</strong><small>${hint}</small></span>${ic("chev",17)}</summary><div class="stack">${content}</div></details>`
+}
+document.addEventListener("toggle",e=>{
+ const el=e.target,k=el.dataset?.fold;
+ if(k&&el.isConnected)el.open?expanded62.add(k):expanded62.delete(k)
+},true);
+function repeatSet62(en,e,i){
+ const a=en.sets[i-1],b=en.sets[i],kg=e.u==="kg";
+ if(i<1||!a?.done||!(+a.r>0)||(!(kg||e.u==="bw"))||(kg&&!(+a.w>0))||b?.done||b?.w||b?.r||["rough","pain"].includes(en.form60))return "";
+ return `<button class="repeat62" data-a="same62" data-i="${i}" data-ex="${esc(e.n)}">${ic("check",16)} Repeat for set ${i+1} · ${kg?+a.w+" kg × ":""}${+a.r} reps</button>`
+}
+function same62(d,el){
+ const i=+d.i,n=d.ex,p=P(),en=getLog(p.id,W(p),U.day,n),prev=en.sets[i-1];
+ const tick=Array.from(document.querySelectorAll(".setrow .tick")).find(x=>x.dataset.ex===n&&+x.dataset.i===i);
+ if(!tick||!prev?.done||en.sets[i]?.done||U.rest||!el.isConnected)return;
+ const inputs=[...tick.closest(".setrow").querySelectorAll("input")];
+ if(inputs.some(x=>x.value.trim()||!(+prev[x.dataset.k]>0)))return toast("Check your entries, then tap the tick");
+ for(const x of inputs){x.value=prev[x.dataset.k];x.dispatchEvent(new Event("input",{bubbles:true}))}
+ tick.click()
+}
+function recent62(k){
+ const seen=new Set(),items=[];
+ for(const e of [...FD().entries].reverse()){
+  if(!e.name||e.date>k||e.alcohol||!MEALS.some(m=>m.id===e.meal))continue;
+  const key=[e.name,e.amt,e.meal,e.kcal].join("|");if(seen.has(key))continue;
+  seen.add(key);items.push(e);if(items.length===4)break
+ }
+ if(!items.length)return "";
+ return `<div class="recent62"><div class="rail41"><h3>Log again</h3><span class="small muted">Same portion</span></div><div class="rail62">${items.map(e=>`<button data-a="again62" data-id="${esc(e.id)}" data-date="${k}"><b class="ell">＋ ${esc(e.name)}</b><small class="ell portion62">${esc(e.amt||"One portion")}</small><small class="ell">${esc(mShort(MEALS.find(m=>m.id===e.meal)))} · ${Math.round(e.kcal)} kcal</small></button>`).join("")}</div></div>`
+}
+function copy62(entries,k){
+ const f=FD(),copies=entries.map(e=>({...e,id:uid(),date:k,ts:Date.now()}));
+ if(!copies.length)return;
+ f.entries.push(...copies);save();render();
+ toast(plural(copies.length,"item")+" added",6000);
+ const node=document.querySelector(".toast");if(!node)return;
+ const undo=document.createElement("button");undo.textContent="Undo";node.classList.add("undo62");node.append(undo);
+ undo.onclick=()=>{f.entries=f.entries.filter(e=>!copies.includes(e));save();node.remove();render()}
+}
+document.addEventListener("input",e=>{
+ if(e.target.name==="mins")e.target.form?.querySelectorAll("[data-min]").forEach(b=>b.classList.toggle("on",b.dataset.min===e.target.value));
+});
+
 function vProgress(){
   const p=P(),w=W(p);const ci=checkin();
   const comps=S.completions;const vol=comps.reduce((a,c)=>a+(c.volume||0),0);const fv=fmtVol(vol);
   const wk=streak63();
   const recs=Object.values(allRecords()).sort((a,b)=>b.est-a.est).slice(0,10);
-  const b=S.body.slice().sort((x,y)=>x.date.localeCompare(y.date));
   const act=activity();
   const core=coreDays(p).length;
   return `${topbar("Progress","Progress")}
@@ -3576,23 +3673,33 @@ function vProgress(){
      <div class="row between tiny muted" style="margin-top:6px"><span>Wk 1</span><span>Wk ${p.weeks}</span></div></details>
    </div>
    </div>
-   ${hub60()}
-   <div class="card tap council50" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">Weekly review</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>
-   <h3 class="title41">Reviews</h3>
-   <div class="grid2 x17">${bt17("campaign","Campaign · 12 weeks")}${bt17("mimir","Intelligence · Review")}</div>${vSaga()}
-   ${keyNumbersCard()}
-   ${testsCard()}
-   <div class="grid2"><button class="card tap" style="text-align:left" data-a="go" data-v="photos"><div style="color:var(--accent-text)">${ic("camera",22)}</div><h3 style="margin-top:6px">Photos</h3><div class="small muted">Front · side · back</div></button><button class="card tap" style="text-align:left" data-a="go" data-v="body"><div style="color:var(--accent-text)">${ic("body",22)}</div><h3 style="margin-top:6px">Body stats</h3><div class="small muted">Weight · BF · BMI</div></button></div>
-   <div class="card tap" data-a="go" data-v="body"><div class="row between"><span class="tiny muted">Weight · ${S.unit}</span><span class="small muted">Body stats ${ic("chev",14)}</span></div>${b.length>1?chart(b.map(x=>+kgU(x.kg).toFixed(1)),S.targetKg?+kgU(S.targetKg).toFixed(1):null):`<div class="empty">Log your weight to see the trend</div>`}</div>
-   <div class="card"><div class="row between"><span class="tiny muted">Recent workouts</span><span class="small muted">Tap to share</span></div>
+<div class="quickWeight62"><button data-a="addBody">Log weight</button><button data-a="go" data-v="body">Body stats</button><button data-a="go" data-v="photos">Photos</button></div>
+${fold62("coach","Coaching","Weekly review, nutrition & measurements",`   ${hub60()}   <div class="card tap council50" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">Weekly snapshot</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>`)}${fold62("records","Milestones & analysis","Trophy hall, training history & muscle map",`   <div class="grid2 x17">${bt17("campaign","Campaign · 12 weeks")}${bt17("mimir","Intelligence · Review")}</div>${vSaga()}`)}${fold62("measure","Fitness checks","Measurements & fitness tests",`   ${keyNumbersCard()}
+   ${testsCard()}`)}${fold62("history","Activity & records","Recent workouts, best lifts & totals",`   <div class="card"><div class="row between"><span class="tiny muted">Recent workouts</span><span class="small muted">Tap to share</span></div>
      ${comps.length?`<div class="list" style="margin-top:4px">${comps.slice(-8).reverse().map(c=>{const pp=progById(c.prog);const dd=pp.days.find(x=>x.id===c.day);const v=fmtVol(c.volume||0);return `<button class="li" style="width:100%;text-align:left" data-a="openPast" data-id="${c.id}"><div style="min-width:0"><div class="ell" style="font-weight:700">${esc(dd?dd.name:c.day)} <span class="small muted" style="font-weight:500">· ${esc(pp.name)}</span></div><div class="small muted">${fmtDate(c.date)}${c.prog==="random"?" · Random":` · Week ${c.week}`}${c.volume?` · ${v.v} ${v.u}`:""}</div></div><span class="muted">${ic("share",16)}</span></button>`;}).join("")}</div>`:`<div class="empty">Finished workouts show here</div>`}</div>
    <div class="card"><div class="row between"><span class="tiny muted">Gym records</span><span class="small muted">Est. 1RM</span></div>
      ${recs.length?`<div class="list" style="margin-top:4px">${recs.map(r=>`<div class="li"><div style="min-width:0"><div class="ell" style="font-weight:700">${esc(r.name)}</div><div class="small muted">${r.w} kg × ${r.r}${r.t?` · ${fmtShort(r.t)}`:""}</div></div><span class="num" style="font-family:var(--display);font-size:19px;font-weight:600">${Math.round(r.est)}<span class="small muted"> kg</span></span></div>`).join("")}</div>`:`<div class="empty">Tick off weighted sets and your bests land here</div>`}</div>
-   <div class="card"><div class="tiny muted">Everything else</div>
+   <div class="card"><div class="tiny muted">Activity totals</div>
      <div class="grid3" style="margin-top:10px"><div class="stat"><div class="tiny muted">Active</div><div class="v num">${streakOf(act)}<span class="small muted"> d</span></div></div><div class="stat"><div class="tiny muted">Yoga</div><div class="v num">${Object.keys(S.yoga).length}</div></div><div class="stat"><div class="tiny muted">Fasts hit</div><div class="v num">${S.fast.history.filter(f=>(f.end-f.start)/3600e3>=f.goal).length}</div></div></div>
      <div class="grid3" style="margin-top:10px"><div class="stat"><div class="tiny muted">Cardio</div><div class="v num">${S.cardio.reduce((a,c)=>a+(+c.mins||0),0)}<span class="small muted"> m</span></div></div><div class="stat"><div class="tiny muted">Stretch</div><div class="v num">${S.stretch.reduce((a,c)=>a+(+c.mins||0),0)}<span class="small muted"> m</span></div></div><div class="stat"><div class="tiny muted">Weigh-ins</div><div class="v num">${S.body.length}</div></div></div>
      <div class="grid3" style="margin-top:10px"><div class="stat"><div class="tiny muted">Saunas</div><div class="v num">${RECD().sauna.length}</div></div><div class="stat"><div class="tiny muted">Sauna</div><div class="v num">${RECD().sauna.reduce((a,x)=>a+(+x.mins||0),0)}<span class="small muted"> m</span></div></div><div class="stat"><div class="tiny muted">Dose streak</div><div class="v num">${saunaStreak()}<span class="small muted"> wk</span></div></div></div>
-   </div>
+   </div>`)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </div>`;
 }
 function checkinHTML(){
@@ -3675,26 +3782,40 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","TIER ONE","goToday")}
-  <div class="stack settings50">${identity14()}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
-   <div class="card"><label class="l">You</label>
+  <div class="stack settings50">${identity14()}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<button id="flag20" hidden data-a="vrV20" data-task="update"></button>${realmRow16()}${vBtn("Vault","Backup & transfer")}${vBtn("Updates","Check updates")}${fold62("personal","Profile & goals","Personal details, units & targets",`   <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
      <div class="small muted" style="margin-top:8px">Used for your greeting, calorie targets, nutrient amounts and fitness-test targets.</div></div>
    <div class="card"><label class="l">Body stats units</label><div class="seg">${[["kg","Kilograms"],["lb","Pounds"]].map(([k,l])=>`<button class="${S.unit===k?"on":""}" data-a="unit" data-u="${k}">${l}</button>`).join("")}</div></div>
-   <div class="card"><div class="grid3"><div><label class="l">Height cm</label><input class="f" inputmode="decimal" value="${S.height}" data-in="cfg" data-k="height"></div><div><label class="l">Target kg</label><input class="f" inputmode="decimal" value="${S.targetKg}" data-in="cfg" data-k="targetKg"></div><div><label class="l">Target BF %</label><input class="f" inputmode="decimal" value="${S.targetBf}" data-in="cfg" data-k="targetBf"></div></div></div>
-   <div class="card"><label class="l">Alerts</label>
+   <div class="card"><div class="grid3"><div><label class="l">Height cm</label><input class="f" inputmode="decimal" value="${S.height}" data-in="cfg" data-k="height"></div><div><label class="l">Target kg</label><input class="f" inputmode="decimal" value="${S.targetKg}" data-in="cfg" data-k="targetKg"></div><div><label class="l">Target BF %</label><input class="f" inputmode="decimal" value="${S.targetBf}" data-in="cfg" data-k="targetBf"></div></div></div>`)}${fold62("prefs","App preferences","Sounds, haptics, timers & alerts",`${vSettingsCard()}   <div class="card"><label class="l">Alerts</label>
      <button class="btn sm ${S.notif&&perm==="granted"?"line":""}" data-a="notif" ${!nOK||perm==="denied"?"disabled":""}>${!nOK?"Not supported here":perm==="denied"?"Blocked in browser settings":S.notif&&perm==="granted"?"Notifications on · turn off":"Turn on notifications"}</button>
-     <div class="small muted" style="margin-top:8px">A 3-2-1 countdown plays while the app is open; the end of rest is silent. Notifications fire for rest timers and fasts when the app is in the background.</div></div>
-   <div class="card"><label class="l">Spotify</label>
+     <div class="small muted" style="margin-top:8px">Rest and fasting alerts depend on your device permissions. Choose your countdown and rest sounds above.</div></div>`)}${fold62("music","Spotify","Connection & playback",`   <div class="card"><label class="l">Spotify</label>
      ${sp.tokens?`<div class="row between"><span class="small">Connected — now playing shows above the tabs</span><button class="btn sm line" data-a="spOff">Disconnect</button></div>${spHasPl()?"":`<button class="btn sm" style="margin-top:10px" data-a="spReauth">Allow session playlists · reconnect</button>`}`
      :`<input class="f" placeholder="Spotify Client ID" value="${esc(sp.clientId)}" data-in="spId"><button class="btn sm ghost" style="margin-top:10px" data-a="spConnect">Connect Spotify</button>
-       <div class="small muted" style="margin-top:8px">Works on your GitHub Pages copy. Redirect URI to register: <b>${esc(location.origin+location.pathname)}</b></div>`}</div>
-   <div class="card"><label class="l">Your data</label>${backupLine()}<div style="margin-bottom:12px">${vBtn("Export","Export including photos")}<div class="small muted">Includes sensitive data in plain text. Import merges photos by ID and replaces logs. Use only your own files.</div></div>
+       <div class="small muted" style="margin-top:8px">Works on your GitHub Pages copy. Redirect URI to register: <b>${esc(location.origin+location.pathname)}</b></div>`}</div>`)}${fold62("files","Data options","File import, export & reset",`   <div class="card"><label class="l">Your data</label>${backupLine()}<div style="margin-bottom:12px">${vBtn("Export","Export including photos")}<div class="small muted">Includes sensitive data in plain text. Import merges photos by ID and replaces logs. Use only your own files.</div></div>
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="dlBackup">Export file</button><label class="btn sm ghost" style="cursor:pointer">Import file<input type="file" accept=".json,application/json" data-file="backup" style="display:none"></label><button class="btn sm ghost" data-a="copyBackup">Copy</button><button class="btn sm ghost" data-a="importOpen">Paste</button></div>
      ${hasOld()?`<button class="btn sm line" style="margin-top:10px" data-a="oldImport">${S.oldImported?"Re-import":"Import"} from old app</button>`:""}
      <div class="small muted" style="margin-top:8px">Old app backup files (.json) import here too.</div></div>
-   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>
-   <div class="tiny muted" style="text-align:center;letter-spacing:.14em">TIER ONE</div>
+   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.2.8</small>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </div>`;
 }
 
@@ -3876,19 +3997,21 @@ function vFood(){
 function macroBar(l,v,t,u="g"){const pct=t?Math.min(1,v/t):0;const over=t&&v>t*1.05;return `<div><div class="row between small"><b>${l}</b><span class="muted num">${Math.round(v)}/${t}${u}</span></div><div class="mbar"><i style="width:${pct*100}%;${over?"background:var(--muted)":""}"></i></div></div>`;}
 function vDiary(){
   const f=FD();const k=U.foodDate||todayKey();const list=dayEntries(k);const t=totals(list);const T=targets();
-  const left=T.kcal-t.kcal;const w=f.water[k]||0;
+  const yesterday62=new Set(dayEntries(shiftDay(k,-1)).map(e=>e.meal));const left=T.kcal-t.kcal;const w=f.water[k]||0;
   return `<div class="stack">
    <div class="row between"><button class="icon-btn" data-a="foodDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="foodDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>
 
    ${feastRings(t,T,w)}${list.some(e=>e.partial)?'<small class="muted">Some items have no published macros. Daily macro totals are partial.</small>':""}
-   <div class="grid2"><button class="btn" data-a="scanOpen">${ic("scan",18)} Scan barcode</button><button class="btn ghost" data-a="addFood">+ Add food</button></div>
-   <div class="rail41"><h3>Meals</h3>${bt17("banquet","Meal planner")}</div>
-   <div class="pantryNav">${[["Kitchen","Kitchen","M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"],["Menus","Eating out","M5 3V8Q5 12 11 8V3M8 3V21M19 21V3Q14 6 15 13H19"],["Tavern","Drinks","M4 6H17V21H4ZM17 8H21V16H17M8 10V17M13 10V17M4 6Q2 1 8 3Q12 0 14 3Q20 2 17 6"],["Week","Budget","M3 4V21H22M8 17V11M13 17V5M18 17V8"]].map(([k,l,path])=>`<button data-a="px${k}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${l}</button>`).join("")}</div>
+<div class="fast62"><button class="btn" data-a="addFood">＋ Add food</button><button class="btn ghost" data-a="scanOpen">${ic("scan",17)} Scan</button><button class="btn ghost" data-a="quick62">Quick add</button></div>
+${recent62(k)}
+${fold62("kitchen","Food tools","Kitchen, eating out, drinks & budget",`   <div class="pantryNav">${[["Kitchen","Kitchen","M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"],["Menus","Eating out","M5 3V8Q5 12 11 8V3M8 3V21M19 21V3Q14 6 15 13H19"],["Tavern","Drinks","M4 6H17V21H4ZM17 8H21V16H17M8 10V17M13 10V17M4 6Q2 1 8 3Q12 0 14 3Q20 2 17 6"],["Week","Budget","M3 4V21H22M8 17V11M13 17V5M18 17V8"]].map(([k,l,path])=>`<button data-a="px${k}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${l}</button>`).join("")}</div>`)}<div class="rail41"><h3>Meals</h3>${bt17("banquet","Meal planner")}</div>
+
+
    ${MEALS.map(m=>{const ml=list.filter(e=>e.meal===m.id);const mt=totals(ml);const tgt=Math.round(T.kcal*m.pct);
-     return `<div class="card meal50"><div class="row between"><div><h3>${m.name}</h3><div class="small muted">${m.sub} · ${m.pct?`${Math.round(mt.kcal)}/${tgt} kcal`:`${Math.round(mt.kcal)} kcal`}</div></div><div class="row" style="gap:6px">${!ml.length?`<button class="mini" data-a="repeatMeal" data-m="${m.id}" title="Repeat yesterday" aria-label="Repeat yesterday">↻</button>`:""}<button class="mini" data-a="addFood" data-m="${m.id}" aria-label="Add to ${m.name}">+</button></div></div>
+     return `<div class="card meal50"><div class="row between"><div><h3>${m.name}</h3><div class="small muted">${m.pct?`${Math.round(mt.kcal)}/${tgt} kcal`:`${Math.round(mt.kcal)} kcal`}</div></div><div class="row" style="gap:6px">${!ml.length&&yesterday62.has(m.id)?`<button class="mini copyMeal62" data-a="repeatMeal" data-m="${m.id}" title="Repeat yesterday" aria-label="Repeat yesterday">Yesterday</button>`:""}<button class="mini" data-a="addFood" data-m="${m.id}" aria-label="Add to ${m.name}">+</button></div></div>
       ${ml.length?`<div class="list" style="margin-top:6px">${ml.map(e=>`<div class="li"><button style="text-align:left;flex:1;min-width:0" data-a="editEntry" data-id="${e.id}"><div class="ell" style="font-weight:600">${esc(e.name)}</div><div class="small muted ell num">${esc(e.amt||"")} · ${e.partial?"Partial nutrition":`P ${n1(e.p)} · C ${n1(e.c)} · F ${n1(e.f)}`}${e.units!=null&&e.alcohol?" · "+e.units.toFixed(2)+" units":""}</div></button><span class="num" style="font-weight:700;white-space:nowrap">${Math.round(e.kcal)}</span><button class="del" data-a="delEntry" data-id="${e.id}" aria-label="Delete">×</button></div>`).join("")}</div>`:""}</div>`;}).join("")}
 
-   <div class="small muted" style="text-align:center">Eating window 12:00–20:00 · targets from your ${T.custom?"custom numbers":esc(T.goal.name)+" plan"}</div>
+   <div class="small muted" style="text-align:center">Targets from your ${T.custom?"custom numbers":esc(T.goal.name)+" plan"}</div>
   </div>`;
 }
 function vNutritionPlan(){
@@ -5362,7 +5485,7 @@ function foodAction(a,d){
      if(fd)portionSheet(fd,e);else openModal(`<h2>${esc(e.name)}</h2><div class="small muted" style="margin-top:6px">Quick-add entry · ${Math.round(e.kcal)} kcal</div><div class="row" style="gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-a="delEntry" data-id="${e.id}">Delete</button><button class="btn" style="flex:1" data-a="modalClose">Close</button></div>`);return true;}
    case "delEntry":f.entries=f.entries.filter(x=>x.id!==d.id);save();closeModal();render();return true;
    case "repeatMeal":{const k=U.foodDate||todayKey();const y=shiftDay(k,-1);const prev=f.entries.filter(e=>e.date===y&&e.meal===d.m);if(!prev.length){toast("Nothing logged for that meal yesterday");return true;}
-     prev.forEach(e=>f.entries.push({...e,id:uid(),date:k,ts:Date.now()}));save();render();toast(`Copied ${plural(prev.length,"item")} from yesterday`);return true;}
+     if(!dayEntries(k).some(e=>e.meal===d.m))copy62(prev,k);return true;}
    case "water":{const k=U.foodDate||todayKey();f.water[k]=Math.max(0,(f.water[k]||0)+ +d.v);save();render();return true;}
    case "planGoal":f.plan.goal=d.g;f.plan.custom=null;save();render();return true;
    case "planAct":f.plan.act=+d.v;f.plan.custom=null;save();render();return true;
@@ -5456,22 +5579,30 @@ function vRecover(){
   if(tab==="mobility")return topbar("Recovery","Mobility library")+seg+vMobility();
   return topbar("Recovery","Recovery")+seg+vCheckin();
 }
-function slider(f,v,lo,hi){return `<div class="dots5">${[1,2,3,4,5].map(n=>`<button class="${+v===n?"on":""}" data-a="recPick" data-f="${f}" data-n="${n}">${n}</button>`).join("")}</div><div class="row between tiny muted" style="margin-top:4px"><span>${lo}</span><span>${hi}</span></div>`;}
-function vCheckin(){
-  const k=U.recDate||todayKey();const d=recDay(k)||{};const R=k===todayKey()?dailyAdvice():readiness(k);
+function slider(f,v,lo,hi){return `<div class="dots5">${[1,2,3,4,5].map(n=>`<button class="${+v===n?"on":""}" aria-pressed="${+v===n}" data-a="recPick" data-f="${f}" data-n="${n}">${n}</button>`).join("")}</div><div class="row between tiny muted" style="margin-top:4px"><span>${lo}</span><span>${hi}</span></div>`;}
+function checkResult62(k){
+ const R=k===todayKey()?dailyAdvice():readiness(k);
   const last14=Array.from({length:14},(_,i)=>{const x=new Date(toDate(k));x.setDate(x.getDate()-(13-i));return todayKey(x);});
-  return `<div class="stack">
-   <div class="row between"><button class="icon-btn" data-a="recDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="recDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>
-   <div class="card readiness50"><div class="row" style="gap:16px">${vWheel(R,true)}
-     <div style="flex:1;min-width:0">${R?`<h3 style="color:${R.adv.c}">${R.adv.t}</h3><div class="small muted" style="margin-top:4px">${esc(R.adv.x)}</div>${R.score<75?`<div class="small" style="margin-top:6px">Biggest drag: <b>${esc(R.low)}</b></div>`:""}`:`<div class="tiny muted">Readiness</div><h3>Check in</h3><div class="small muted" style="margin-top:4px">Log sleep and watch data below for your score.</div>`}</div></div>
-     ${last14.some(x=>readiness(x))?`<div class="spark14">${last14.map(x=>{const r=readiness(x);return `<i title="${x}" style="height:${r?Math.max(8,r.score):4}%;background:${r?r.adv.c:"var(--line)"};opacity:${x===k?1:.65}"></i>`;}).join("")}</div><div class="tiny muted" style="text-align:center;margin-top:4px">Last 14 days</div>`:""}</div>
+ return `
 
-   <div class="card"><div class="row between"><label class="l" style="margin:0">Last night</label><div class="row" style="gap:6px"><button class="btn sm" data-a="healthPaste">Paste from Health</button><button class="icon-btn sm" data-a="healthHow" aria-label="How to set up">${ic("info",16)}</button></div></div>
+   <div class="card readiness50"><div class="row" style="gap:16px">${vWheel(R,true)}
+     <div style="flex:1;min-width:0">${R?`<h3 style="color:${R.adv.c}">${R.adv.t}</h3><div class="small muted" style="margin-top:4px">${esc(R.adv.x)}</div>${R.score<75?`<div class="small" style="margin-top:6px">Biggest drag: <b>${esc(R.low)}</b></div>`:""}`:`<div class="tiny muted">Readiness</div><h3>Check in</h3><div class="small muted" style="margin-top:4px">Enter sleep or rate how you feel.</div>`}</div></div>
+     ${last14.some(x=>readiness(x))?`<div class="spark14">${last14.map(x=>{const r=readiness(x);return `<i title="${x}" style="height:${r?Math.max(8,r.score):4}%;background:${r?r.adv.c:"var(--line)"};opacity:${x===k?1:.65}"></i>`;}).join("")}</div><div class="tiny muted" style="text-align:center;margin-top:4px">Last 14 days</div>`:""}</div>`
+}
+function vCheckin(){
+ const k=U.recDate||todayKey(),d=recDay(k)||{};
+ return `<div class="stack">   <div class="row between"><button class="icon-btn" data-a="recDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="recDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>${checkResult62(k)}
+
+<section class="card daily62">
+ <div class="row between"><h3>Daily check-in</h3><small class="muted">Auto-saved</small></div>
      <div class="sleeprow">
       <div class="sbig"><input class="bare num" inputmode="numeric" placeholder="—" value="${d.score??""}" data-in="rec" data-f="score" aria-label="Sleep score"><span>Sleep score</span></div>
       <div class="sbig"><input class="bare num" inputmode="decimal" placeholder="—" value="${d.sleep??""}" data-in="rec" data-f="sleep" aria-label="Hours asleep"><span>Hours asleep</span></div>
      </div>
-     <div class="bedwake">
+ ${[["energy","Energy","Drained","Buzzing"],["sore","Soreness","None","Very sore"],["stress","Stress","Calm","Maxed"]].map(([key,name,lo,hi])=>`<div class="check62"><b>${name}</b><div role="group" aria-label="${name}">${slider(key,d[key],lo,hi)}</div></div>`).join("")}
+</section>
+<div class="grid2"><button class="btn ghost" data-a="healthPaste">Paste from Health</button>${bt17("hug","Health import")}</div>
+${fold62("sleep","More details","Sleep timing, heart rate, HRV & steps",`<div class="card"><label class="l">Sleep quality</label>${slider("sq",d.sq,"Awful","Great")}     <div class="bedwake">
       <label class="tpill"><span>${ic("moon",15)} Bed</span><b class="num">${d.bed||"--:--"}</b><input type="time" value="${d.bed||""}" data-in="rec" data-f="bed" aria-label="Bedtime"></label>
       <span class="bwarrow">→</span>
       <label class="tpill"><span>${ic("sun",15)} Wake</span><b class="num">${d.wake||"--:--"}</b><input type="time" value="${d.wake||""}" data-in="rec" data-f="wake" aria-label="Wake time"></label>
@@ -5480,10 +5611,24 @@ function vCheckin(){
    </div>
    <div class="card"><label class="l">Heart & steps</label>
      <div class="grid3"><div><label class="l tiny">Resting HR</label><input class="f num" inputmode="numeric" placeholder="bpm" value="${d.rhr??""}" data-in="rec" data-f="rhr"></div><div><label class="l tiny">HRV</label><input class="f num" inputmode="numeric" placeholder="ms" value="${d.hrv??""}" data-in="rec" data-f="hrv"></div><div><label class="l tiny">Steps</label><input class="f num" inputmode="numeric" placeholder="0" value="${d.steps??""}" data-in="rec" data-f="steps"></div></div>
-     <div class="small muted" style="margin-top:8px">Compared with your own 14-day average.</div></div>
-   <div class="rail41"><h3>Apple Health</h3>${bt17("hug","Import with Overwatch")}</div>
-   ${k===todayKey()?`<div class="vbuttons">${vBtn("Odin","Readiness report")}${vBtn("Raven","Briefing")}</div>`:""}
-   <div class="card stack"><div><label class="l">Sleep quality</label>${slider("sq",d.sq,"Awful","Great")}</div><div><label class="l">Muscle soreness</label>${slider("sore",d.sore,"None","Very sore")}</div><div><label class="l">Energy</label>${slider("energy",d.energy,"Drained","Buzzing")}</div><div><label class="l">Stress</label>${slider("stress",d.stress,"Calm","Maxed")}</div></div>
+     <div class="small muted" style="margin-top:8px">Compared with your own 14-day average.</div></div><button class="btn ghost" data-a="healthHow">Apple Health setup</button>`)}   ${k===todayKey()?`<div class="vbuttons">${vBtn("Odin","Readiness report")}${vBtn("Raven","Briefing")}</div>`:""}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
    ${nigglesCard()}
    <div class="small muted" style="text-align:center">When readiness is under 55, new working-weight suggestions drop about 10%.</div>
   </div>`;
@@ -5630,7 +5775,10 @@ function recSubmit(t,fd){
 function recInput(k,el){
   if(k==="rec"){const r=RECD();const key=U.recDate||todayKey();r.days[key]=r.days[key]||{};const v=el.value.replace(",",".").trim();if(el.type!=="time"&&v&&(!Number.isFinite(+v)||+v<0))return true;
   if(el.dataset.f==="sleep")delete r.days[key].autoSleep;
-  r.days[key][el.dataset.f]=el.type==="time"?el.value:(v===""?"":+v);if(el.type==="time"){const b=el.previousElementSibling;if(b)b.textContent=el.value||"--:--";const dd=r.days[key];if(dd.autoSleep||!(+dd.sleep>0)){const h=dd.bed&&dd.wake?hoursFrom(dd.bed,dd.wake):null;dd.sleep=h||"";dd.autoSleep=!!h;const si=document.querySelector('[data-f="sleep"]');if(si)si.value=dd.sleep;}}save();return true;}
+  r.days[key][el.dataset.f]=el.type==="time"?el.value:(v===""?"":+v);if(el.type==="time"){const b=el.previousElementSibling;if(b)b.textContent=el.value||"--:--";const dd=r.days[key];if(dd.autoSleep||!(+dd.sleep>0)){const h=dd.bed&&dd.wake?hoursFrom(dd.bed,dd.wake):null;dd.sleep=h||"";dd.autoSleep=!!h;const si=document.querySelector('[data-f="sleep"]');if(si)si.value=dd.sleep;}}save();
+  const panel=document.querySelector(".readiness50");
+  if(panel)panel.outerHTML=checkResult62(key);
+  return true;}
   if(k==="cmp"){if(el.dataset.k==="A")U.cmpA=el.value;else U.cmpB=el.value;render();return true;}
   return false;
 }
@@ -6655,7 +6803,7 @@ function renderOverlay(){
 function openModal(html,evolution=false){U.modal={html,evolution:evolution===true};renderOverlay();}
 function closeModal(){hug21.stop();release15();try{stopScan();}catch(e){}U.modal=null;U.portion=null;renderOverlay();}
 function confirmBox(msg,yes,act,extra=""){openModal(`<h2>${msg}</h2>${extra}<div class="row" style="gap:10px;margin-top:18px"><button class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:1" data-a="${act}">${yes}</button></div>`);}
-function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function toast(msg,delay=2600){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),delay);}
 
 function exSheet(n,u,target,tab="form"){
   const p=P(),d=U.day;const nm=dispName(p.id,d,n);const f=formFor(nm);
@@ -6717,16 +6865,16 @@ function shareSummary(){
 function cardioForm(){return `<h2>Log cardio</h2><form data-form="cardio" class="stack" style="margin-top:14px">
    <div><label class="l">Type</label><div class="row wrapx" style="gap:6px">${CARDIO_TYPES.map((t,i)=>`<label class="pill" style="cursor:pointer"><input type="radio" name="type" value="${t}" ${i===0?"checked":""} style="accent-color:var(--accent);margin:0"> ${t}</label>`).join("")}</div></div>
    <div><label class="l">Intensity</label><div class="seg">${[["z2","Zone 2 · easy"],["hiit","Intervals · hard"],["mix","Mixed"]].map(([k,l],i)=>`<label class="segr"><input type="radio" name="zone" value="${k}" ${i===0?"checked":""}><span>${l}</span></label>`).join("")}</div></div>
-   <div class="grid3"><div><label class="l">Minutes</label><input class="f" name="mins" inputmode="numeric" required></div><div><label class="l">Km</label><input class="f" name="km" inputmode="decimal"></div><div><label class="l">RPE 1–10</label><input class="f" name="rpe" inputmode="numeric"></div></div>
-   <div class="grid2"><div><label class="l">Calories</label><input class="f" name="kcal" inputmode="numeric"></div><div><label class="l">Date</label><input class="f" type="date" name="date" value="${todayKey()}"></div></div>
-   <div><label class="l">Notes</label><input class="f" name="notes"></div>
+<div class="grid2"><div><label class="l">Minutes</label><input class="f" name="mins" inputmode="numeric" required></div><div><label class="l">Date</label><input class="f" type="date" name="date" value="${todayKey()}"></div></div><div class="minutes62">${[15,20,30,45].map(n=>`<button type="button" data-a="mins62" data-min="${n}">${n} min</button>`).join("")}</div><details class="options62"><summary>Distance, effort, calories & notes</summary><div class="grid3"><div><label class="l">Km</label><input class="f" name="km" inputmode="decimal"></div><div><label class="l">RPE 1–10</label><input class="f" name="rpe" inputmode="numeric"></div><div><label class="l">Calories</label><input class="f" name="kcal" inputmode="numeric"></div></div>   <div><label class="l">Notes</label><input class="f" name="notes"></div></details>
+
+
    <div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Save</button></div></form>`;}
 function stretchForm(){return `<h2>Log stretching</h2><form data-form="stretch" class="stack" style="margin-top:14px">
-   <div class="grid2"><div><label class="l">Minutes</label><input class="f" name="mins" inputmode="numeric" required></div><div><label class="l">Date</label><input class="f" type="date" name="date" value="${todayKey()}"></div></div>
+   <div class="grid2"><div><label class="l">Minutes</label><input class="f" name="mins" inputmode="numeric" required></div><div><label class="l">Date</label><input class="f" type="date" name="date" value="${todayKey()}"></div></div><div class="minutes62">${[15,20,30,45].map(n=>`<button type="button" data-a="mins62" data-min="${n}">${n} min</button>`).join("")}</div>
    <div><label class="l">Focus</label><input class="f" name="focus" placeholder="e.g. Hips, full body"></div><div><label class="l">Notes</label><input class="f" name="notes"></div>
    <div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Save</button></div></form>`;}
-function bodyForm(){const l=S.body.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop();return `<h2>Body stats</h2><form data-form="body" class="stack" style="margin-top:14px">
-   <div class="grid2"><div><label class="l">Weight ${S.unit}</label><input class="f" name="kg" inputmode="decimal" required placeholder="${l?kgU(l.kg).toFixed(1):""}"></div><div><label class="l">Body fat %</label><input class="f" name="bf" inputmode="decimal" placeholder="${l&&l.bf?l.bf:""}"></div></div>
+function bodyForm(){const l=S.body.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop();return `<h2>Log weight</h2><form data-form="body" class="stack" style="margin-top:14px">
+   <div class="grid2"><div><label class="l">Weight ${S.unit}</label><input class="f" name="kg" enterkeyhint="done" inputmode="decimal" required placeholder="${l?kgU(l.kg).toFixed(1):""}"></div><div><label class="l">Body fat % · optional</label><input class="f" name="bf" inputmode="decimal" placeholder="${l&&l.bf?l.bf:""}"></div></div>
    <div><label class="l">Date</label><input class="f" type="date" name="date" value="${todayKey()}"></div>
    <div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Save</button></div></form>`;}
 
@@ -6918,6 +7066,14 @@ document.addEventListener("click",ev=>{
   const sheet=ev.target.closest("[data-stop]");const el=ev.target.closest("[data-a]");
   if(!el)return;if(sheet&&el.dataset.a==="modalBg")return;
   const a=el.dataset.a,d=el.dataset;const p=P();
+  if(a==="mins62"){const field=el.form.elements.mins;field.value=d.min;field.dispatchEvent(new Event("input",{bubbles:true}));return}
+  if(a==="same62")return same62(d,el);
+  if(a==="quick62"){U.mealPicked=false;addSheet(defaultMeal(),"quick");document.querySelector('form[data-form="quick"] [name=kcal]')?.focus();return}
+  if(a==="again62"){
+    const k=mealDay(),entry=FD().entries.find(x=>x.id===d.id);
+    if(entry&&k===d.date&&el.isConnected)copy62([entry],k);
+    return
+  }
   if(a==="pick54")return details54(+d.i);
  if(a==="back54")return welcome54();
  if(a==="enter54"){closeModal();render();return}
@@ -7002,7 +7158,7 @@ document.addEventListener("click",ev=>{
    case "quickCardio":openModal(cardioForm());break;
    case "quickStretch":openModal(stretchForm());break;
    case "delLog":{const k=d.t==="cardio"?"cardio":"stretch";S[k]=S[k].filter(x=>x.id!==d.id);save();render();break;}
-   case "addBody":openModal(bodyForm());break;
+   case "addBody":openModal(bodyForm());document.querySelector('form[data-form="body"] [name="kg"]')?.focus();break;
    case "delBody":S.body=S.body.filter(x=>x.id!==d.id);save();render();break;
    case "fastGoal":S.fast.goal=+d.h;save();render();break;
    case "fastStart":S.fast.active={start:Date.now(),goal:S.fast.goal};save();render();break;
@@ -7088,7 +7244,7 @@ document.addEventListener("submit",ev=>{
   if(moreSubmit(t,fd))return;
   if(t==="cardio"){if(!(+fd.mins>0))return;S.cardio.push({id:uid(),ts:Date.now(),type:fd.type,zone:fd.zone||"mix",mins:+fd.mins,km:fd.km?+fd.km:null,kcal:fd.kcal?+fd.kcal:null,rpe:fd.rpe?+fd.rpe:null,date:fd.date||todayKey(),notes:fd.notes||""});U.logTab="cardio";}
   else if(t==="stretch"){if(!(+fd.mins>0))return;S.stretch.push({id:uid(),ts:Date.now(),mins:+fd.mins,date:fd.date||todayKey(),focus:fd.focus||"",notes:fd.notes||""});U.logTab="stretch";}
-  else if(t==="body"){const v=parseFloat(fd.kg);if(!(v>0))return;const bf=parseFloat(fd.bf);const dt=fd.date||todayKey();S.body=S.body.filter(x=>x.date!==dt);S.body.push({id:uid(),date:dt,kg:+uKg(v).toFixed(2),bf:isNaN(bf)?null:bf});}
+  else if(t==="body"){const v=Number(fd.kg.trim().replace(",","."));if(!(v>0&&Number.isFinite(v)))return toast("Check weight");const bf=fd.bf.trim()?Number(fd.bf.trim().replace(",",".")):null;if(bf!==null&&(!Number.isFinite(bf)||bf<0||bf>100))return toast("Check body fat");const dt=fd.date||todayKey();const old=S.body.find(x=>x.date===dt);S.body=S.body.filter(x=>x.date!==dt);S.body.push({...old,id:old?.id||uid(),date:dt,kg:+uKg(v).toFixed(2),bf:bf??old?.bf??null});}
   else if(t==="fastEdit"){const h=S.fast.history.find(x=>x.id===f.dataset.id);const s=new Date(fd.start).getTime(),e=new Date(fd.end).getTime();if(!isNaN(s)&&!isNaN(e)&&e>s){h.start=s;h.end=e;}const g=parseFloat(fd.goal);if(g>0)h.goal=g;}
   else if(t==="watch"){const c=S.completions.find(x=>x.id===f.dataset.id);if(c){const n=v=>{const x=parseInt(v);return x>0?x:null;};const w={dur:parseDur(fd.dur),kcal:n(fd.kcal),tkcal:n(fd.tkcal),avg:n(fd.avg),max:n(fd.max)};
       Object.keys(w).forEach(k=>w[k]==null&&delete w[k]);c.watch=Object.keys(w).length?w:undefined;save();closeModal();openSummary(summaryFor(c));return;}}
@@ -7605,7 +7761,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.2.7</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.2.8</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7707,15 +7863,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=61;
+const build20=62;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.2.7</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.2.8</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.2.8 · Daily shortcuts","Repeat sets, log recent portions and weigh in from Progress. Optional reports and settings are grouped together.")}
  ${box17("v1.2.7 · Fixes","Meal changes keep your Quick Add values. Progress uses calendar weeks for streaks. Improved small-screen controls, tab highlights and Mindset timers.")}
  ${box17("v1.2.6 · Home","The workout photo now fills the space above the patch.")}
  ${box17("v1.2.5 · Opening","Restored the original plain black opening with the embroidered patch.")}
@@ -7742,7 +7899,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.2.7 is current")
+ }else if(manual)toast("TIER ONE v1.2.8 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
