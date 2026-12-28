@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+*.log
+node_modules/
+backups/
+TIER*ONE-*-logs.json
+TIER*ONE-*-full.json
+VIGR-*-logs.json
+VIGR-*-full.json
