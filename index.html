@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.2.5">
+<meta name="application-version" content="TIER ONE · 1.2.6">
 
 
 
@@ -904,7 +904,7 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hHero :is(.greeting211,.hName,h2){font:400 min(5.4cqw,3.1cqh)/1.2 OperatorDisplay,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 9px #001321;white-space:nowrap;overflow:hidden;width:59%;margin:0}
 .hHero .greeting211{margin-top:min(2.6cqh,5cqw)}
 .hall3 .hHero .hName{font-size:min(7cqw,4cqh)}
-.hHero:before{content:"";flex:.48 1 10px;max-height:clamp(16px,3.7cqh,34px);min-height:7px}
+.hHero:before{content:none}
 .hSpace{flex:1 1 10px}
 .hCrest{flex-shrink:0}
 .hHero .hCrest img{max-height:100%;object-fit:contain}
@@ -1481,8 +1481,8 @@ html[data-style=dbs][data-theme=dark]:is([data-realm=midgard],:not([data-realm])
  --bg:#0b0e0d;--surface:#161a18;--surface2:#232824;--accent:#82613a;--accent-text:#ddbc89;--accent-soft:#3d3529;--muted:#b3b6ac;--line:#363a34;--sage:#b8c479;--r020f1b:#0b0e0d;--r0a2031:#161a18;--r102e42:#232824;--r18384b:#363a34;--r176d91:#82613a;--r6ec2e4:#ddbc89;--r103449:#3d3529}
 html[data-realm=muspelheim][data-theme=dark][data-style=dbs]{--accent-text:#f4ba80;--accent:#96542f;--bg:#150f0a;--surface:#251b12}
 #app img[src="axes.webp"],img[src="axes.webp"],#app .brand211,.metal20 img{clip-path:none!important;filter:none!important;object-fit:contain!important;mask:none!important}
-#app .hall3 .hHero .vrportrait{top:calc(env(safe-area-inset-top) + 5cqh)!important;background-position:60% 10%!important;mask:none!important}
-#app .hall3 .hHero .vrportrait:after{background:linear-gradient(180deg,var(--bg),transparent 19%,transparent 44%,var(--bg) 96%),linear-gradient(90deg,#07090791,transparent 63%)!important}
+#app .hall3 .hHero .vrportrait{top:0!important;background-position:60% top!important;mask:none!important}
+#app .hall3 .hHero .vrportrait:after{background:linear-gradient(180deg,#050809aa,transparent 28%,transparent 44%,var(--bg) 96%),linear-gradient(90deg,#07090791,transparent 63%)!important}
 #app .hCrest span{visibility:hidden}
 #app .hCrest img{width:min(28cqw,15cqh)}
 #app .hCrest button i,#app .hBird,#app .top .icon-btn[data-v=settings]{background:url(raven.webp) center/contain no-repeat!important;width:25px;height:25px;clip-path:none!important;mask:none!important;filter:none!important}
@@ -7588,7 +7588,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.2.5</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.2.6</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7690,15 +7690,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=59;
+const build20=60;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.2.5</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.2.6</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.2.6 · Home","The workout photo now fills the space above the patch.")}
  ${box17("v1.2.5 · Opening","Restored the original plain black opening with the embroidered patch.")}
  ${box17("v1.2.4 · Daily Yoga","A loch at dawn on Home and a new Warrior II portrait for Alpha inside Daily Yoga.")}
  ${box17("v1.2.3 · Home","Readiness and Mindset now have matching dials. The crosshair ring tracks today’s puzzles.")}
@@ -7723,7 +7724,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.2.5 is current")
+ }else if(manual)toast("TIER ONE v1.2.6 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
