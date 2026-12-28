@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.0.3">
+<meta name="application-version" content="TIER ONE · 1.0.4">
 
 
 
@@ -466,7 +466,7 @@ html[data-style=dbs] body{background:var(--bg)}
 .vwheel.big{width:104px;font-size:32px}
 .vwheel:before,.vwheel i{position:absolute;inset:0;border-radius:50%;content:"";background:url(ring.png) center/cover;mask:radial-gradient(circle,transparent 43%,black 45%);z-index:-1}
 .vwheel:before{filter:grayscale(1);opacity:.52}.vwheel b{position:absolute;inset:0;mask:conic-gradient(black var(--pct),transparent 0);z-index:-1}
-.todayw .today .card.flowcard{background:linear-gradient(90deg,var(--r0b2437,#0b2437) 6%,var(--r082034e8,#082034e8) 35%,var(--r06192922,#06192922)),url(fjell.webp) right center/cover;color:white;text-align:left;padding:14px 18px}
+.todayw .today .card.flowcard{background:linear-gradient(90deg,var(--r0b2437,#0b2437) 6%,var(--r082034e8,#082034e8) 35%,var(--r06192922,#06192922)),var(--op-fjell,url(fjell.webp)) right center/cover;color:white;text-align:left;padding:14px 18px}
 .flowcard:before{display:none}.flowcard .small{color:var(--rc5dae8,#c5dae8)}.today .flowcard h2{font-weight:550;margin-bottom:3px}
 .nav button{font-size:clamp(10px,2.9vw,12px);font-weight:500}.nav button svg{width:25px;height:25px}.nav button.on:after{content:"";position:absolute;bottom:0;background:var(--accent-text);width:27px;height:2px;border-radius:2px}.nav button{position:relative}
 .vbuttons{display:flex;gap:6px}.vbuttons button{flex:1;min-width:0;font-size:13px;padding:0 4px}
@@ -719,7 +719,7 @@ html:has(#app[data-screen=today]),body:has(#app[data-screen=today]){min-height:0
 body:has(.timer15) #app .nonav{padding-bottom:calc(232px + env(safe-area-inset-bottom))}body:has(.timer15) .setrow{scroll-margin-bottom:235px}
 .guide15{border-radius:16px;padding:14px;margin-top:12px;background:radial-gradient(ellipse at 50% 42%,var(--r153a55,#153a55),var(--r071d2e,#071d2e) 75%);border:1px solid var(--r234056,#234056)}
 .guide15 .row{gap:8px}.guide15 small,.guide15 p{color:var(--rabccdf,#abccdf);font-size:12px}.guide15 p{margin:14px 0 0;line-height:1.5}.guide15 svg{display:block;margin:auto;width:100%;height:clamp(132px,25vh,225px)}.guide15 input{min-width:0;flex:1;accent-color:var(--r7fd3ff,#7fd3ff)}.guide15 button{min-width:52px;height:40px}
-.banner15{padding:24px 16px;text-align:left;width:100%;background:linear-gradient(90deg,var(--r081c2e,#081c2e) 20%,var(--r071e32ad,#071e32ad) 60%,transparent),url(ship.webp) right 30%/auto 225% no-repeat,var(--r071e32,#071e32);border:1px solid var(--r29445c,#29445c);color:var(--rebf8ff,#ebf8ff);border-radius:18px}.banner15 h2{margin:6px 0;font-size:26px}.banner15 small,.shelf15 small{color:var(--rb6d5e8,#b6d5e8)}.banner15 .tiny,.prize15 .tiny{color:var(--r8fd3f4,#8fd3f4)}.banner15+.card .vrow small{display:block}
+.banner15{padding:24px 16px;text-align:left;width:100%;background:linear-gradient(90deg,var(--r081c2e,#081c2e) 20%,var(--r071e32ad,#071e32ad) 60%,transparent),var(--op-ship,url(ship.webp)) right 30%/auto 225% no-repeat,var(--r071e32,#071e32);border:1px solid var(--r29445c,#29445c);color:var(--rebf8ff,#ebf8ff);border-radius:18px}.banner15 h2{margin:6px 0;font-size:26px}.banner15 small,.shelf15 small{color:var(--rb6d5e8,#b6d5e8)}.banner15 .tiny,.prize15 .tiny{color:var(--r8fd3f4,#8fd3f4)}.banner15+.card .vrow small{display:block}
 .shelf15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.shelf15 button{background:var(--r0d263a,#0d263a);border-radius:12px;padding:10px 3px;font-size:12px;display:grid;align-items:center;justify-items:center;gap:7px;color:var(--rdfecf7,#dfecf7)}.shelf15 .medal13{width:54px;height:60px}.shelf15 span{min-height:29px}.shelf15 small{font-size:11px}
 .prize15{background:radial-gradient(circle at 50% 35%,var(--r1e5273,#1e5273),var(--r081e2f,#081e2f) 50%,var(--r02111e,#02111e) 85%);color:var(--rf5fbff,#f5fbff);border:1px solid var(--r48718c,#48718c);border-radius:24px;width:min(92vw,410px);text-align:center;padding:32px 22px;margin:auto;overflow:auto;max-height:92dvh}
 .prize15::backdrop{background:var(--r010812e8,#010812e8);backdrop-filter:blur(8px)}
@@ -763,13 +763,13 @@ html[data-realm=asgard]{--accent-ink:#181409}html[data-realm=asgard] .today .fea
 .vrportrait:is([style*="muspelheim.webp"],[style*="asgard.webp"],[style*="niflheim.webp"]){background-position:94% center}
 html[data-realm=muspelheim]{--r080b11:#110809;--r121721:#211213;--r1e2635:#351e20;--rf5f8ff:#fef6f6;--r273040:#402729;--ra1aec2:#c2a4a1;--r2869ef:#ef3928;--r152e59:#56181d;--r79acff:#f68c82;--r103b36:#3b1014;--r040a16:#140607;--r030917:#140607;--r03091795:#14060795;--r071222:#20090b;--raecfff29:#f9b9b429;--rc4dcff:#fbccc8;--r020817:#140507;--r62acff:#f4786d;--r2590ff:#f04434;--re2ebfb:#fbe4e2;--r0057ef33:#de221133;--rc5d2e6:#e6c8c5;--r609cff:#f4776b;--r050b18:#170608;--r07122b99:#270b0d99;--r050b1855:#17060855;--rdae6fa:#faddda;--r131d31d9:#311315d9;--r020f1b:#170608;--r0a2031:#2e0d10;--r102e42:#401216;--r18384b:#4b181c;--radc2cf:#cfb0ad;--r176d91:#83252d;--r6ec2e4:#e4786e;--r103449:#451418;--r359fc3:#c34135;--r07192a:#260b0d;--r0b2437:#330f12;--r082034e8:#2f0d10e8;--r06192922:#250a0d22;--rc5dae8:#e8c8c5;--r091c2e:#2b0c0f;--r061524bd:#21090bbd;--r66c0e3:#e37066;--r59b5df55:#df645955;--r041322:#1e080a;--r051625ec:#21090bec;--r04132388:#1e090a88;--r041321bb:#1d080abb;--r01101a:#150607;--rb2e6ff:#fabdb7;--r81dafe:#f69289;--r020b16:#130506;--r95ddff:#f8a49c;--r627a90:#906662;--r071625:#220a0c;--r3c7692:#92433c;--r8cdafe:#f79b93;--r071524:#22090b;--r081622:#21090b;--r8ad3f4:#f4938a;--rc2e3ff08:#fbcbc608;--rc7ebff03:#fbcfcb03;--rd2f1ff12:#fcd8d512;--r69d5ff66:#f57e7366;--re4f6ffbb:#fde8e6bb;--rb9e5ff27:#fac3be27;--r102738:#381013;--r041522:#1e080a;--ra1e1ff24:#f8aea824;--r48627a:#7a4c48;--ra4e8ff:#f9b1aa;--r0e334d:#471418;--r0b2133:#300e11;--r276080:#80272e;--r8dd9ff:#f79d95;--r98d9ff:#f8a79f;--r0e3047:#421317;--rf4fbff:#fef6f5;--r5486a4:#a45b54;--r93ddff:#f7a29b;--rb3e5ff:#fabeb8;--r8bddff14:#f79b9314;--re1f7ff26:#fde5e326;--rb3ddf940:#f9b9b340;--ra7ddff38:#f9b3ad38;--r318dff40:#f14e3f40;--r3df9e973:#f1534573;--r519aff62:#f36a5d62;--r4b65802b:#804f4b2b;--r102c42:#401216;--r0b2338dc:#340f12dc;--r071725:#220a0c;--r23435b:#5b2328;--r96d5f7:#f79e96;--r62b6e1:#e16d62;--r041524:#1f090b;--r7ac6ee:#ee847a;--r29506b:#6b292e;--r102e45:#421317;--r091e32:#2e0d10;--re2f2ff:#fde6e4;--r294052:#52292c;--r93dcff:#f7a29b;--r98dfff:#f8a79f;--r58bde8:#e86458;--r8cdfff:#f79c94;--r9ce4ff:#f8aaa3;--r092541:#3a1014;--r59c8ff32:#f3716532;--r37a2ee:#ee4637;--r03101b:#170708;--r86d7ff:#f7978e;--r112d43:#421216;--r0a1a2b:#290c0e;--r298db6:#b63529;--r85e2ff:#f6968e;--r0d324a:#441317;--r020d16:#130506;--rd4eefd:#fcd8d5;--rebf6ff:#feeeec;--r18384e:#4e181c;--r071926:#230a0c;--racc9dc:#dcb0ac;--r5f95ac:#ac655f;--r092235:#300e11;--r87d7ff:#f7988f;--r00102099:#19070999;--r4ca9d577:#d5574c77;--r89d4ff:#f79a91;--r031420:#1b0809;--r102f46:#431317;--r081b2b:#280b0e;--r335673:#733338;--r9ddcfa:#f8a79f;--r9cd7f6:#f6a49c;--r012239:#2d0d0f;--r1e3a50:#501e22;--re1f1fb:#fbe3e1;--r0a253be8:#360f12e8;--r99cde93d:#e9a0993d;--r234459:#592327;--r0e2a40:#3d1115;--r0a2032:#2f0d10;--r1d3e55:#551d22;--re6f6ff:#fdeae8;--r234258:#582327;--ra5c6db:#dbaaa5;--r79cdf4:#f48379;--r0b263afc:#360f12fc;--re3f6ff:#fde7e5;--r39617a:#7a393e;--r183c56:#56181d;--r9adfff:#f8a8a1;--r1c6386:#7e242b;--r153a55:#53171c;--r071d2e:#290c0e;--r234056:#562327;--rabccdf:#dfafab;--r7fd3ff:#f69188;--r081c2e:#2a0c0e;--r071e32ad:#2c0d0fad;--r071e32:#2c0d0f;--r29445c:#5c292d;--rebf8ff:#feeeec;--rb6d5e8:#e8bab6;--r8fd3f4:#f4978f;--r0d263a:#371013;--rdfecf7:#f7e1df;--r1e5273:#712027;--r081e2f:#2b0c0f;--r02111e:#190709;--rf5fbff:#fef6f6;--r48718c:#8c4e48;--r010812e8:#0f0405e8;--r73bde19c:#e17c739c;--r84cae864:#e88c8464;--r030e1caa:#180708aa;--r95d4ef:#ef9c95;--r010911de:#0e0405de;}
 html[data-realm=muspelheim][data-style=dbs][data-theme=dark]{--bg:#10090b;--surface:#221216;--surface2:#381b20;--line:#52272b;--muted:#d5b7b3;--accent:#b42735;--accent-text:#ff9686;--accent-soft:#471920;}
-html[data-realm=muspelheim] .todayw .today .card.flowcard{background:linear-gradient(90deg,var(--surface) 8%,transparent 96%),url(muspelheim.webp) 70% 50%/cover}
+html[data-realm=muspelheim] .todayw .today .card.flowcard{background:linear-gradient(90deg,var(--surface) 8%,transparent 96%),var(--op-muspelheim,url(muspelheim.webp)) 70% 50%/cover}
 html[data-realm=asgard]{--r080b11:#08110e;--r121721:#12211c;--r1e2635:#1e352d;--rf5f8ff:#fdfbf7;--r273040:#274037;--ra1aec2:#c2b7a1;--r2869ef:#dba63c;--r152e59:#1c523f;--r79acff:#eacb8e;--r103b36:#13382b;--r040a16:#07130f;--r030917:#07130f;--r03091795:#07130f95;--r071222:#0a1f18;--raecfff29:#f2e0bb29;--rc4dcff:#f6e8cd;--r020817:#06130e;--r62acff:#e7c37a;--r2590ff:#ddab47;--re2ebfb:#faf2e3;--r0057ef33:#ca932533;--rc5d2e6:#e6dbc5;--r609cff:#e6c279;--r050b18:#071611;--r07122b99:#0d251d99;--r050b1855:#07161155;--rdae6fa:#f8efdc;--r131d31d9:#133127d9;--r020f1b:#071611;--r0a2031:#0f2c22;--r102e42:#153d2f;--r18384b:#194a39;--radc2cf:#cfc4ad;--r176d91:#2b7d60;--r6ec2e4:#e4bd6e;--r103449:#174233;--r359fc3:#c39435;--r07192a:#0c251c;--r0b2437:#113126;--r082034e8:#0f2d22e8;--r06192922:#0c231b22;--rc5dae8:#e8dcc5;--r091c2e:#0e2920;--r061524bd:#0b1f18bd;--r66c0e3:#e3b966;--r59b5df55:#dfb25955;--r041322:#0a1c16;--r051625ec:#0b1f18ec;--r04132388:#0a1d1688;--r041321bb:#091c15bb;--r01101a:#07140f;--rb2e6ff:#f3e1be;--r81dafe:#ebce94;--r020b16:#06120e;--r95ddff:#efd6a5;--r627a90:#908162;--r071625:#0b2119;--r3c7692:#92753c;--r8cdafe:#edd29d;--r071524:#0b2019;--r081622:#0b1f18;--r8ad3f4:#ebce93;--rc2e3ff08:#f6e8cb08;--rc7ebff03:#f6e9d003;--rd2f1ff12:#f8eed912;--r69d5ff66:#e8c58066;--re4f6ffbb:#fbf5e8bb;--rb9e5ff27:#f4e4c427;--r102738:#123629;--r041522:#0a1c16;--ra1e1ff24:#f0dbb024;--r48627a:#7a6948;--ra4e8ff:#f1dcb2;--r0e334d:#174434;--r0b2133:#102e24;--r276080:#2b7c60;--r8dd9ff:#edd39f;--r98d9ff:#efd7a8;--r0e3047:#163f31;--rf4fbff:#fdfbf6;--r5486a4:#a48954;--r93ddff:#eed5a4;--rb3e5ff:#f3e2bf;--r8bddff14:#edd29d14;--re1f7ff26:#faf3e626;--rb3ddf940:#f2dfba40;--ra7ddff38:#f1ddb538;--r318dff40:#dfb05140;--r3df9e973:#e0b25673;--r519aff62:#e4bc6c62;--r4b65802b:#806e4b2b;--r102c42:#153d2f;--r0b2338dc:#113226dc;--r071725:#0b2119;--r23435b:#235b47;--r96d5f7:#edd3a0;--r62b6e1:#e1b762;--r041524:#0a1e17;--r7ac6ee:#e8c580;--r29506b:#296b54;--r102e45:#163f31;--r091e32:#0f2c22;--re2f2ff:#fbf4e6;--r294052:#295244;--r93dcff:#eed5a4;--r98dfff:#efd7a8;--r58bde8:#e2b65e;--r8cdfff:#edd39e;--r9ce4ff:#f0d9ab;--r092541:#13372a;--r59c8ff32:#e5bf7332;--r37a2ee:#ddab48;--r03101b:#081611;--r86d7ff:#ecd099;--r112d43:#153f30;--r0a1a2b:#0e271e;--r298db6:#b68729;--r85e2ff:#ecd098;--r0d324a:#164132;--r020d16:#06120e;--rd4eefd:#f8eed9;--rebf6ff:#fcf7ee;--r18384e:#1a4c3a;--r071926:#0b221a;--racc9dc:#dcccac;--r5f95ac:#ac925f;--r092235:#102e24;--r87d7ff:#ecd19a;--r00102099:#08181299;--r4ca9d577:#d5a74c77;--r89d4ff:#edd29b;--r031420:#091a14;--r102f46:#164031;--r081b2b:#0d261d;--r335673:#33735d;--r9ddcfa:#efd7a8;--r9cd7f6:#eed5a4;--r012239:#0f2b21;--r1e3a50:#1e503f;--re1f1fb:#faf2e2;--r0a253be8:#123328e8;--r99cde93d:#e9ce993d;--r234459:#235946;--r0e2a40:#143a2d;--r0a2032:#0f2d22;--r1d3e55:#1d5541;--re6f6ff:#fbf5ea;--r234258:#235845;--ra5c6db:#dbc9a5;--r79cdf4:#e9c784;--r0b263afc:#123328fc;--re3f6ff:#fbf4e7;--r39617a:#397a63;--r183c56:#1c523f;--r9adfff:#efd8aa;--r1c6386:#29795d;--r153a55:#1b4f3d;--r071d2e:#0e271e;--r234056:#235644;--rabccdf:#dfceab;--r7fd3ff:#ebce93;--r081c2e:#0e281f;--r071e32ad:#0f2a21ad;--r071e32:#0f2a21;--r29445c:#295c4a;--rebf8ff:#fcf7ee;--rb6d5e8:#e8d7b6;--r8fd3f4:#ecd097;--r0d263a:#123529;--rdfecf7:#f7efdf;--r1e5273:#256c53;--r081e2f:#0e2920;--r02111e:#081812;--rf5fbff:#fdfbf7;--r48718c:#8c7548;--r010812e8:#050e0be8;--r73bde19c:#e1bc739c;--r84cae864:#e8c78464;--r030e1caa:#081712aa;--r95d4ef:#ecd098;--r010911de:#050d0ade;}
 html[data-realm=asgard][data-style=dbs][data-theme=dark]{--bg:#031611;--surface:#0b2921;--surface2:#123c30;--line:#2c4837;--muted:#c0cfc5;--accent:#d5b068;--accent-text:#f4d48f;--accent-soft:#33422b;}
-html[data-realm=asgard] .todayw .today .card.flowcard{background:linear-gradient(90deg,var(--surface) 8%,transparent 96%),url(asgard.webp) 70% 50%/cover}
+html[data-realm=asgard] .todayw .today .card.flowcard{background:linear-gradient(90deg,var(--surface) 8%,transparent 96%),var(--op-asgard,url(asgard.webp)) 70% 50%/cover}
 html[data-realm=niflheim]{--r080b11:#0b0c0e;--r121721:#16191d;--r1e2635:#232930;--rf5f8ff:#f9fafb;--r273040:#2c333b;--ra1aec2:#a1b3c2;--r2869ef:#6b8fac;--r152e59:#2f373f;--r79acff:#a9becf;--r103b36:#20252b;--r040a16:#0b0d0f;--r030917:#0b0d0f;--r03091795:#0b0d0f95;--r071222:#111418;--raecfff29:#cbd8e229;--rc4dcff:#d9e2ea;--r020817:#0b0c0e;--r62acff:#9bb3c6;--r2590ff:#7395b1;--re2ebfb:#eaeff3;--r0057ef33:#567b9933;--rc5d2e6:#cad7e1;--r609cff:#99b2c6;--r050b18:#0c0e11;--r07122b99:#15191d99;--r050b1855:#0c0e1155;--rdae6fa:#e4ebf0;--r131d31d9:#1d2227d9;--r020f1b:#0c0e11;--r0a2031:#191d22;--r102e42:#23292f;--r18384b:#2a3139;--radc2cf:#adc0cf;--r176d91:#475461;--r6ec2e4:#91abc1;--r103449:#262c33;--r359fc3:#597f9f;--r07192a:#15181c;--r0b2437:#1c2126;--r082034e8:#1a1e22e8;--r06192922:#14171b22;--rc5dae8:#cbd8e2;--r091c2e:#171b20;--r061524bd:#121518bd;--r66c0e3:#8ba7be;--r59b5df55:#809fb855;--r041322:#101316;--r051625ec:#121518ec;--r04132388:#11131688;--r041321bb:#101215bb;--r01101a:#0b0d10;--rb2e6ff:#cedae3;--r81dafe:#aec1d1;--r020b16:#0a0c0e;--r95ddff:#bbcbd9;--r627a90:#627b90;--r071625:#131619;--r3c7692:#4a6a84;--r8cdafe:#b5c7d5;--r071524:#121519;--r081622:#121518;--r8ad3f4:#adc1d1;--rc2e3ff08:#d8e1e908;--rc7ebff03:#dbe4eb03;--rd2f1ff12:#e2e9ef12;--r69d5ff66:#9fb6c966;--re4f6ffbb:#eef2f5bb;--rb9e5ff27:#d2dde627;--r102738:#1f2429;--r041522:#101316;--ra1e1ff24:#c3d1dd24;--r48627a:#48647a;--ra4e8ff:#c5d3de;--r0e334d:#272d34;--r0b2133:#1a1f24;--r276080:#475360;--r8dd9ff:#b6c8d6;--r98d9ff:#bdcdda;--r0e3047:#242a31;--rf4fbff:#f8fafb;--r5486a4:#597f9f;--r93ddff:#bacbd8;--rb3e5ff:#cedae4;--r8bddff14:#b5c7d514;--re1f7ff26:#ecf0f426;--rb3ddf940:#cbd7e140;--ra7ddff38:#c7d4df38;--r318dff40:#7b9bb540;--r3df9e973:#7f9eb773;--r519aff62:#90aac062;--r4b65802b:#4b68802b;--r102c42:#23292f;--r0b2338dc:#1c2127dc;--r071725:#131619;--r23435b:#363f48;--r96d5f7:#b7c8d6;--r62b6e1:#87a4bc;--r041524:#111417;--r7ac6ee:#9fb6c9;--r29506b:#3f4a55;--r102e45:#242a31;--r091e32:#191d22;--re2f2ff:#ecf1f5;--r294052:#343d47;--r93dcff:#bacbd8;--r98dfff:#bdcdda;--r58bde8:#85a3bb;--r8cdfff:#b5c7d6;--r9ce4ff:#c0cfdb;--r092541:#1f252b;--r59c8ff32:#95aec332;--r37a2ee:#7496b1;--r03101b:#0d0f11;--r86d7ff:#b2c4d3;--r112d43:#242a30;--r0a1a2b:#171a1e;--r298db6:#50738f;--r85e2ff:#b1c4d3;--r0d324a:#252b32;--r020d16:#0a0c0e;--rd4eefd:#e2e9ef;--rebf6ff:#f2f5f8;--r18384e:#2b333b;--r071926:#13161a;--racc9dc:#b3c6d5;--r5f95ac:#6389a8;--r092235:#1a1f24;--r87d7ff:#b2c5d4;--r00102099:#0e101299;--r4ca9d577:#7294af77;--r89d4ff:#b3c6d5;--r031420:#0f1114;--r102f46:#252b31;--r081b2b:#16191d;--r335673:#47535f;--r9ddcfa:#bdcdda;--r9cd7f6:#bacbd8;--r012239:#191d21;--r1e3a50:#2f373f;--re1f1fb:#e9eef3;--r0a253be8:#1d2228e8;--r99cde93d:#b0c3d23d;--r234459:#353e47;--r0e2a40:#21272d;--r0a2032:#1a1e22;--r1d3e55:#303942;--re6f6ff:#eff3f6;--r234258:#343d47;--ra5c6db:#aec2d2;--r79cdf4:#a2b9cb;--r0b263afc:#1d2228fc;--re3f6ff:#edf1f5;--r39617a:#4c5967;--r183c56:#2f373f;--r9adfff:#becedb;--r1c6386:#45515d;--r153a55:#2d353d;--r071d2e:#171a1e;--r234056:#333c46;--rabccdf:#b5c7d5;--r7fd3ff:#adc1d1;--r081c2e:#171b1f;--r071e32ad:#181c21ad;--r071e32:#181c21;--r29445c:#39424c;--rebf8ff:#f2f5f8;--rb6d5e8:#c2d0dc;--r8fd3f4:#b0c3d3;--r0d263a:#1e2329;--rdfecf7:#e5ecf1;--r1e5273:#3e4853;--r081e2f:#171b20;--r02111e:#0e1012;--rf5fbff:#f9fafb;--r48718c:#4c6d88;--r010812e8:#08090be8;--r73bde19c:#92acc29c;--r84cae864:#a2b8ca64;--r030e1caa:#0d0f12aa;--r95d4ef:#b1c4d3;--r010911de:#08090ade;}
 html[data-realm=niflheim][data-style=dbs][data-theme=dark]{--bg:#0d1014;--surface:#1b2026;--surface2:#2a3138;--line:#363f4a;--muted:#c2ccd5;--accent:#526478;--accent-text:#e1ecf9;--accent-soft:#343f4d;}
-html[data-realm=niflheim] .todayw .today .card.flowcard{background:linear-gradient(90deg,var(--surface) 8%,transparent 96%),url(niflheim.webp) 70% 50%/cover}
+html[data-realm=niflheim] .todayw .today .card.flowcard{background:linear-gradient(90deg,var(--surface) 8%,transparent 96%),var(--op-niflheim,url(niflheim.webp)) 70% 50%/cover}
 </style><style>
 /* Keep field focus and repeated taps at the same scale, including in sheets. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -793,7 +793,7 @@ for (const eventName of ["gesturestart","gesturechange"]) {
 .x17 .vrow{gap:12px;font-size:13px;align-items:baseline}.x17 .vrow b{text-align:right;max-width:60%}
 .x17 label{display:block}.x17 summary{cursor:pointer;font-weight:650}.x17 pre{white-space:pre-wrap}
 .x17 progress{display:block;width:100%;accent-color:var(--accent-text);margin-top:10px}
-.hero17{padding:24px 16px;background:linear-gradient(95deg,#030c17f7,#030c1770),url(fjell.webp) center/cover;border-radius:16px;color:white;font-size:13px}
+.hero17{padding:24px 16px;background:linear-gradient(95deg,#030c17f7,#030c1770),var(--op-fjell,url(fjell.webp)) center/cover;border-radius:16px;color:white;font-size:13px}
 .hero17 h2{font:32px OperatorDisplay,Inter;letter-spacing:.04em;text-transform:uppercase;margin:9px 0}
 .hero17 small{color:white;font-weight:650;letter-spacing:.1em}
 .coach17,.bar17{background:var(--surface2);padding:10px 12px;border-radius:13px;font-size:13px;margin:10px 0}
@@ -1014,7 +1014,7 @@ html[data-realm=asgard] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia(.65
 #app:is([data-screen=progress],[data-screen=body],[data-screen=photos],[data-screen=tests],[data-screen=settings],[data-screen=brain],[data-screen=bloods]){--scene:99.6%}
 #app .top{position:relative;isolation:isolate}
 #app .top.topc{min-height:clamp(77px,23vw,122px);margin-block:-12px 11px;gap:8px}
-#app .top:before{content:"";position:absolute;pointer-events:none;inset:-6px -16px;z-index:-1;background:url(halls31.webp) center var(--scene,66.55%)/100% 406% no-repeat;mask:linear-gradient(transparent,#000 16%,#000 66%,transparent)}
+#app .top:before{content:"";position:absolute;pointer-events:none;inset:-6px -16px;z-index:-1;background:var(--op-halls31,url(halls31.webp)) center var(--scene,66.55%)/100% 406% no-repeat;mask:linear-gradient(transparent,#000 16%,#000 66%,transparent)}
 #app .top:after{content:"";position:absolute;pointer-events:none;inset:-6px -16px;z-index:-1;background:linear-gradient(90deg,var(--bg),transparent 75%,#0006);mask:linear-gradient(transparent,#000 20% 75%,transparent)}
 html[data-realm=muspelheim] #app .top:before{filter:sepia(.85) hue-rotate(318deg) saturate(1.85)}
 html[data-realm=asgard] #app .top:before{filter:sepia(.5) hue-rotate(310deg) saturate(.8)}
@@ -1053,7 +1053,7 @@ html[data-realm=niflheim] #app .top:before{filter:grayscale(.82)}
 #app .day.upnext{border-color:transparent;box-shadow:inset 3px 0 var(--accent-text);background:linear-gradient(110deg,var(--surface2),var(--surface))}
 #app .day h3{font-size:18px;line-height:1.2}
 #app .day .small{font-size:13px;line-height:1.4}
-#app .card:has(.programme-name){background:linear-gradient(105deg,var(--surface) 25%,transparent),linear-gradient(#00111b88,#00111baa),url(fjell.webp) center/cover}
+#app .card:has(.programme-name){background:linear-gradient(105deg,var(--surface) 25%,transparent),linear-gradient(#00111b88,#00111baa),var(--op-fjell,url(fjell.webp)) center/cover}
 #app .live15{background:var(--slate31);border:none;box-shadow:var(--sheen31)}
 #app .live15 small{color:var(--muted);letter-spacing:.03em}
 #app[data-screen=session] .top:before{opacity:.54}
@@ -1426,7 +1426,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-text);
 </style><style>
 .c60{display:grid;gap:10px;min-width:0}.c60 .btn,.feedback60 .btn{min-height:44px}.c60 p,.feedback60 small{margin:0;color:var(--muted);line-height:1.5;font-size:14px}.c60 label{font-size:13px;min-width:0}.c60 select{width:100%;margin-top:5px}.feedback60{margin-top:16px}.feedback60 small,.c60 small{display:block;color:var(--muted);margin-top:6px}.c60 .vrow{width:100%;text-align:left;overflow-wrap:anywhere;gap:8px}.c60 .vrow b{text-align:right}.c60 .vrow span{min-width:0}
 </style><style>
-#app .wrap .card.start61{width:100%;text-align:left;padding:16px 18px;background:linear-gradient(97deg,var(--surface) 5%,#08131de3 51%,transparent),url(fjell.webp) center/cover!important;color:white;gap:6px}
+#app .wrap .card.start61{width:100%;text-align:left;padding:16px 18px;background:linear-gradient(97deg,var(--surface) 5%,#08131de3 51%,transparent),var(--op-fjell,url(fjell.webp)) center/cover!important;color:white;gap:6px}
 .start61 small{color:var(--accent-text);font-size:10px;letter-spacing:.15em;font-weight:620}
 .start61 h3{font-size:21px}.start61>span{font-size:13px;color:#c3d3e0}
 .start61 .mbar{margin:6px 0 0;height:3px}
@@ -1512,13 +1512,13 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .hall3 .hHero .hCrest img.brand211{height:min(6.8cqh,54px)!important;width:auto!important;max-height:100%}
 #app .top .brand211{height:36px!important;width:36px!important}
 #app .hCrest{padding:0 3px}
-#app .hall3 .hFlow.yoga45{background:linear-gradient(90deg,#070b0cf7 3%,#0c1010de 35%,#0d111130 68%,#0006),url(yoga.webp) right 41% / 77% auto no-repeat,#080c0d;box-shadow:inset 0 0 0 1px var(--hair45);border-radius:11px}
+#app .hall3 .hFlow.yoga45{background:linear-gradient(90deg,#070b0cf7 3%,#0c1010de 35%,#0d111130 68%,#0006),var(--op-yoga,url(yoga.webp)) right 41% / 77% auto no-repeat,#080c0d;box-shadow:inset 0 0 0 1px var(--hair45);border-radius:11px}
 #app .hFlow.yoga45 .hYoga{max-width:63%;text-shadow:0 1px 4px black}
 #app .hFlow.yoga45 .small{color:#e2ddd0;font-size:clamp(11px,3.1cqw,14px)}
 #app .yoga45>svg{background:#07090799;border-radius:50%;color:#ffdda2;width:28px;height:28px;padding:5px}
-#app .wrap .top.topc:before{opacity:1;background:linear-gradient(90deg,var(--bg) 22%,transparent 86%),linear-gradient(0deg,var(--bg),transparent 85%),url(rest.webp) right 37% / 65% auto no-repeat}
-#app[data-screen=food] .wrap .top.topc:before{background-image:linear-gradient(90deg,var(--bg) 22%,transparent 86%),linear-gradient(0deg,var(--bg),transparent 85%),url(asgard-conditioning.webp)}
-#app[data-screen=recover] .wrap .top.topc:before{background-image:linear-gradient(90deg,var(--bg) 22%,transparent 86%),linear-gradient(0deg,var(--bg),transparent 85%),url(yoga.webp)}
+#app .wrap .top.topc:before{opacity:1;background:linear-gradient(90deg,var(--bg) 22%,transparent 86%),linear-gradient(0deg,var(--bg),transparent 85%),var(--op-rest,url(rest.webp)) right 37% / 65% auto no-repeat}
+#app[data-screen=food] .wrap .top.topc:before{background-image:linear-gradient(90deg,var(--bg) 22%,transparent 86%),linear-gradient(0deg,var(--bg),transparent 85%),var(--op-asgard-conditioning,url(asgard-conditioning.webp))}
+#app[data-screen=recover] .wrap .top.topc:before{background-image:linear-gradient(90deg,var(--bg) 22%,transparent 86%),linear-gradient(0deg,var(--bg),transparent 85%),var(--op-yoga,url(yoga.webp))}
 #app .wrap .stack.saga50 .card.eHero,.evolution .sheet .card.eHero,.card.eHero[data-tier]{
  background:linear-gradient(90deg,#0c100f 28%,#0c100fdd 43%,transparent 72%),var(--portrait) right 12% / 55% auto no-repeat,#0b0f0d!important;
  padding:18px!important;min-height:clamp(168px,48vw,235px)!important;justify-content:center;border-radius:13px!important;box-shadow:inset 0 0 0 1px var(--hair45);gap:4px;isolation:isolate;text-align:left}
@@ -1537,7 +1537,7 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .wrap .stack .card.meal50{border-left:2px solid var(--hair45);padding-left:10px}
 #app .saga50 .title41{display:flex;align-items:center;gap:14px}
 #app .saga50 .title41:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--hair45),transparent)}
-#app .saga50 .trophy45{display:flex;align-items:center;text-align:left;padding:14px 16px;gap:14px;min-height:74px;background:linear-gradient(90deg,#171911 8%,#171911e6 40%,#17191144),url(reward-sail.webp) right 39%/67% auto no-repeat;border-radius:12px;box-shadow:inset 0 0 0 1px var(--hair45);font:bold 16px Inter;color:#fff}
+#app .saga50 .trophy45{display:flex;align-items:center;text-align:left;padding:14px 16px;gap:14px;min-height:74px;background:linear-gradient(90deg,#171911 8%,#171911e6 40%,#17191144),var(--op-reward-sail,url(reward-sail.webp)) right 39%/67% auto no-repeat;border-radius:12px;box-shadow:inset 0 0 0 1px var(--hair45);font:bold 16px Inter;color:#fff}
 .trophy45 span,.reviewLabel{flex:1}
 .trophy45 small,.reviewLabel small{display:block;font:450 12px/1.5 Inter;color:#c5c5ba;margin-top:2px}
 .trophy45 .fieldIcon{width:29px;height:29px}
@@ -1562,27 +1562,27 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .wrap .stack .card .f,.sheet .f{border:1px solid #ffffff0a}
 @media(max-width:355px){#app .review45 button.btn{gap:7px;font-size:13px}.review45 em{padding:4px}.card.eHero[data-tier] .small{font-size:11px}}
 #app .saga50 .trophy45{width:100%;background-position:center,right 19%;background-size:100% 100%,50% auto}
-#app .wrap .saga50 .card.start61{background:linear-gradient(90deg,#121610 28%,#111513d9 56%,#0002),url(legs.webp) right 13%/60% auto no-repeat!important}
+#app .wrap .saga50 .card.start61{background:linear-gradient(90deg,#121610 28%,#111513d9 56%,#0002),var(--op-legs,url(legs.webp)) right 13%/60% auto no-repeat!important}
 #app[data-screen=food] .wrap .top.topc:before{background-position:center,center,right 16%}
 #app .wrap .stack .card.dailyRings{padding:12px 6px}
 #app .wrap .pantryNav svg{stroke:var(--accent-text);color:var(--accent-text)}
 #app .wrap .card.flow45{overflow:hidden}
-#app .wrap .card.flow45:before{display:block;content:"";height:clamp(128px,39vw,180px);margin:-16px -16px 12px;background:linear-gradient(transparent 68%,var(--surface)),url(yoga.webp) 50% 47% /cover}
+#app .wrap .card.flow45:before{display:block;content:"";height:clamp(128px,39vw,180px);margin:-16px -16px 12px;background:linear-gradient(transparent 68%,var(--surface)),var(--op-yoga,url(yoga.webp)) 50% 47% /cover}
 #app .flow-chip.on{box-shadow:inset 0 0 0 1px var(--accent-text)}
 #app .yoga-stage{background:radial-gradient(ellipse at center,var(--tint45),transparent 70%)}
 .rankView::backdrop{background:#090b0afa}
 .rankView img[src="evo0.webp"]{height:min(105vw,66dvh);object-fit:cover;object-position:90% center}
 #app .wrap .stack .card.eHero:not([data-tier="0"]),.sheet .card.eHero:not([data-tier="0"]){background-size:cover,auto 100%!important}
-#app .wrap:has(.yoga-stage){background:linear-gradient(180deg,var(--bg) 2%,color-mix(in srgb,var(--bg) 92%,transparent) 44%,#080b0b99 85%,var(--bg)),url(yoga.webp) 58% bottom / auto 64% no-repeat}
+#app .wrap:has(.yoga-stage){background:linear-gradient(180deg,var(--bg) 2%,color-mix(in srgb,var(--bg) 92%,transparent) 44%,#080b0b99 85%,var(--bg)),var(--op-yoga,url(yoga.webp)) 58% bottom / auto 64% no-repeat}
 #app .yoga-stage{min-height:min(60dvh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #app .yoga-stage .pose{font-family:Inter;font-weight:720;letter-spacing:-.035em}
 #app .yoga-stage .ring{background:#0a0d0cc9;border-radius:50%}
-#app .saga50 .trophy45{background-image:linear-gradient(90deg,#171911 20%,#171911 50%,#17191130 90%),url(reward-sail.webp)}
+#app .saga50 .trophy45{background-image:linear-gradient(90deg,#171911 20%,#171911 50%,#17191130 90%),var(--op-reward-sail,url(reward-sail.webp))}
 
 </style><style>
 #app .medals,.sheet .medals{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 5px;padding:8px 10px;background:#0a0c0b;border-radius:8px}
 .medals svg.ribbon47{max-width:none;display:block;width:100%}
-#app .banner15,.sheet .banner15{border:1px solid var(--hair45);border-radius:14px;background:linear-gradient(90deg,#121512 27%,#121512cc 54%,transparent),url(evo5.webp) right 26% / 51% auto no-repeat,#121512;color:#faf8ee;padding:22px 16px;text-align:left}
+#app .banner15,.sheet .banner15{border:1px solid var(--hair45);border-radius:14px;background:linear-gradient(90deg,#121512 27%,#121512cc 54%,transparent),var(--op-evo5,url(evo5.webp)) right 26% / 51% auto no-repeat,#121512;color:#faf8ee;padding:22px 16px;text-align:left}
 .banner15 h2{letter-spacing:-.04em;font-size:24px}
 #app .banner15 .tiny,.sheet .banner15 .tiny,.trial13 small{color:var(--accent-text)}
 #app .banner15 small,.sheet .banner15 small{color:#dddcd4;display:block;max-width:65%}
@@ -1606,6 +1606,14 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .hall3 .hHero .hCrest img.brand211{width:auto!important;height:min(7cqh,55px)!important;max-height:100%}
 #app .wrap .top img.brand211{width:46px!important;height:37px!important;max-width:100%}
 .welcome50 img[src="axes.webp"]{width:54px;height:44px}
+</style><style>
+.clan14 label{cursor:pointer;color:var(--muted);font-weight:600}
+.clan14 input:checked+img,.clan14 input:focus-visible+img{border-color:var(--accent-text);box-shadow:0 0 0 1px var(--accent-text);filter:none}
+.clan14 label:has(input:checked){color:var(--accent-text)}
+.clan14 img{object-fit:cover;object-position:center 25%}
+html:not([data-operator="0"]) #app .wrap .stack.saga50 .card.eHero[data-tier],html:not([data-operator="0"]) .sheet .card.eHero[data-tier]{background:linear-gradient(90deg,#0c100f 27%,#0c100fe6 43%,transparent 70%),var(--portrait) right top / auto 100% no-repeat,#0b0f0d!important}
+html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45{background-size:cover,58% auto;background-position:center,right 11%}
+html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45 .hYoga{max-width:58%}
 </style></head>
 <body>
 <div id="app"></div>
@@ -1999,7 +2007,7 @@ function state40(){return S.year40??={}}
 function key40(w,id=""){return cycOf(R40)+"|"+w+"|"+id}
 function mode40(w,id){return state40().modes?.[key40(w,id)]||60}
 function lite40(w){return !!state40().light?.[key40(w)]}
-function pic40(w){return PRIVATE_ART?"phase40-"+phases40.indexOf(phase40(w))+".webp":"ship.webp"}
+function pic40(w){return PRIVATE_ART?operatorPhoto("phase40-"+phases40.indexOf(phase40(w))+".webp"):"ship.webp"}
 function day40(w){return shiftDay(start40,(w-1)*7)}
 function date40(k){return toDate(k).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function paused40(p){return !!S.breaks40?.[p.id]}
@@ -2862,7 +2870,29 @@ function formLookup15(name){const n=String(name||"");for(const [re,fig,mus,cues]
 function figure(fig,size=130){const f=FIGS[fig]||FIGS.stretch;return `<svg width="${size}" height="${size*.75}" viewBox="0 0 120 90"><circle cx="${f.h[0]}" cy="${f.h[1]}" r="5.5" fill="var(--accent)"/>${f.p.map(d=>{const prop=/^M[\d.]+ [\d.]+(h[\d.]+|H[\d.]+|v12)$/.test(d);return `<path d="${d}" fill="none" stroke="${prop?"var(--muted)":"var(--accent)"}" stroke-width="${prop?3:4.2}" stroke-linecap="round" stroke-linejoin="round" opacity="${prop?.7:1}"/>`;}).join("")}</svg>`;}
 
 /* ================= RENDER ROOT ================= */
+const operatorBackgrounds=["asgard", "asgard-conditioning", "evo5", "fjell", "halls31", "legs", "muspelheim", "niflheim", "rest", "reward-sail", "ship", "yoga"];
+function operatorId(){
+ const id=Number(S.profile?.avatar);
+ return [1,2,3].includes(id)?id:0
+}
+function operatorPhoto(file){
+ const id=operatorId();
+ if(!id||!file||file.startsWith("operators/"))return file;
+ const name=file.replace(/\.webp$/,"");
+ let n=({push:7,hall:7,ship:7,fjell:8,halls31:7,legs:8,arms:9,pull:10,full:11,conditioning:12,rest:13,recovery:14,yoga:14,"reward-raven":6,"reward-sail":4,"reward-anvil":10})[name];
+ if(name.startsWith("evo"))n=[1,2,3,4,5,6,11,13][Number(name.slice(3))];
+ if(name.startsWith("day62-"))n=7+Number(name.slice(6));
+ if(name.startsWith("phase40-"))n=[7,9,11,12,8,10,5,6][Number(name.slice(8))];
+ if(name.startsWith("muspelheim"))n=15;
+ if(name.startsWith("asgard"))n=3;
+ if(name.startsWith("niflheim"))n=4;
+ return n?'operators/'+id+'-'+n+'.webp':file
+}
 function render(){
+ const opRoot=document.documentElement;
+ opRoot.dataset.operator=operatorId();
+ for(const k of operatorBackgrounds) opRoot.style.setProperty("--op-"+k,'url("'+operatorPhoto(k+".webp")+'")');
+
  document.documentElement.dataset.realm=realm16();
  document.querySelector('meta[name="theme-color"]').content=({muspelheim:"#10090b",asgard:"#031611",niflheim:"#0d1014"})[realm16()]||"#090d11";
   if(U.view!=="session")U.progOverride=null;
@@ -2974,7 +3004,7 @@ function vTrain(){
    <div class="rail41"><h3>This week</h3>${p.id===R40?'<button data-a="go" data-v="programmes">Programme library &nbsp;›</button>':vBtn("Calendar","Calendar")}</div>
    <div class="lineup41">
    ${p.days.map((d,i)=>{const dn=isSessionDone(p.id,w,d.id);const n=sessionFor(p,d.id,w).reduce((a,g)=>a+g.ex.length,0);const ld=lastDone(p.id,d.id);
-     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${portrait62(p,d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
+     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${operatorPhoto(portrait62(p,d))}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
    </div>
    ${p.id===R40?"":`<button class="btn ghost" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Selection</button>`}
    <h3 class="title41">Training tools</h3>
@@ -2995,7 +3025,7 @@ function vProgrammes(){
 
    ${allProgs().map((p,idx)=>{const on=p.id===S.prog;const w=S.progWeek[p.id];const n=S.completions.filter(c=>c.prog===p.id).length;
      const cover=p.id===R40?pic40(W(p)):p.id==="mjolnir"?"phase40-6.webp":["fjell","push","full","legs","conditioning","pull","arms","recovery"][idx%8]+".webp";
-     return `<div class="library40" data-plan="${esc(p.id)}" style="--cover:url(${cover})">
+     return `<div class="library40" data-plan="${esc(p.id)}" style="--cover:url(${operatorPhoto(cover)})">
       <div class="row between"><h3 class="ell programme-name">${esc(p.name)}</h3>${on?`<span class="pill acc">Active</span>`:p.custom?`<button class="del" data-a="delProg" data-p="${p.id}" aria-label="Delete">×</button>`:""}</div>
       <div class="small muted ell" style="margin-top:3px">${esc(p.sub||p.days.map(d=>d.name).join(" · "))}</div>
       <div class="row wrapx" style="gap:6px;margin-top:10px"><span class="pill">${p.weeks} weeks</span><span class="pill">${coreDays(p).length} days${p.days.some(d=>d.optional)?" + optional":""}</span>${p.blocks?`<span class="pill">${p.blocks.length} blocks</span>`:""}${w?`<span class="pill ok">Week ${w}</span>`:""}${n?`<span class="pill">${plural(n,"session")}</span>`:""}</div>
@@ -6859,7 +6889,7 @@ function vRank(){
  const names=["Recruit","Candidate","Patrol","Specialist","Team Lead","Tier One"],kit=["Training kit","Field jacket","Patrol kit","Arctic kit","Helmet","Comms headset"],levels=[1,10,25,50,75,100],score=sessions.length+weeks,level=Math.min(100,score+1),i=levels.filter(x=>x<=level).length-1;
  return {i,names,kit,levels,score,sessions,weeks,level}
 }
-function evoPic(j){return PRIVATE_ART?"evo"+j+".webp":"ship.webp"}
+function evoPic(j){return PRIVATE_ART?operatorPhoto("evo"+j+".webp"):"ship.webp"}
 function showPortrait(rank){
  const {names,i,kit}=vRank();
  if(!Number.isInteger(rank)||rank<0||rank>i)return;
@@ -7259,7 +7289,7 @@ function weather152(sky){
 
 function skyFor(pic){
  const sky=({muspelheim:"embers",asgard:"aurora",niflheim:"blizzard"})[realm16()]||({"day62-0":"rain","day62-1":"blizzard","day62-2":"embers","day62-3":"snow","day62-4":"blizzard","day62-5":"rain",push:"snow",pull:"snow",legs:"blizzard",arms:"embers",full:"blizzard",conditioning:"rain",rest:"embers",recovery:"aurora",ship:"rain"})[pic.split(".")[0]]||"snow";
- return `<div class="vrportrait" data-sky="${sky}" style="background-image:url(${pic})"><span aria-hidden="true" class="atmos">${weather152(sky)}</span></div>`
+ return `<div class="vrportrait" data-sky="${sky}" style="background-image:url(${operatorPhoto(pic)})"><span aria-hidden="true" class="atmos">${weather152(sky)}</span></div>`
 }
 function warHorn(){
  const c=ac();if(!c){toast("Audio unavailable on this device");return}
@@ -7279,7 +7309,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.3</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.4</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7378,18 +7408,19 @@ function challenge20(){
  const n=[12,10,16][i];if(e&&count>=n&&!e.win){e.win=k;save()}
  return `<div class="card"><div class="bar20" style="color:${e?.win?"#eab966":"var(--accent-text)"}">${badge20(i)}<h3>${name}</h3>${e?.win?"Earned":e?count+" / "+n:btn20("join","Join",i)}</div><p>${desc}${e&&i!==1?" · "+e.goal+(i===0?" steps":" g"):""}</p>${e?`<progress max="${n}" value="${count}"></progress>`:""}</div>`
  }).join("");
- const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
+ const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=49;
+const build20=50;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.3</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.4</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.0.4 · Operator selection","Choose Alpha, Bravo, Charlie or Delta during setup or in your operator profile. Each has individual training portraits and rank artwork. Changing operator keeps your logs and training plan.")}
  ${box17("v1.0.3 · Embroidered patch","The embroidered Commando patch now appears across TIER ONE, including the app icon and workout cards.")}
  ${box17("v1.0.2 · Commando","New dagger insignia on the home screen, app icon, opening screen and workout cards.")}
  ${box17("v1.0.1 · Service record","Six service ribbons recognise training and nutrition milestones. Updated Progress, coaching reviews, operator portraits and Daily Yoga.")}
@@ -7404,7 +7435,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.0.3 is current")
+ }else if(manual)toast("TIER ONE v1.0.4 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7752,14 +7783,14 @@ function options14(a,x){return a.map(v=>`<option ${x===v?"selected":""}>${v}</op
 function fields14(){
  const p=PROF();
  return `<div class="grid2"><label class="l">Training goal<select class="f" name="focus">${options14(goals14,p.focus)}</select></label><label class="l">Experience<select class="f" name="level">${options14(skills14,p.level)}</select></label></div>
- <div><div class="l">Choose your operator</div><div class="clan14">${operators14.map((x,i)=>`<label><input type="radio" name="avatar" value="${i}" ${i===(+p.avatar||0)?"checked":""}><img src="clan${i}.webp" alt="">${x}</label>`).join("")}</div></div>`
+ <div><div class="l">Choose your operator</div><div role="radiogroup" aria-label="Choose your operator" class="clan14">${operators14.map((x,i)=>`<label><input type="radio" name="avatar" value="${i}" ${i===(+p.avatar||0)?"checked":""}><img src="clan${i}.webp" alt="">${x}</label>`).join("")}</div></div>`
 }
 function profile14(fd){
  const p=PROF();if(goals14.includes(fd.focus))p.focus=fd.focus;if(skills14.includes(fd.level))p.level=fd.level;p.avatar=+fd.avatar||0;
 }
 function identity14(){
  const p=PROF(),i=operators14[p.avatar]?+p.avatar:0;
- return `<button class="card id14" data-a="vrProfile"><img src="clan${i}.webp" alt="${operators14[i]}"><span><small class="tiny">Operator profile</small><b>${esc(p.name||"Choose your operator")}</b><small>${esc(p.focus||"Set goal")} · ${esc(p.level||"Experience")}</small></span>›</button>`
+ return `<button class="card id14" data-a="vrProfile"><img src="clan${i}.webp" alt="${operators14[i]}"><span><small class="tiny">Operator profile · ${operators14[i]}</small><b>${esc(p.name||"Choose your operator")}</b><small>${esc(p.focus||"Set goal")} · ${esc(p.level||"Experience")}</small></span>›</button>`
 }
 function edit14(){
  const p=PROF();vPanel("Operator profile",`<form class="stack" id="hero14"><label class="l">Name<input class="f" name="name" maxlength="24" value="${esc(p.name||"")}"></label>${fields14()}<div class="small muted">These choices personalise your coaching. Your current programme stays in place.</div><button class="btn">Save profile</button></form>`,true)
@@ -8120,7 +8151,7 @@ async function makeShareFile(s){
  const sky=x.createLinearGradient(0,0,450,1350);sky.addColorStop(0,"#143750");sky.addColorStop(.65,"#051523");sky.addColorStop(1,"#081d2e");x.fillStyle=sky;x.fillRect(0,0,1080,1350);
  try{await document.fonts.load("700 40px Inter")}catch{}
  const img=new Image();
- try{if(location.protocol==="file:")throw Error();img.src="./ship.webp";await img.decode();x.drawImage(img,525,-80,640,640);
+ try{if(location.protocol==="file:")throw Error();img.src=operatorPhoto("ship.webp");await img.decode();x.drawImage(img,525,-80,640,640);
  const g=x.createLinearGradient(525,0,1080,0);g.addColorStop(0,"#102e45");g.addColorStop(1,"#09233b22");x.fillStyle=g;x.fillRect(525,0,555,560);
  const fade=x.createLinearGradient(0,120,0,555);fade.addColorStop(0,"#0a203000");fade.addColorStop(1,"#071c2b");x.fillStyle=fade;x.fillRect(0,120,1080,445)
  }catch{}
@@ -8157,10 +8188,10 @@ const realms16=[
 function current16(){return realms16.find(r=>r[0]===VP().realm)||realms16[0]}
 function realm16(){return current16()[0]}
 function realmRow16(){
- return `<button class="realmRow16" data-a="vrRealms"><img src="${current16()[3]}" alt=""><strong>Environments</strong><span>${current16()[1]} ›</span></button>`
+ return `<button class="realmRow16" data-a="vrRealms"><img src="${operatorPhoto(current16()[3])}" alt=""><strong>Environments</strong><span>${current16()[1]} ›</span></button>`
 }
 function choose16(){
- vPanel("Environments",`<div class="muted">Choose an environment for your training.</div><div class="realms16">${realms16.map(([id,name,sub,img,hue])=>`<button class="land16" data-a="vrRealm16" data-realmid="${id}" aria-pressed="${realm16()===id}" style="--rim:${hue};background-image:linear-gradient(90deg,#03080ef5,#03080e9c 48%,#03080e08 90%),url(${img})"><span>${name}</span><b>${name}</b><small>${sub}</small>${realm16()===id?'<i>✓</i>':''}</button>`).join("")}</div>`,true)
+ vPanel("Environments",`<div class="muted">Choose an environment for your training.</div><div class="realms16">${realms16.map(([id,name,sub,img,hue])=>`<button class="land16" data-a="vrRealm16" data-realmid="${id}" aria-pressed="${realm16()===id}" style="--rim:${hue};background-image:linear-gradient(90deg,#03080ef5,#03080e9c 48%,#03080e08 90%),url(${operatorPhoto(img)})"><span>${name}</span><b>${name}</b><small>${sub}</small>${realm16()===id?'<i>✓</i>':''}</button>`).join("")}</div>`,true)
 }
 function apply16(id){
  if(!realms16.some(r=>r[0]===id))return;
