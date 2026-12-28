@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.2.3">
+<meta name="application-version" content="TIER ONE · 1.2.4">
 
 
 
@@ -1515,7 +1515,7 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .hall3 .hHero .hCrest img.brand211{height:min(6.8cqh,54px)!important;width:auto!important;max-height:100%}
 #app .top .brand211{height:36px!important;width:36px!important}
 #app .hCrest{padding:0 3px}
-#app .hall3 .hFlow.yoga45{background:linear-gradient(90deg,#070b0cf7 3%,#0c1010de 35%,#0d111130 68%,#0006),var(--op-yoga,url(yoga.webp)) right 41% / 77% auto no-repeat,#080c0d;box-shadow:inset 0 0 0 1px var(--hair45);border-radius:11px}
+#app .hall3 .hFlow.yoga45{background:linear-gradient(90deg,#070b0cf7 3%,#0c1010de 35%,#0d111108 70%,#0004),url(yoga-loch.webp) 72% 55% / cover no-repeat,#080c0d;box-shadow:inset 0 0 0 1px var(--hair45);border-radius:11px}
 #app .hFlow.yoga45 .hYoga{max-width:63%;text-shadow:0 1px 4px black}
 #app .hFlow.yoga45 .small{color:#e2ddd0;font-size:clamp(11px,3.1cqw,14px)}
 #app .yoga45>svg{background:#07090799;border-radius:50%;color:#ffdda2;width:28px;height:28px;padding:5px}
@@ -1570,7 +1570,9 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 #app .wrap .stack .card.dailyRings{padding:12px 6px}
 #app .wrap .pantryNav svg{stroke:var(--accent-text);color:var(--accent-text)}
 #app .wrap .card.flow45{overflow:hidden}
-#app .wrap .card.flow45:before{display:block;content:"";height:clamp(128px,39vw,180px);margin:-16px -16px 12px;background:linear-gradient(transparent 68%,var(--surface)),var(--op-yoga,url(yoga.webp)) 50% 47% /cover}
+#app .wrap .card.flow45:before{display:block;content:"";height:clamp(128px,39vw,180px);margin:-16px -16px 12px;background:linear-gradient(transparent 68%,var(--surface)),var(--op-yoga,url(yoga.webp)) 50% 3% /cover}
+html[data-operator="0"] #app .wrap .card.flow45:before{background-image:linear-gradient(transparent 75%,var(--surface)),url(yoga-alpha.webp);background-position:center,50% 29%}
+html[data-operator="0"] #app .wrap:has(.yoga-stage){--op-yoga:url(yoga-alpha.webp)}
 #app .flow-chip.on{box-shadow:inset 0 0 0 1px var(--accent-text)}
 #app .yoga-stage{background:radial-gradient(ellipse at center,var(--tint45),transparent 70%)}
 .rankView::backdrop{background:#090b0afa}
@@ -1615,8 +1617,6 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 .clan14 label:has(input:checked){color:var(--accent-text)}
 .clan14 img{object-fit:cover;object-position:center 25%}
 html:not([data-operator="0"]) #app .wrap .stack.saga50 .card.eHero[data-tier],html:not([data-operator="0"]) .sheet .card.eHero[data-tier]{background:linear-gradient(90deg,#0c100f 27%,#0c100fe6 43%,transparent 70%),var(--portrait) right top / auto 100% no-repeat,#0b0f0d!important}
-html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45{background-size:cover,58% auto;background-position:center,right 11%}
-html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45 .hYoga{max-width:58%}
 </style><style>
 /* Keep title typography independent of each screen's layout and size rules. */
 @layer titles {
@@ -7592,7 +7592,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.2.3</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.2.4</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7694,15 +7694,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=57;
+const build20=58;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.2.3</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.2.4</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.2.4 · Daily Yoga","A loch at dawn on Home and a new Warrior II portrait for Alpha inside Daily Yoga.")}
  ${box17("v1.2.3 · Home","Readiness and Mindset now have matching dials. The crosshair ring tracks today’s puzzles.")}
  ${box17("v1.2.2 · Home","The Mindset crosshair now sits to the right of the puzzle count.")}
  ${box17("v1.2.1 · Home and Progress","Alpha’s original Vanguard photo is back. Progress now groups campaign, baseline and trophy links below your rank.")}
@@ -7725,7 +7726,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.2.3 is current")
+ }else if(manual)toast("TIER ONE v1.2.4 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
