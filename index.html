@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.0.5">
+<meta name="application-version" content="TIER ONE · 1.0.6">
 
 
 
@@ -1616,6 +1616,18 @@ html{--hair45:color-mix(in srgb,var(--accent-text) 16%,transparent);--tint45:col
 html:not([data-operator="0"]) #app .wrap .stack.saga50 .card.eHero[data-tier],html:not([data-operator="0"]) .sheet .card.eHero[data-tier]{background:linear-gradient(90deg,#0c100f 27%,#0c100fe6 43%,transparent 70%),var(--portrait) right top / auto 100% no-repeat,#0b0f0d!important}
 html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45{background-size:cover,58% auto;background-position:center,right 11%}
 html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45 .hYoga{max-width:58%}
+</style><style>
+/* Keep title typography independent of each screen's layout and size rules. */
+@layer titles {
+ :is(h1,h2,h3,h4,h5,h6,[role="heading"],.exname,header>strong,.eHero strong,.eTool>b,.kit314>b,.land16>b,[data-a="vrRealms"]>strong,.victory>b,.chart50>.row>b,.planmeal>.row>b,.battle>.row>b.ell,.trophy45>span,.card.tap.row>div>div[style="font-weight:700"],.steps>li>b,.c60>summary>b,.move40>span:first-child,.reviewLabel,.pick40>b,[data-op="launch"]>b,[data-op="milestone"]>b,.hHalf>div:last-child,.hMetric>.tiny,.eRow>div>b,.card summary>span>b,.top .fit,.hHero .greeting211,.hHero .hName,.welcome50 h2,.od14>.tiny,.id14 b,.journey61 summary,.full50 summary,.card [data-a="openYoga"] .ell[style="font-weight:700"]){
+  font-family:Teko,Inter,sans-serif!important;font-weight:600!important;letter-spacing:.046em!important;text-transform:uppercase!important;-webkit-text-stroke:0!important
+ }
+ .hHalf>div:last-child,.hMetric>.tiny,.reviewLabel,[data-a="vrRealms"]>strong{font-size:clamp(15px,4.4vw,19px)!important;line-height:1.08!important}
+ .hHalf small,.reviewLabel small,.trophy45>span small{font-family:Inter,sans-serif;text-transform:none;letter-spacing:normal}
+ .hHero :is(.greeting211,.hName){font-size:min(5cqw,2.7cqh)!important;line-height:1.03!important}
+ .hYoga h2,.day h3,.kit314>b,.eTool>b,.trophy45>span,.chart50>.row>b,.card.tap.row>div>div[style="font-weight:700"]{font-size:clamp(17px,5vw,21px)!important;line-height:1.1!important}
+ .top.topc .tmid h1{line-height:1.1!important}
+}
 </style></head>
 <body>
 <div id="app"></div>
@@ -7311,7 +7323,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.5</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.6</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7413,15 +7425,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=51;
+const build20=52;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.5</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.6</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.0.6 · Typography","The same condensed lettering now carries through page headings, cards and pop-ups.")}
  ${box17("v1.0.5 · Field artwork","New home screen typography and a rain-lit Recruit portrait for Alpha.")}
  ${box17("v1.0.4 · Operator selection","Choose Alpha, Bravo, Charlie or Delta during setup or in your operator profile. Each has individual training portraits and rank artwork. Changing operator keeps your logs and training plan.")}
  ${box17("v1.0.3 · Embroidered patch","The embroidered Commando patch now appears across TIER ONE, including the app icon and workout cards.")}
@@ -7438,7 +7451,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.0.5 is current")
+ }else if(manual)toast("TIER ONE v1.0.6 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
