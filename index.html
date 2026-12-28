@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.0.6">
+<meta name="application-version" content="TIER ONE · 1.1.0">
 
 
 
@@ -1628,6 +1628,97 @@ html:not([data-operator="0"]) #app .hall3 .hFlow.yoga45 .hYoga{max-width:58%}
  .hYoga h2,.day h3,.kit314>b,.eTool>b,.trophy45>span,.chart50>.row>b,.card.tap.row>div>div[style="font-weight:700"]{font-size:clamp(17px,5vw,21px)!important;line-height:1.1!important}
  .top.topc .tmid h1{line-height:1.1!important}
 }
+</style><style>/* Field photography. Rows are cropped independently of the type. */
+:root{--edge53:color-mix(in srgb,var(--accent-text) 23%,transparent);--metal53:linear-gradient(105deg,#121614e8,#0c100ff5),url(field.webp) center 89% / 300% auto no-repeat;--cloth53:linear-gradient(125deg,#252820a6,#101311ed),url(field.webp) left 89% / 300% auto no-repeat}
+#app[data-screen=food]{--pos53:0% 16%}
+#app[data-screen=brain]{--pos53:50% 50%}
+#app[data-screen=recover]{--pos53:100% 13%}
+#app[data-screen=progress],#app[data-screen=settings]{--pos53:100% 49%}
+#app[data-screen=programmes]{--pos53:100% 89%}
+#app:is([data-screen=food],[data-screen=brain],[data-screen=recover],[data-screen=settings],[data-screen=progress],[data-screen=programmes]) .wrap .top.topc:before{
+ display:block;left:32%;right:-12px;background:linear-gradient(90deg,var(--bg),transparent 80%),linear-gradient(0deg,var(--bg),transparent 38%),url(field.webp) var(--pos53)/306% auto no-repeat;mask:none;opacity:.94}
+#app .waterKeys,#app .card:has(>.sleeprow){position:relative;isolation:isolate}
+#app .waterKeys:before,#app .card:has(>.sleeprow):before{content:"";position:absolute;inset:0 0 0 36%;z-index:-1;pointer-events:none;border-radius:inherit;background:url(field.webp) center 12% / 306% auto;mask-image:linear-gradient(90deg,transparent,black);opacity:.46}
+#app .waterKeys:before{inset:1px 45% 1px 0;opacity:.49;mask-image:linear-gradient(90deg,transparent 18%,black 82%,transparent)}
+#app .card:has(>.sleeprow):before{inset:0;background-position:left 50%;opacity:.32}
+#app .wrap :is(.stats45,.review45,.controls50,.medalCard,.day:not(.upnext),.eTool),.sheet :is(.trial13,.issue53,.pick40){background-color:#131714;border:1px solid #acb89d26;box-shadow:inset 0 1px #ffffff08;border-radius:12px}
+#app .wrap :is(.stats45,.controls50,.medalCard),.sheet .issue53,.sheet .pick40{background:var(--metal53)}
+#app .wrap .eTool,#app .wrap .review45{background:var(--cloth53)}
+#app .wrap .day:not(.upnext){background-image:linear-gradient(105deg,#13171500,#22272144)}
+#app .nav .in{background:var(--metal53);border:1px solid #b8aa893b}
+#app .nav .on{color:var(--accent-text);background:linear-gradient(#dec28d20,#dec28d09);box-shadow:inset 0 1px #dec28d75}
+#app .nav svg{width:23px;height:23px}
+.vrportrait,.vthumb,.eRow img,.clan14 img,.pass53 img:first-child{filter:saturate(.82) contrast(1.06)}
+#app .hHero .vrportrait:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#06101435,transparent 66%,#0b0d0a38)}
+/* Service record */
+.pass53,.brief53{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--edge53);border-radius:13px;color:#faf6ec;background:var(--cloth53);padding:16px}
+.pass53{display:grid;grid-template-columns:34% 1fr;gap:14px;align-items:center;margin:0 0 4px}
+.pass53 small,.brief53 small{font:600 10px/1.55 ui-monospace,monospace;letter-spacing:.1em;color:var(--accent-text);display:block}
+.pass53 h2,.brief53 h2{font-size:clamp(26px,8vw,38px);line-height:1.05;overflow-wrap:anywhere;margin:6px 0}
+.pass53 b{font-size:13px}.pass53 p,.brief53 p{font-size:12px;color:#d2d5ce;margin:4px 0 10px}
+.face53{position:relative}.face53 img:first-child{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;border:1px solid #ffffff26}
+.face53 img+img{position:absolute;width:46%;right:-4px;bottom:-9px}
+.brief53{background:linear-gradient(90deg,#0b100f 23%,#0b100fe3 41%,#0b100f11 78%),var(--person) right top/auto 100% no-repeat,#0b100f;font-size:13px}
+html[data-operator="0"] .brief53{background-position:center,80% top}
+.brief53 p{margin:16px 0 4px}.brief53 progress{display:block;width:49%;height:6px;margin-bottom:7px;accent-color:var(--accent-text)}
+.award53{background-image:url(honours.webp);background-repeat:no-repeat;display:block;width:100%;height:auto!important;filter:grayscale(.85) brightness(.68);border-radius:4px;overflow:hidden}
+.award53.earned53{filter:drop-shadow(0 3px 5px #0008)}
+#app .medals,.sheet .medals{gap:7px;padding:12px;margin-top:10px}
+.sheet .trial13{display:grid;grid-template-columns:28% 1fr;align-items:center;gap:13px;padding:14px}
+.sheet .trial13 .award53,.sheet .shelf15 .award53{width:100%;max-width:none}
+.issue53>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:12px}
+.issue53 b{display:block;font:600 16px/1 Teko;text-transform:uppercase;letter-spacing:.03em;margin:10px 0 4px}
+.issue53 small{font-size:11px;color:#cccfc8;display:block;line-height:1.35}
+.badge53{border-radius:50%;max-width:118px;margin:auto}.issue53>div>div:last-child .badge53{border-radius:8px}
+#app .live15{background:var(--metal53);border:1px solid var(--edge53);padding-bottom:14px}
+#app .live15 b{font:600 clamp(17px,5.4vw,24px)/1.08 Teko;letter-spacing:.025em;color:#f7f3e9}
+#app .live15:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,transparent calc(100% - 2px),#101310 0) 0 0/calc(100% / var(--sets)) 100%;pointer-events:none}
+#app .live15 i{background:var(--accent-text);height:5px;left:0}
+#app .ex-head h2{font-size:clamp(21px,5.9vw,28px);line-height:1.15}
+#app .setrow.cur{border-radius:7px;background:#dfba7720;box-shadow:inset 2px 0 var(--accent-text)}
+#app .setrow.cur .n{color:var(--accent-text)}
+#app .tick.on{background:var(--accent-text);color:#141610}
+body .restbar.timer15{background:var(--metal53);border:1px solid var(--edge53);grid-template-columns:clamp(82px,24vw,108px) minmax(0,1fr);gap:5px 10px;color:#faf6ee}
+body .dial15 #rleft{font:600 clamp(23px,6.8vw,30px)/1 Teko;letter-spacing:.025em;color:var(--accent-text)}
+body .timer15 button{background:#2a302c;color:#eee;border-radius:7px;padding-inline:4px}
+body .timer15 .buttons15 button:last-child{background:var(--accent-text);color:#161916}
+body .timer15 [data-a=vrBell15]{color:var(--accent-text)}
+body .victory{background:linear-gradient(70deg,#080b0bf5 5%,#090c0d55 66%,transparent),var(--portrait) right 20%/cover;min-height:clamp(175px,49vw,270px);border:1px solid var(--edge53);border-radius:12px}
+body .victory b{font-size:clamp(28px,8vw,42px);line-height:1.05;color:var(--accent-text)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes reveal53{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes press53{0%{transform:scale(.85)}55%{transform:scale(1.06)}100%{transform:none}}
+ @keyframes dial53{from{transform:rotate(-65deg);opacity:.2}to{transform:none;opacity:1}}
+ @keyframes gold53{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+ #app.in14 .wrap,.pass53,.brief53,.victory,.sheet .earned53{animation:reveal53 .32s ease-out}
+ #app.in14 .vwheel b{animation:dial53 .6s ease-out}
+ button:not(:disabled):active{scale:.975}
+ .tick:focus.on{animation:press53 .24s ease-out}
+ .promoted53:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,#ffe0ad44,transparent 68%);animation:gold53 1.2s ease-out both;pointer-events:none}
+}
+#app[data-screen=session] .nonav>.top{gap:4px}
+#app[data-screen=session] .nonav>.top>.row{flex:1;gap:3px}
+#app[data-screen=session] .nonav>.top h1{font-size:clamp(18px,5.7vw,26px);white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+#app[data-screen=session] .top>.seg{width:clamp(125px,37vw,156px)!important}
+#app[data-screen=session] .top>.seg button{padding-inline:3px}
+#app[data-screen=session] .top .icon-btn{width:36px}
+#app[data-screen=session] .top:before{background:linear-gradient(90deg,var(--bg),transparent 82%),url(field.webp) right 90% / 305% auto;left:40%;opacity:.6}
+#app[data-screen=session] .exname .small{font:500 12px/1.5 Inter,sans-serif;text-transform:none;letter-spacing:0}
+#app[data-screen=session] .bar17{color:var(--accent-text)}
+#app .live15:before{content:"";position:absolute;bottom:0;width:100%;height:5px;background:#494941;left:0}
+body .buttons15 button{font-size:13px}
+@media(prefers-reduced-motion:no-preference){.tick.checked53{animation:press53 .28s ease-out}}
+@media(max-width:365px){body .restbar.timer15{gap:4px;padding-inline:7px}.buttons15{gap:3px}.pass53{padding:11px;gap:10px}.pass53 small{font-size:9px}.brief53{padding:12px}.brief53 small{max-width:60%}.brief53 h2{font-size:25px}.brief53 div,.brief53 p{font-size:11px}}
+#app .saga50 .medals .award53{max-width:none}
+#app[data-screen=brain] .top.topc:before{background-position:center,center,50% 48%}
+#app .nav .on svg{filter:drop-shadow(0 0 6px #d8af5e33)}
+#app .hCrest [data-a=vrRaven] svg{height:25px;width:25px;color:var(--accent-text)}
+#app .hHero .vrportrait{filter:saturate(.82) contrast(1.045)}
+#app .hHero .vrportrait:before{opacity:.7}
+#app .hHero .vrportrait:after{pointer-events:none}
+#app .readiness50{box-shadow:inset 0 1px #fff1}
+#app .ex-head .exname{text-align:left}
+body .issue53>div>div:last-child .badge53{clip-path:polygon(24% 0,76% 0,76% 23%,56% 40%,56% 47%,77% 54%,81% 84%,65% 100%,35% 100%,19% 84%,23% 54%,44% 47%,44% 40%,24% 23%)}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2191,7 +2282,7 @@ function report60(month=false,page=0){
  const op=month?"month":"week";
  const same=b.foods.filter(f=>Math.abs(f.kcal-t.kcal)<=.1*t.kcal).length;
  const avg=(x,u)=>x==null?"—":Number(x.toFixed(1))+u;
- vPanel(month?"Four-week review":"Weekly review",`<div class="row between"><b>${b.dates[0]} – ${end}</b><small>${end===now?"Today in progress":""}</small></div>
+ vPanel(month?"Four-week review":"Weekly review",`${month?"":debrief53(b.dates)}<div class="row between"><b>${b.dates[0]} – ${end}</b><small>${end===now?"Today in progress":""}</small></div>
  <div class="actions40">${button60(op,"Earlier",'data-page="'+(page+1)+'"')}${page?button60(op,"Later",'data-page="'+(page-1)+'"'):""}</div>
  ${block60(month?"Next block":"Next week",actions.map(x=>"<p>"+esc(x)+"</p>").join(""))}
  ${block60("Training",row17(esc(p.name)+" · sessions",count+" / "+goal)+row17("All logged sessions",b.sessions.length)+row17("Previous period",a.sessions.length)+row17("Mean sleep",avg(b.sleep," h")+" · "+b.nights+" nights")+row17("Mean readiness",avg(b.score," / 100")))}
@@ -2833,7 +2924,7 @@ const ICON={
  log:sv('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),
  body:sv('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
  fast:sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
- gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+ gear:sv('<path d="M12 2 21 7v10l-9 5-9-5V7ZM12 2v3m0 14v3M3 7l3 2m12 6 3 2M3 17l3-2m12-6 3-2"/><circle cx="12" cy="12" r="3.5"/>',1.55),
  back:sv('<path d="M15 18l-6-6 6-6"/>',2),
  chev:sv('<path d="M9 18l6-6-6-6"/>',2),
  check:sv('<path d="M5 12.5l4.5 4.5L19 7"/>',2.6),
@@ -2900,6 +2991,7 @@ function operatorPhoto(file){
  if(name.startsWith("muspelheim"))n=15;
  if(name.startsWith("asgard"))n=3;
  if(name.startsWith("niflheim"))n=4;
+ const env=name.match(/^(?:asgard|muspelheim|niflheim)-(.+)$/); if(env)n=({arms:9,pull:10,full:11,conditioning:12,rest:13,recovery:14,legs:8})[env[1]]||n;
  return n?'operators/'+id+'-'+n+'.webp':file
 }
 function render(){
@@ -2917,7 +3009,7 @@ function render(){
   const root=$("#app");const changed=root.dataset.screen!==v;root.dataset.screen=v;
   root.classList.toggle("in14",changed);if(changed&&v!=="session")vib(7);
   $("#app").innerHTML=`<div class="wrap ${showNav?"":"nonav"} ${v==="today"?"todayw":""}">${h}</div>${showNav?nav():""}`;
-  renderOverlay();renderTicker();fitAll();fitDaily();flag20();persist20();wake20();
+  renderOverlay();renderTicker();fitAll();fitDaily();if(changed)counters53(root);flag20();persist20();wake20();
 }
 function fitAll(){document.querySelectorAll("[data-fit]").forEach(el=>{el.style.removeProperty("font-size");const max=parseFloat(getComputedStyle(el).fontSize);let fs=max;
   while(el.scrollWidth>el.clientWidth&&fs>14){fs-=0.5;el.style.setProperty("font-size",fs+"px","important");}});}
@@ -2966,7 +3058,7 @@ function vToday(){
   <section class="hHero">
     ${skyFor(pic==="push.webp"?"hall.webp":pic)}
     <header class="hCrest">
-      <button data-a="vrRaven" aria-label="Ask Overwatch"><i></i></button>
+      <button data-a="vrRaven" aria-label="Ask Overwatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-4a9 9 0 0 1 18 0v4M3 10h4v8H4l-2-2v-4zM21 10h-4v8h3l2-2v-4zM19 18v2l-3 1h-5v-2h3"/></svg></button>
       <span></span><img class="brand211" src="axes.webp" alt="TIER ONE"><span></span>
       <button data-a="go" data-v="settings" aria-label="Settings">${ICON.gear}</button>
     </header>
@@ -5538,7 +5630,7 @@ function moreAction(a,d){const m=MX();
  return false;}
 function healthModal(t){return `<h2>Paste from Health</h2><div class="small muted" style="margin:6px 0 12px">${t?"Couldn't read that. ":""}Paste what your Shortcut copied, one item per line.</div><form data-form="health" class="stack"><textarea class="f" name="txt" style="min-height:150px" placeholder="sleep: 7.4&#10;rhr: 52&#10;hrv: 61&#10;steps: 10342">${esc(t||"")}</textarea><div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="healthHow">Set up shortcut</button><button class="btn" style="flex:2">Add</button></div></form>`;}
 function moreSubmit(t,fd){const m=MX();const num=v=>{const x=parseFloat(String(v??"").replace(",","."));return isFinite(x)&&x>0?x:null;};
- if(t==="welcome"){profile14(fd);const p=PROF();p.name=String(fd.name||"").trim().slice(0,24);const a=parseInt(fd.age);if(a>12&&a<100){p.age=a;if(FD().plan)FD().plan.age=a;}p.sex=fd.sex==="f"?"f":"m";const h=parseFloat(fd.height);if(h>120&&h<230)S.height=h;p.asked=1;if(FD().plan)FD().plan.custom=null;save();closeModal();render();return true;}
+ if(t==="welcome"){profile14(fd);PROF().enrolled53??=todayKey();const p=PROF();p.name=String(fd.name||"").trim().slice(0,24);const a=parseInt(fd.age);if(a>12&&a<100){p.age=a;if(FD().plan)FD().plan.age=a;}p.sex=fd.sex==="f"?"f":"m";const h=parseFloat(fd.height);if(h>120&&h<230)S.height=h;p.asked=1;if(FD().plan)FD().plan.custom=null;save();closeModal();render();return true;}
  if(t==="health"){const o=parseHealth(fd.txt);if(!Object.keys(o).length){toast("Nothing recognised: use lines like sleep: 7.4");return true;}const done=applyHealth(o,U.recDate||todayKey());closeModal();toast(`Added ${done.length} from Health`);render();return true;}
  if(t==="tests"){const v={};TESTS.forEach(x=>{const r=x.id==="run"?parseMS(fd[x.id]):num(fd[x.id]);if(r!=null)v[x.id]=r;});if(Object.keys(v).length){m.tests=m.tests.filter(x=>x.date!==fd.date);m.tests.push({id:"t"+uid(),date:fd.date||todayKey(),v});
    if(v.run){const r=RECD();r.nums.vo2=r.nums.vo2.filter(x=>x.date!==fd.date);r.nums.vo2.push({date:fd.date||todayKey(),v:runVO2(v.run),src:"run"});}save();}closeModal();render();return true;}
@@ -6637,7 +6729,7 @@ function tickSet(n,i,rest,btn){
       if(best&&e1>best.est+0.01&&doneSets(en).every(x=>x===s||!(+x.w>0&&+x.r>0)||e1>est1RM(+x.w,+x.r)+.01)){vSound("anvil");$("#app").classList.add("vpr");setTimeout(()=>$("#app").classList.remove("vpr"),1100);record14(nm,kg,r);U.sessPRs=U.sessPRs.filter(x=>x.name!==nm).concat([{name:nm,w:kg,r}]);}}}
     if(+rest>0)U.rest={end:Date.now()+rest*1000,total:+rest,n,i};
   }else{if(U.rest?.n===n&&U.rest.i===i)U.rest=null;delete s.t;vib(8);}
-  save();render();
+  save();render();if(s.done)Array.from(document.querySelectorAll(".tick.on")).find(el=>el.dataset.ex===n&&+el.dataset.i===i)?.classList.add("checked53");
 }
 
 /* ================= EVENTS ================= */
@@ -6847,11 +6939,11 @@ function originalImage16(d,off){
 function vWheel(rd,big=false){return `<div class="vwheel ${big?"big":""}" aria-label="Readiness ${rd?+rd.score:"not logged"}" style="--pct:${rd?+rd.score:0}%"><b><i></i></b>${rd?+rd.score:"–"}</div>`}
 function vNav(k){
  const path={
- today:"M2 11 12 3 22 11M5 9v11h14V9M10 20v-6l2-2 2 2v6",
- train:"M2 10v4m3-7v10m3-8v6m8-6v6m3-8v10m3-7v4M2 12h20",
- food:"M2 10h20c-.5 5-4 9-10 9S2.5 15 2 10ZM8 21h8M8 7c2-2-2-2 0-5M12 7c2-2-2-2 0-5M16 7c2-2-2-2 0-5",
- recover:"M1 19 9 5l5 8 3-5 6 11H1ZM6 11l3 1 2-3M10 19l4-6",
- progress:"M3 20V14H6V20ZM10 20V9H13V20ZM17 20V4H20V20Z"
+ today:"M12 2 21 7V17L12 22 3 17V7ZM7 13 12 8 17 13M8 16l4-4 4 4",
+ train:"M2 10v4m20-4v4M4 7h3v10H4zM17 7h3v10h-3zM7 11h10M7 13h10M10 5l2-2 2 2M10 19l2 2 2-2",
+ food:"M4 5h16l2 3-2 11H4L2 8ZM3 9h18M13 9v10M13 14h7M7 12v4m3-4v4",
+ recover:"M3 5l9-3 9 3v7q-1 6-9 10-8-4-9-10ZM5 12h4l2-5 2 9 2-4h4",
+ progress:"M4 13l8-4 8 4M4 18l8-4 8 4M8 21l4-2 4 2M12 2l1 2 2 .3-1.5 1.5.4 2L12 7l-1.9.8.4-2L9 4.3l2-.3Z"
  }[k];
  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`
 }
@@ -6948,7 +7040,7 @@ function vEye(offset=0){
  return {days,cs,food,sleep,vol:cs.reduce((a,c)=>a+(+c.volume||0),0),sets:cs.reduce((a,c)=>a+(+c.sets||0),0)}
  }
  const a=stats(start),b=stats(shiftDay(start,-7)),mean=l=>(l.reduce((x,y)=>x+y,0)/l.length).toFixed(1),T=targets();
- vPanel("Weekly intel",`<div class="row between"><button class="icon-btn" data-a="vrEye" data-i="${offset-1}" aria-label="Previous week">‹</button><b>${fmtDate(start)} – ${fmtDate(a.days.at(-1))}</b><button class="icon-btn" data-a="vrEye" data-i="${offset+1}" aria-label="Next week" ${offset>=0?"disabled":""}>›</button></div>
+ vPanel("Weekly intel",`${debrief53(a.days)}<div class="row between"><button class="icon-btn" data-a="vrEye" data-i="${offset-1}" aria-label="Previous week">‹</button><b>${fmtDate(start)} – ${fmtDate(a.days.at(-1))}</b><button class="icon-btn" data-a="vrEye" data-i="${offset+1}" aria-label="Next week" ${offset>=0?"disabled":""}>›</button></div>
  ${chronicle14(a,b)}<div class="card"><div class="tiny muted">Training · ${offset||sunday14()===0?"Full week":"Week so far"}</div><h2>${a.cs.length} workouts · ${a.sets} sets</h2><p>${Math.round(a.vol).toLocaleString("en-GB")} kg lifted${b.vol&&offset?" · "+fmtSigned((a.vol/b.vol-1)*100,0)+"% vs previous week":""}</p><div class="eDays">${a.days.map((k,i)=>`<b class="${a.cs.some(c=>todayKey(toDate(c.date))===k)?"hit":""}">${"MTWTFSS"[i]}</b>`).join("")}</div></div>
  <div class="card"><div class="tiny muted">Nutrition · ${a.food.length} days logged</div><h3>${a.food.length?Math.round(mean(a.food.map(f=>f.kcal)))+" kcal · "+Math.round(mean(a.food.map(f=>f.p)))+" g protein per logged day":"No meals logged"}</h3>${a.food.length?a.food.filter(f=>f.p>=T.p).length+" days reached your current protein target of "+T.p+" g. Partial days count.":""}</div>
  <div class="card"><div class="tiny muted">Recovery · ${a.sleep.length} nights logged</div><h3>${a.sleep.length?mean(a.sleep)+" h average sleep":"No sleep logged"}</h3>${a.sleep.length&&b.sleep.length?fmtSigned(mean(a.sleep)-mean(b.sleep),1)+" h vs previous week":""}</div>`+vBtn("Coach","Debrief"),true)
@@ -7228,7 +7320,7 @@ function ravenProgress(rows){
 
 function vVictory(s){
  const c=S.completions.find(x=>x.id===s.id),r=vRank();
- return `<div class="victory" style="--portrait:url(${evoPic(s.unlock??(c?.prs?.length?6:7))})"><b>${s.unlock!=null?"Rank unlocked":c?.prs?.length?"New personal best":"Victory"}</b>${VP().ranks!==false?"<span>"+r.names[r.i]+" · Level "+r.level+"</span>":""}</div>`
+ return `<div class="victory ${s.unlock!=null?"promoted53":""}" style="--portrait:url(${evoPic(s.unlock??(c?.prs?.length?6:7))})"><b>${s.unlock!=null?"Rank unlocked":c?.prs?.length?"New personal best":esc(progById(c?.prog)?.days?.find(d=>d.id===c?.day)?.name||"Session complete")}</b>${VP().ranks!==false?"<span>"+r.names[r.i]+" · Level "+r.level+"</span>":""}</div>`
 }
 function vArmour(i){
  const parts=["M12 18 32 9l20 9-4 34-16 9-16-9z","M16 19 32 29l16-10M32 29v28","M21 23v18l11 10 11-10V23","M10 18 2 28l10 5M54 18l8 10-10 5","M24 32l8 6 8-6m-16 6 8 6 8-6","M21 13 18 3l10 5 4-7 4 7 10-5-3 10","M2 12l9-7 4 7M62 12l-9-7-4 7M8 39l3 13 8 7m37-20-3 13-8 7"];
@@ -7323,7 +7415,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.0.6</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.1.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7425,15 +7517,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=52;
+const build20=53;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.0.6</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.1.0 · Field edition","New operator ID, weekly debrief, service awards, training instruments and photography. Open Progress → Service ribbons to see your distinctions.")}
  ${box17("v1.0.6 · Typography","The same condensed lettering now carries through page headings, cards and pop-ups.")}
  ${box17("v1.0.5 · Field artwork","New home screen typography and a rain-lit Recruit portrait for Alpha.")}
  ${box17("v1.0.4 · Operator selection","Choose Alpha, Bravo, Charlie or Delta during setup or in your operator profile. Each has individual training portraits and rank artwork. Changing operator keeps your logs and training plan.")}
@@ -7451,7 +7544,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.0.6 is current")
+ }else if(manual)toast("TIER ONE v1.1.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7768,17 +7861,43 @@ function trials13(){
  ["Load bearing","kg lifted across completed workouts",Math.floor(cs.reduce((s,c)=>s+(+c.volume||0),0)),100000],
  ["Century","completed workouts",cs.length,100]]
 }
-function medal13(j,on){
- const [base,stripe,edge]=[["#54634b","#d7b77a","#272e28"],["#743d31","#e0c49b","#302722"],["#355253","#add9ce","#202f2e"],["#384858","#bdc2c7","#252d36"],["#806039","#e2c084","#392f24"],["#282c2b","#f3d28b","#894333"]][j];
- const device=["M43 24L50 19L57 24M43 30L50 25L57 30","M39 25H61M42 20V30M46 18V32M54 18V32M58 20V30","M42 25L48 31L58 19","M42 25H46L49 19L52 31L55 25H59","M42 31L48 19L52 26L55 22L60 31Z","M50 16L53 22L60 23L55 28L56 35L50 31L44 35L45 28L40 23L47 22Z"][j];
- return `<svg class="medal13 ribbon47" viewBox="0 0 100 50" aria-hidden="true" opacity="${on?1:.67}"><rect x="1" y="5" width="98" height="40" rx="3" fill="${base}" stroke="${on?"#eccd93":"#828379"}"/><path stroke="${edge}" stroke-width="10" d="M12 6V44M88 6V44"/><path stroke="${stripe}" stroke-width="${j%2?7:4}" d="M22 6V44M78 6V44M${j%2?32:8} 6V44M${j%2?68:92} 6V44"/><path stroke="#fff" opacity=".12" d="${Array.from({length:47},(_,i)=>"M"+(4+i*2)+" 6v38").join("")}"/><path d="M2 7H98" stroke="#fff6" stroke-width="2"/><path d="M2 43H98" stroke="#0006" stroke-width="3"/><path stroke="${on?"#ffe3a5":"#e2dfcf"}" d="${device}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+function insignia53(j,on){
+ const x=[22,439,852,23,439,851,36,448,841][j],y=[133,133,132,504,504,500,825,821,799][j],w=j<6?380:j===8?405:350,h=j<6?168:w;
+ return `<span class="award53 ${j<6?'medal13 ribbon47':'badge53'} ${on?'earned53':''}" aria-hidden="true" style="aspect-ratio:${w}/${h};background-size:${1254/w*100}% auto;background-position:${100*x/(1254-w)}% ${100*y/(1254-h)}%"></span>`
 }
+function honours53(){
+ const r=vRank(), cs=r.sessions;
+ const goals=[['Field patch',cs.length,1,'workout'],['Service coin',r.weeks,12,'active weeks'],['Campaign medal',r.weeks,52,'active weeks']];
+ return `<section class="card issue53"><h3>Distinctions</h3><div>${goals.map(([label,n,target,unit],i)=>`<div>${insignia53(i+6,n>=target)}<b>${label}</b><small>${n>=target?'Earned':n+' / '+target}<br>${unit}</small></div>`).join('')}</div></section>`
+}
+function card53(){
+ const p=PROF(),r=vRank(),op=operators14[operatorId()];
+ if(!p.issue53){p.issue53=todayKey();p.serial53=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(7,'0');save()}
+ return `<section class="pass53"><div class="face53"><img src="clan${operatorId()}.webp" alt=""><img src="axes.webp" alt="Tier One"></div><div><small>CALLSIGN · ${op}</small><h2>${esc(p.name||op)}</h2><b>${r.names[r.i]} · LV ${r.level}</b><p>${esc(p.level||'Unclassified')} · ${esc(p.focus||'Open training')}</p><small>T1–${esc(p.serial53)}<br>${p.enrolled53?'ENROLLED':'ISSUED'} ${esc(p.enrolled53||p.issue53)}</small></div></section>`
+}
+function debrief53(dates){
+ const r=vRank(),cs=r.sessions.filter(c=>dates.includes(todayKey(toDate(c.date)))),next=r.levels[r.i+1];
+ const volume=cs.reduce((a,c)=>a+(+c.volume||0),0),best=cs.reduce((a,c)=>a+(c.prs?.length||0),0);
+ return `<section class="brief53" style="--person:url('${evoPic(r.i)}')"><small>${operators14[operatorId()]} / WEEKLY DEBRIEF</small><h2>${cs.length} session${cs.length===1?'':'s'}</h2><div>${Math.round(volume).toLocaleString('en-GB')} kg · ${best} PB${best===1?'':'s'}</div>${VP().ranks===false?'':`<p>Current · ${r.names[r.i]} / LV ${r.level}</p><progress max="100" value="${next?100*(r.level-r.levels[r.i])/(next-r.levels[r.i]):100}" aria-label="Current rank progress"></progress><div>${next?(next-r.level)+' levels to '+r.names[r.i+1]:'Highest rank reached'}</div>`}</section>`
+}
+function counters53(root){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(const e of root.querySelectorAll('.stats45 .stat .v,.hMetric .v:not([data-live])')){
+ const node=e.firstChild,raw=node?.nodeValue;
+ if(!raw||!/^\d+$/.test(raw)||+raw<2)continue;
+ const start=performance.now();
+ function frame(now){if(!node.isConnected)return;let t=Math.min(1,Math.max(0,(now-start)/390));node.nodeValue=t===1?raw:String(Math.round(+raw*(1-(1-t)**3)));if(t<1)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)
+ }
+}
+
+function medal13(j,on){return insignia53(j,on)}
 function trialCard13(){
  const a=trials13(),n=a.filter(x=>x[2]>=x[3]).length;
  return `<button class="card medalCard" data-a="pxTrials"><div class="row between"><h3>Service ribbons</h3><span class="pill acc">${n} / 6 earned ›</span></div><div class="medals">${a.map((x,i)=>{return medal13(i,x[2]>=x[3])}).join("")}</div></button>`
 }
 function openTrials13(){
- pxPanel("Service ribbons",`<div class="small muted">Ribbons reflect your saved history. Streaks use your best run. Training weeks start on Monday.</div>${trials13().map(([name,u,n,goal],j)=>{return `<div class="card trial13">${medal13(j,n>=goal)}<div><h3>${name}</h3><small>${u}</small><div class="mbar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><div class="small">${n>=goal?"Earned · ":""}${n.toLocaleString("en-GB")} / ${goal.toLocaleString("en-GB")}</div></div></div>`}).join("")}`)
+ pxPanel("Service ribbons",`${honours53()}<div class="small muted">Ribbons reflect your saved history. Streaks use your best run. Training weeks start on Monday.</div>${trials13().map(([name,u,n,goal],j)=>{return `<div class="card trial13">${medal13(j,n>=goal)}<div><h3>${name}</h3><small>${u}</small><div class="mbar"><i style="width:${Math.min(100,n/goal*100)}%"></i></div><div class="small">${n>=goal?"Earned · ":""}${n.toLocaleString("en-GB")} / ${goal.toLocaleString("en-GB")}</div></div></div>`}).join("")}`)
 }
 function bodyAct13(a,d){
  const i=+d.i;
@@ -7809,7 +7928,7 @@ function identity14(){
  return `<button class="card id14" data-a="vrProfile"><img src="clan${i}.webp" alt="${operators14[i]}"><span><small class="tiny">Operator profile · ${operators14[i]}</small><b>${esc(p.name||"Choose your operator")}</b><small>${esc(p.focus||"Set goal")} · ${esc(p.level||"Experience")}</small></span>›</button>`
 }
 function edit14(){
- const p=PROF();vPanel("Operator profile",`<form class="stack" id="hero14"><label class="l">Name<input class="f" name="name" maxlength="24" value="${esc(p.name||"")}"></label>${fields14()}<div class="small muted">These choices personalise your coaching. Your current programme stays in place.</div><button class="btn">Save profile</button></form>`,true)
+ const p=PROF();vPanel("Operator profile",`${card53()}<form class="stack" id="hero14"><label class="l">Name<input class="f" name="name" maxlength="24" value="${esc(p.name||"")}"></label>${fields14()}<div class="small muted">These choices personalise your coaching. Your current programme stays in place.</div><button class="btn">Save profile</button></form>`,true)
 }
 document.addEventListener("submit",ev=>{
  if(ev.target.id!=="hero14")return;ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));profile14(fd);PROF().name=fd.name.trim();PROF().asked=1;save();closeModal();render();vib(15)
@@ -8099,7 +8218,7 @@ function elapsed15(){return Math.max(0,Math.floor((Date.now()-(S.active?.start||
 function energy15(seconds,kg){return !kg||seconds>14400?"—":"≈"+Math.round(kg*3.5*seconds/3600)}
 function live15(st){
  const kg=kg15(),sec=elapsed15(),ratio=st.total?Math.round(st.done/st.total*100):0;
- return `<button class="live15" data-a="vrStats15" aria-label="Live session statistics and calorie estimate">${brand211}
+ return `<button class="live15" style="--sets:${Math.max(1,st.total)}" data-a="vrStats15" aria-label="Live session statistics and calorie estimate">${brand211}
  <span><small>Time</small><b id="battleTime">${mmss(sec)}</b></span>
  <span><small>Kg lifted</small><b>${Math.round(st.vol).toLocaleString("en-GB")}</b></span>
  <span><small>Est. kcal</small><b id="energy15" data-kg="${kg}">${energy15(sec,kg)}</b></span>
@@ -8150,7 +8269,7 @@ function legends15(){
  vPanel("Service record",`<div class="banner15"><div class="tiny">${VP().ranks===false?"Lifetime":names[i]+" · Level "+level}</div><h2>${cs.reduce((s,x)=>s+(+x.volume||0),0).toLocaleString("en-GB",{maximumFractionDigits:0})} kg</h2><small>${plural(cs.length,"workout")} · Best streak of ${plural(best,"day")}</small></div>
  <div class="card"><h3>Greatest sessions</h3>${peak?`<div class="vrow"><span>Most lifted<small>${fmtDate(peak.date)}</small></span><b>${Math.round(peak.volume).toLocaleString("en-GB")} kg</b></div>`:"<p>Finish a session with logged sets to start your history.</p>"}
  <div class="vrow">Longest training streak<b>${plural(all[3][2],"week")}</b></div><div class="vrow">Best nutrition streak<b>${plural(all[2][2],"day")}</b></div></div>
- <div class="card"><h3>Ribbons · ${earned.filter(Boolean).length} / 6</h3><div class="shelf15">${all.map((x,j)=>`<button data-a="${earned[j]?"vrReplay15":"pxTrials"}" data-i="${j}">${medal13(j,earned[j])}<span>${x[0]}</span><small>${earned[j]?"Replay":"Locked"}</small></button>`).join("")}</div></div>
+ ${honours53()}<div class="card"><h3>Ribbons · ${earned.filter(Boolean).length} / 6</h3><div class="shelf15">${all.map((x,j)=>`<button data-a="${earned[j]?"vrReplay15":"pxTrials"}" data-i="${j}">${medal13(j,earned[j])}<span>${x[0]}</span><small>${earned[j]?"Replay":"Locked"}</small></button>`).join("")}</div></div>
  <div class="card"><h3>Strongest lifts</h3><small>Ranked by estimated one-rep max</small>${records.slice(0,5).map(r=>`<div class="vrow"><span>${esc(r.name)}</span><b>${r.w} kg × ${r.r}</b></div>`).join("")||"<p>Log a weighted set to record your first lift.</p>"}${vBtn("Hall","All records & trophies")}</div>
  <div class="card"><h3>Transformation</h3><small>First to latest measurement</small>${journey||"<p>Add two readings for a measurement to see your change.</p>"}${vBtn("Story","Open timeline")}</div>`,true)
 }
