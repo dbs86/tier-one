@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.3.0">
+<meta name="application-version" content="TIER ONE · 1.3.1">
 
 
 
@@ -2417,7 +2417,7 @@ function proposal60(id){
  const m=+input.time,w=W(P40),q=adapt60(id,m,input),gs=adjusted60(template40(P40.days.findIndex(x=>x.id===id),w,m,lite40(w),legacy65(w,id)),q);
  U.offer60={q,w,id,cycle:cycOf(R40)};
  const a='data-d="'+id+'"';
- vPanel("Today’s recommendation",`${block60(modes40[m]+" · "+m+" min",`<b>${gs.reduce((t,g)=>t+g.ex[0].s,0)} working sets</b><p>${q.easy?"One fewer set per lift, minimum one. Skip jumps, swings and sleds. Keep at least four reps in reserve.":q.hold?"Keep the usual sets and pause load increases.":"Follow the planned effort."}</p>${q.why.map(x=>`<p>${esc(x)}</p>`).join("")}`)}
+ vPanel("Today’s recommendation",`${block60(modes40[m]+" · "+m+" min",`<b>${gs.reduce((t,g)=>t+g.ex[0].s,0)} working sets</b><p>${q.easy?"One fewer set per lift, minimum one. Skip jumps, swings and sleds. Keep at least four reps in reserve.":q.hold?"Keep the usual sets and pause load increases.":state40().prefer66&&ready66(w,q)?"Hard · keep 1–2 clean reps in reserve.":"Follow the planned effort."}</p>${q.why.map(x=>`<p>${esc(x)}</p>`).join("")}`)}
  <div class="card">${gs.map(g=>`<div class="move40"><span>${esc(g.ex[0].n)}${q.flags.includes(g.ex[0].n)?" · Review":""}</span><b>${g.ex[0].s} × ${g.ex[0].r}</b></div>`).join("")}</div>
  ${q.flags.length&&gs.some(g=>!q.flags.includes(g.ex[0].n))?button60("omit","Start without flagged lifts",a,true):""}
  ${!q.flags.length?button60("accept","Start recommended session",a,true):gs.some(g=>q.flags.includes(g.ex[0].n)&&["kg","bw"].includes(g.ex[0].u))?button60("accept","Open session to review swaps",a):""}${button60("plain","Use original plan",a)}${button60("check","Edit check-in",a)}${button60("rest","Rest today",a)}`,true)
@@ -2537,10 +2537,14 @@ function coachAction60(d){
  case "undo":{
  const prev=c60().fuel?.at(-1);if(!prev||prev.undone||JSON.stringify(FD().plan.custom)!==JSON.stringify(prev.next))return food60();
  FD().plan.custom=prev.old;prev.undone=true;save();render();food60();return toast("Prior plan restored")}
+ case "intensity66":state40().prefer66=d.v==="1";save();return choose40(id);
+ case "rate66":{
+ const c=S.completions.find(x=>x.id===U.summary?.id&&x.prog===R40);
+ if(c){c.rate66=+d.v;save();renderOverlay()}return}
  case "both65":{
  if(U.view!=="session"||p.id!==R40)return;
  const en=getLog(p.id,w,U.day,d.ex);if(en.form60||en.rpe)return;
- en.form60="clean";en.rpe=String(10-effort40(w));save();return render()}
+ en.form60="clean";en.rpe=String(10-reserve66(w,U.day,d.ex));save();return render()}
  case "form":{
  if(U.view!=="session")return;
  const en=getLog(p.id,w,U.day,d.ex);en.form60=en.form60===d.value?"":d.value;save();render();return}
@@ -2571,12 +2575,73 @@ function coachAction60(d){
  return}
 }
 function feedback60(n,en,kg,sets){
- const quick=P().id===R40&&!choice60(W(P40),U.day)?.easy&&doneSets(en).length>=sets&&!en.form60&&!en.rpe&&!isDeload(P40,W(P40));
- return `<div class="feedback60">${quick?button60("both65","Clean · RPE "+(10-effort40(W(P40))),'data-ex="'+esc(n)+'"',true):""}<div class="row between"><span>Technique</span>${kg?button60("step","± "+step60(n)+" kg",'data-ex="'+esc(n)+'"'):""}</div>
+ const quick=P().id===R40&&!power66(n)&&!choice60(W(P40),U.day)?.easy&&doneSets(en).length>=sets&&!en.form60&&!en.rpe&&!isDeload(P40,W(P40));
+ return `<div class="feedback60">${quick?button60("both65","Clean · RPE "+(10-reserve66(W(P40),U.day,n)),'data-ex="'+esc(n)+'"',true):""}<div class="row between"><span>Technique</span>${kg?button60("step","± "+step60(n)+" kg",'data-ex="'+esc(n)+'"'):""}</div>
  <div class="actions40">${[["clean","Clean"],["rough","Form slipped"],["pain","Pain"]].map(([v,t])=>button60("form",t,'data-ex="'+esc(n)+'" data-value="'+v+'" aria-pressed="'+(en.form60===v)+'"',en.form60===v)).join("")}</div>
  <small>${en.form60==="pain"?"Stop this movement. Skip painful sets and seek advice for persistent pain.":en.form60==="rough"?"Hold progression. Reduce the load if technique slips.":"Log final effort and technique for the next recommendation."}</small></div>`
 }
 
+
+function ready66(w,q){
+ if(isDeload(P40,w)||effort40(w)>3||q?.hold||q?.easy||q?.pain||q?.flags?.length)return false;
+ const s=odinSignals();
+ return !s.ease&&!s.hold&&!(s.d.sleep>0&&s.d.sleep<6)
+}
+function hard66(w,id){
+ return !!state40().hard66?.[key40(w,id)]&&ready66(w,choice60(w,id))
+}
+function reserve66(w,id,n){
+ if(!hard66(w,id))return effort40(w);
+ return /lateral raise|triceps|curl|calf raise|pec deck|cable fly/i.test(n)?1:Math.min(2,effort40(w))
+}
+function power66(n){return /jump|swing|speed bench|sled|carry/i.test(n)}
+function pace66(id,gs){
+ const count=gs.reduce((t,g)=>t+g.ex[0].s,0);
+ const samples=S.completions.filter(c=>c.prog===R40&&c.day===id&&!c.partial65&&c.sets===c.total&&c.sets>0&&c.dur>=600&&c.dur<=7200).slice(-3);
+ if(!samples.length)return "";
+ const mins=Math.round(count*samples.reduce((t,c)=>t+c.dur/c.sets,0)/samples.length/60);
+ return " · ~"+mins+" min at your pace"
+}
+function picker66(w,id){
+ const last=[...S.completions].reverse().find(c=>c.prog===R40&&c.day===id&&c.rate66);
+ const text=last?"Last time · "+["Too easy","On target","Too hard"][last.rate66-1]+". ":"";
+ if(!ready66(w))return '<div class="note">Hard paused · keep today light and controlled.</div>';
+ const h=!!state40().prefer66;
+ return `<div class="card"><div class="grid2">${["Standard","Hard"].map((label,i)=>button60("intensity66",label,'data-d="'+id+'" data-v="'+i+'" aria-pressed="'+(!!i===h)+'"',!!i===h)).join("")}</div><p class="small">${text}${h?"Hard · Finish main lifts with "+Math.min(2,effort40(w))+" clean reps left. On selected isolation lifts leave one on the final set. Stop power work when speed drops.":"Standard · Leave "+effort40(w)+" clean reps in reserve."}</p></div>`
+}
+function challenge66(w,id,e,en,i){
+ const a=en.sets[i-1],b=en.sets[i];
+ if(i<1||i>=e.s||!a?.done||b?.done||b?.r||b?.w||en.form60&&en.form60!=="clean"||+en.rpe>=8||!hard66(w,id)||power66(e.n)||e.original||niggleFor(dispName(R40,id,e.n)))return null;
+ const range=e.r.match(/^(\d+)[–-](\d+)$/),kg=e.u==="kg",wt=+a.w,r=+a.r;
+ if(!range||!(kg||e.u==="bw")||kg&&!(wt>0)||!(r>=+range[1]&&r<=+range[2]))return null;
+ const hist=smithHistory(P40,e,w,id)[0];
+ if(hist&&["pain","rough"].includes(hist.form))return null;
+ const inc=step60(e.n),up=r===+range[2];
+ if(up&&(!kg||!(inc>0&&inc<=wt*.05)||en.bump66))return null;
+ const weight=up?+(wt+inc).toFixed(2):wt,reps=up?+range[1]:r+1;
+ return {weight:kg?weight:null,reps,up,label:(kg?weight+" kg × ":"")+reps+" reps"}
+}
+function prompt66(p,w,id,e,en,i){
+ if(p.id!==R40||isSessionDone(R40,w,id))return "";
+ const q=challenge66(w,id,e,en,i);
+ return q?`<div class="note">Clean with 4+ reps left? After full rest, try this if comfortable. Stop at the effort target.<button class="btn sm block" data-a="push66" data-ex="${esc(e.n)}" data-i="${i}">Set next target · ${q.label}</button></div>`:""
+}
+function push66(d){
+ if(P().id!==R40||U.view!=="session"||U.rest)return;
+ const w=W(P40),id=U.day,i=+d.i,e=sessionFor(P40,id,w).flatMap(g=>g.ex).find(x=>x.n===d.ex);
+ if(!e||isSessionDone(R40,w,id))return;
+ const en=getLog(R40,w,id,e.n),q=challenge66(w,id,e,en,i);
+ if(!q)return toast("Review your set first");
+ const row=en.sets[i]??={};
+ row.r=String(q.reps);if(q.weight)row.w=String(q.weight);
+ if(q.up)en.bump66=true;
+ save();render();toast("Target entered · log actual reps after lifting")
+}
+function rating66(id){
+ const c=S.completions.find(x=>x.id===id&&x.prog===R40&&!x.partial65);
+ if(!c)return "";
+ return `<div class="card" style="margin-top:12px"><label class="l">Session effort</label><div class="actions40">${["Too easy","On target","Too hard"].map((x,i)=>button60("rate66",x,'data-v="'+(i+1)+'" aria-pressed="'+(c.rate66===i+1)+'"',c.rate66===i+1)).join("")}</div><small>${["","If you had four clean reps left, build towards the top of the range next time.","Repeat the effort. Progress only with control.","Reduce your working weight or use the check-in before your next session."][c.rate66||0]}</small></div>`
+}
 
 function choose40(id){
  const w=W(P40),i=P40.days.findIndex(d=>d.id===id),b=phase40(w);
@@ -2584,8 +2649,9 @@ function choose40(id){
  const last=state40().last||60;
  vPanel(P40.days[i].name,`${banner40(w,b.name.toUpperCase()+" · WEEK "+w,P40.days[i].name,P40.days[i].sub)}
  ${button60("check","Coach check-in · Adapt today",'data-d="'+id+'"',true)}
- <div class="small muted">Straight sets · ${isDeload(P40,w)?"Easy week":effort40(w)+" reps in reserve"}. Allow 5–8 minutes to warm up. Finish all sets before moving on.</div>
- ${[35,60,75].map(m=>{const gs=template40(i,w,m,lite40(w),legacy65(w,id));return `<button class="card pick40" data-a="yr40" data-op="launch" data-d="${id}" data-m="${m}"><b>${modes40[m]} · ${m} min</b><span>${gs.reduce((a,g)=>a+g.ex[0].s,0)} sets ›</span><small>${m===35?"Essentials":m===60?"Full session":isDeload(P40,w)?"Recovery volume · take longer rests":"Extra work if recovered"}${m===last?" · Preferred":""}</small></button>`}).join("")}
+ <div class="small muted">Allow 5–8 minutes to warm up. Times are estimates. Keep full rests.</div>
+ ${picker66(w,id)}
+ ${[35,60,75].map(m=>{const gs=template40(i,w,m,lite40(w),legacy65(w,id));return `<button class="card pick40" data-a="yr40" data-op="launch" data-d="${id}" data-m="${m}"><b>${modes40[m]} · ${m} min</b><span>${gs.reduce((a,g)=>a+g.ex[0].s,0)} sets ›</span><small>${m===35?"Essentials":m===60?"Full session":isDeload(P40,w)?"Recovery volume · take longer rests":"Extra work if recovered"}${m===last?" · Preferred":""}${pace66(id,gs)}</small></button>`}).join("")}
  ${btn40("brief","Warm-up & week guide")}`)
 }
 function brief40(){
@@ -2644,7 +2710,9 @@ function act40(d){
  const l=state40().light??={};l[key40(w)]=!l[key40(w)];save();render();return}
  case "launch":{
  if(p.id!==R40||!modes40[m]||!p.days.some(x=>x.id===d.d))return;
- const st=state40();(st.modes??={})[key40(w,d.d)]=m;st.last=m;save();closeModal();openDay(d.d,true);return}
+ const st=state40();
+ if(!locked40(p,w,d.d)&&!legacy65(w,d.d))(st.hard66??={})[key40(w,d.d)]=!!st.prefer66&&ready66(w,choice60(w,d.d));
+ (st.modes??={})[key40(w,d.d)]=m;st.last=m;save();closeModal();openDay(d.d,true);return}
  case "solo":{
  const day=other.days[+d.i];if(!day)return;
  const groups=other.id===R40?template40(+d.i,week,m,lite40(week),legacy65(week,day.id)):sessionFor(other,day.id,week);
@@ -3385,13 +3453,13 @@ function exBlock(p,w,day,e,ei,g){
   return `<div class="ex-head" style="margin-top:12px">${p.id===R40&&AREAS[choice60(w,day)?.pain]?.re.test(e.n)?'<div class="note">Discomfort flagged. Skip painful sets or choose Swap equipment below.</div>':""}<button class="exname" data-a="exSheet" data-ex="${esc(e.n)}" data-u="${e.u}" data-t="${esc(e.s+" × "+e.r)}"><h2>${esc(nm)} <span class="muted" style="display:inline-block;vertical-align:-2px">${ic("info",16)}</span></h2><div class="small muted" style="margin-top:2px">${e.s} × ${esc(e.r)}${kg?" · kg":e.u==="time"?" · timed":e.u==="len"?" · distance":" · bodyweight"}${e.rest!=null&&e.rest>0?` · rest ${e.rest}s`:""}</div></button>${rec?`<span class="pill acc num" title="Best set">${ic("trophy",13)} ${rec.w}×${rec.r}</span>`:""}</div>
    ${e.note?`<div class="note">${esc(e.note)}</div>`:""}${niggleBanner(nm)}${live17(p,w,day,e,en,pv)}
    ${(kg||bw)&&!doneSets(en).length&&!S.completions.some(c=>c.prog===p.id&&c.week===w&&c.day===day&&(c.cyc||1)===cycOf(p.id))?`<button class="swap14" data-a="vrSwitch14" data-i="${ei}">${ic("swap",14)} ${e.original?"Swapped · "+esc(e.original):"Swap equipment"}</button>`:""}
-   ${kg?`<div class="workrow"><div><div class="small" style="font-weight:700">Working weight ${up?`<span class="pill ok" style="padding:2px 8px">+${up} kg</span>`:""}</div>${en.sugg?`<div class="small muted">${esc(en.sugg)}</div>`:pv?"":`<div class="small muted">Set your load</div>`}</div>
+   ${kg?`<div class="workrow"><div><div class="small" style="font-weight:700">Working weight${p.id===R40&&/dumbbell/i.test(e.n)?" · per hand":""} ${up?`<span class="pill ok" style="padding:2px 8px">+${up} kg</span>`:""}</div>${en.sugg?`<div class="small muted">${esc(en.sugg)}</div>`:pv?"":`<div class="small muted">Set your load</div>`}</div>
       <div class="wctl"><button class="pm" data-a="workAdj" data-ex="${esc(e.n)}" data-d="-${step60(e.n)}" aria-label="Less">−</button><input inputmode="decimal" class="num" value="${esc(en.work||"")}" placeholder="—" data-in="work" data-ex="${esc(e.n)}"><button class="pm" data-a="workAdj" data-ex="${esc(e.n)}" data-d="${step60(e.n)}" aria-label="More">+</button></div></div>
      ${work>=20&&isBarbell(e.n)?`<div class="hint num">${isBarbell(e.n)&&work>=20?`<span><b>Plates</b> ${(plates(work)||[]).join(" + ")||"bar only"}${plates(work)&&plates(work).length?" a side":""}</span>`:""}</div>`:""}`:""}
    ${bwHint?`<div class="small muted" style="margin-top:6px">${esc(bwHint)}</div>`:""}
    ${kg?`<div class="colhead"><span>Set</span><span>Last</span><span>kg</span><span>Reps</span><span></span></div>`:bw?`<div class="colhead one"><span>Set</span><span>Last</span><span>Reps</span><span></span></div>`:`<div class="colhead zero"><span>Set</span><span>Last</span><span>Target</span><span></span></div>`}
    ${U.mode==="battle"?`<div class="tiny muted" style="margin-top:12px">${kg?"Weight (kg) · Reps":bw?"Reps":"Target"} · Tap ✓ to log</div>`:""}
-   ${rows}${repeatSet62(en,e,curIdx)}
+   ${rows}${prompt66(p,w,day,e,en,curIdx)}${repeatSet62(en,e,curIdx)}
    ${kg||bw?`<div class="rpe"><span class="tiny muted">RPE</span>${[6,7,8,9,10].map(n=>`<button class="${String(en.rpe)===String(n)?"on":""}" data-a="rpe" data-ex="${esc(e.n)}" data-n="${n}">${n}</button>`).join("")}</div>${feedback60(e.n,en,kg,e.s)}`:""}`;
 }
 
@@ -3861,7 +3929,7 @@ function vSettings(){
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="dlBackup">Export file</button><label class="btn sm ghost" style="cursor:pointer">Import file<input type="file" accept=".json,application/json" data-file="backup" style="display:none"></label><button class="btn sm ghost" data-a="copyBackup">Copy</button><button class="btn sm ghost" data-a="importOpen">Paste</button></div>
      ${hasOld()?`<button class="btn sm line" style="margin-top:10px" data-a="oldImport">${S.oldImported?"Re-import":"Import"} from old app</button>`:""}
      <div class="small muted" style="margin-top:8px">Old app backup files (.json) import here too.</div></div>
-   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.0</small>
+   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.1</small>
 
 
 
@@ -6888,6 +6956,7 @@ function summaryHTML(){
    <h1 style="text-align:center;margin-top:6px">${esc(s.title)}</h1>${s.id?celebrate61(s.id):""}
    <div class="grid2" style="margin-top:20px">${s.stats.map(x=>`<div class="stat"><div class="v num">${esc(x.v)}<span class="small muted"> ${esc(x.u||"")}</span></div><div class="small muted">${esc(x.l)}</div></div>`).join("")}</div>
    ${s.watch&&s.watch.length?`<div class="grid${s.watch.length===3?"3":"2"}" style="margin-top:10px">${s.watch.map(x=>`<div class="stat"><div class="v num" style="font-size:20px">${esc(x.v)}<span class="small muted"> ${esc(x.u)}</span></div><div class="small muted ell">${esc(x.l)}</div></div>`).join("")}</div>`:""}
+   ${s.id?rating66(s.id):""}
    ${s.id?`<button class="btn block ghost" style="margin-top:12px" data-a="watchEdit" data-id="${s.id}">⌚ ${s.hasWatch?"Edit":"Add"} Apple Watch stats</button>`:""}
    ${s.id?`<button class="sumdel ${U.sumDel===s.id?"on":""}" data-a="sumDel" data-id="${s.id}">${U.sumDel===s.id?"Tap again to delete this workout":"Delete this workout"}</button>`:""}
    ${s.tops&&s.tops.length?`<div class="card" style="margin-top:12px;box-shadow:none"><div class="tiny muted">Top sets</div><div class="list">${s.tops.map(t=>`<div class="li"><span class="ell" style="font-weight:600">${esc(t.n)}</span><span class="num" style="font-weight:700;white-space:nowrap">${esc(t.v)}</span></div>`).join("")}</div></div>`:""}
@@ -7120,7 +7189,7 @@ function tickSet(n,i,rest,btn){
   s.done=!s.done;
   if(s.done){
     const row=btn.closest(".setrow");row.querySelectorAll("input").forEach(inp=>{const k=inp.dataset.k;if(!s[k]&&inp.placeholder&&/^[0-9.]+$/.test(inp.placeholder))s[k]=inp.placeholder;});
-    s.t=new Date().toISOString();vib(18);
+    if(p.id===R40)en.rir66=reserve66(w,U.day,n);s.t=new Date().toISOString();vib(18);
     if(e.u==="kg"){const kg=parseFloat(s.w),r=parseFloat(s.r);if(kg>0&&r>0){const nm=dispName(p.id,U.day,n);const best=bestFor(nm,new Set(doneSets(en)));const e1=est1RM(kg,r);
       if(best&&e1>best.est+0.01&&doneSets(en).every(x=>x===s||!(+x.w>0&&+x.r>0)||e1>est1RM(+x.w,+x.r)+.01)){vSound("anvil");$("#app").classList.add("vpr");setTimeout(()=>$("#app").classList.remove("vpr"),1100);record14(nm,kg,r);U.sessPRs=U.sessPRs.filter(x=>x.name!==nm).concat([{name:nm,w:kg,r}]);}}}
     if(+rest>0)U.rest={end:Date.now()+rest*1000,total:+rest,n,i};
@@ -7134,6 +7203,7 @@ document.addEventListener("click",ev=>{
   if(!el)return;if(sheet&&el.dataset.a==="modalBg")return;
   const a=el.dataset.a,d=el.dataset;const p=P();
   if(a==="mins62"){const field=el.form.elements.mins;field.value=d.min;field.dispatchEvent(new Event("input",{bubbles:true}));return}
+  if(a==="push66")return push66(d);
   if(a==="same62")return same62(d,el);
   if(a==="quick62"){U.mealPicked=false;addSheet(defaultMeal(),"quick");document.querySelector('form[data-form="quick"] [name=kcal]')?.focus();return}
   if(a==="again62"){
@@ -7516,7 +7586,7 @@ function smithHistory(p,e,w,day){
    const uniform=full&&weights.every(x=>x===weights[0]);
    const missed=lo?reps.filter(x=>x<lo).length:0;
    const total=reps.reduce((a,b)=>a+b,0);
-   out.push({j,prev,form:en.form60,rpe:Number(en.rpe),sets,weights,reps,lo,hi,count,full,known,uniform,missed,total,top:topOf(en).w});
+   out.push({j,prev,rir:en.rir66,form:en.form60,rpe:Number(en.rpe),sets,weights,reps,lo,hi,count,full,known,uniform,missed,total,top:topOf(en).w});
   }
  }
  return out
@@ -7539,7 +7609,7 @@ function smithLoad(p,e,w,day,signals=odinSignals()){
    const adj=now>last.hi?Math.floor(est1RM(base,Math.min(...last.reps))/(1+now/30)/inc)*inc:base;
    sg=offer(Math.min(base,Math.max(inc,adj)),"New target","The programme changed to "+e.s+" × "+e.r+". Check the new target.");
   }  else if(last.form==="rough")sg=offer(base,"Hold","Previous technique slipped. Rebuild control before increasing.");
-  else if(p.id===R40&&(!last.rpe||last.rpe>10-effort40(last.j)))sg=offer(base,"Hold","Record your final RPE and keep the planned reserve before increasing.");
+  else if(p.id===R40&&(!last.rpe||last.rpe>10-(last.rir??effort40(last.j))))sg=offer(base,"Hold","Record your final RPE and keep the planned reserve before increasing.");
   else if(p.id===R40&&last.form!=="clean")sg=offer(base,"Hold","Confirm clean technique and final RPE before progressing.");
   else if(p.id===R40&&inc>base*.1)sg=offer(base,"Hold","Available jump exceeds 10%. Choose a smaller increment or repeat.");
   else if(last.reps.every(x=>x>=last.hi))sg=offer(+(base+inc).toFixed(2),"Increase","All "+last.count+" sets reached "+last.hi+" reps at "+base+" kg.");
@@ -7828,7 +7898,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.0</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.1</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7930,15 +8000,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=63;
+const build20=64;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.3.1 · Hard","Choose Hard before selecting a session length. Set a tougher next target after a clean, easy set. Rate full sessions and see estimated times based on your pace.")}
  ${box17("v1.3.0 · Selection","Shoulder and arm work, core rotation, power primers and weekly cardio targets. Confirm clean effort with one tap. Close short workouts as partial. The 14-day review now needs fewer logs.")}
  ${box17("v1.2.8 · Daily shortcuts","Repeat sets, log recent portions and weigh in from Progress. Optional reports and settings are grouped together.")}
  ${box17("v1.2.7 · Fixes","Meal changes keep your Quick Add values. Progress uses calendar weeks for streaks. Improved small-screen controls, tab highlights and Mindset timers.")}
@@ -7967,7 +8038,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.3.0 is current")
+ }else if(manual)toast("TIER ONE v1.3.1 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -8809,7 +8880,7 @@ function eta17(p,d,w,gs){
  return new Date(Date.now()+sec*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
 }
 function bar17(p,d,w,gs){
- if(p.id===R40){const c=choice60(w,d.id);return `${c?`<details class="note"><summary>Coach · ${c.easy?"Lighter session":c.extra?"Extra set":c.hold?"Hold loads":"As planned"}</summary>${c.why.map(esc).join(" ")}</details>`:""}<div class="bar17">${btn40("brief",modes40[mode40(w,d.id)]+" · "+mode40(w,d.id)+"m")}<small>${c?.easy?"4 RIR":isDeload(p,w)?"Easy":effort40(w)+" RIR"}</small><span>Finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`;}
+ if(p.id===R40){const c=choice60(w,d.id);return `${c?`<details class="note"><summary>Coach · ${c.easy?"Lighter session":c.extra?"Extra set":c.hold?"Hold loads":"As planned"}</summary>${c.why.map(esc).join(" ")}</details>`:""}<div class="bar17">${btn40("brief",modes40[mode40(w,d.id)]+" · "+mode40(w,d.id)+"m")}<small>${c?.easy?"4 RIR":isDeload(p,w)?"Easy":hard66(w,d.id)?"Hard":effort40(w)+" RIR"}</small><span>Finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`;}
  const raid=S.active?.raid17;
  return `<div class="bar17">${bt17("raid",raid?"Raid · "+raid+" min":"Raid mode")}<button class="btn sm ghost ask21" data-a="vrRaven">Overwatch</button><span>Est. finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`
 }
@@ -8821,6 +8892,11 @@ function live17(p,w,day,e,en,pv){
  const compare=last?label(last)+(old?.done?" vs "+label(old):"")+(delta!==null?" · "+(delta>0?"+":"")+delta+" reps":""):"Aim for "+e.r;
  let cue=en.form60==="pain"||p.id===R40&&choice60(w,day)?.flags?.includes(e.n)?"Skip painful movements. Review a comfortable alternative.":en.form60==="rough"?"Reduce the load or stop if technique slips.":p.id===R40&&choice60(w,day)?.easy?"Leave four clean reps in reserve.":!min?"Follow the target and stay in control.":sets.length>=e.s?"Complete":isDeload(p,w)?"Keep it easy this week.":!last?(p.id===R40?"Leave "+effort40(w)+" clean reps in reserve.":"Leave two good reps in reserve."):+en.rpe>=9||+last.r<min?"Rest fully. Ease the load or stop if form slips.":+last.r>=max?"Repeat with control. Keep weight steady.":"Try "+Math.min(max,+last.r+1)+" reps if form allows.";
  cue=next63(p,w,day,e,en,sets,last,min,max,cue);
+ if(p.id===R40&&hard66(w,day)&&!niggleFor(dispName(R40,day,e.n))&&!["pain","rough"].includes(en.form60)&&sets.length<e.s){
+ const r=reserve66(w,day,e.n);
+ if(power66(e.n))cue="Keep reps crisp. Stop when speed drops.";
+ else if(!last||(+last.r>=min&&!(+en.rpe>=9)))cue="Hard · Leave "+r+" clean rep"+(r===1?"":"s")+" on the final set. "+(!last?"Build within the rep range.":"Rest fully. Adjust only if the last set was easy.")
+ }
  return `<div class="coach17"><small>${esc(compare)}</small><div>${esc(cue)}</div></div>`
 }
 function comps17(a,b=todayKey()){return S.completions.filter(c=>c.sets>0&&keyOf(c.date)>=a&&keyOf(c.date)<=b)}
