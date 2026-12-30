@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.3.2">
+<meta name="application-version" content="TIER ONE · 1.3.3">
 
 
 
@@ -1862,6 +1862,48 @@ html[data-operator="0"] #app .vrportrait[style*="day62-0.webp"] .atmos:after{dis
 #app .mealToggle67[aria-pressed=true]{color:var(--accent-text)}
 #app .report67>summary,#app .notes67>summary{min-height:44px}
 #app .counter{gap:4px;flex-wrap:wrap}
+#app .wrap.todayw .hall3.ops68{--edge:5.95cqw;--gold68:#dfcc9a;display:flex;flex-direction:column;gap:0;background:#080a09;overflow:hidden}
+#app .ops68 .hHero{flex:1 0 auto;min-height:0}
+#app .hall3.ops68 .hHero .vrportrait{bottom:auto;height:calc(64cqh + env(safe-area-inset-top) * .36);background-position:50% top!important;mask-image:linear-gradient(black 60%,transparent 100%)!important}
+#app .hall3.ops68 .hHero .vrportrait:after{background:linear-gradient(#030606bb,transparent 30%),linear-gradient(90deg,#02060555,transparent 65%)!important}
+#app .ops68 .atmos{display:none}
+#app .hall3.ops68 .hHero .hCrest{height:clamp(44px,10.5cqh,90px);padding:0;position:relative}
+#app .ops68 .hCrest button{min-width:44px;min-height:44px;position:relative}
+#app .ops68 .hCrest button:first-child{margin-left:-7px}
+#app .ops68 .hCrest button:last-child{margin-right:-7px}
+#app .ops68 .due68:after{content:"";position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--gold68);border:2px solid #080a09}
+#app .hall3.ops68 .hHero .hCode{color:var(--gold68);display:flex;align-items:center;gap:10px;font-size:clamp(10px,3.2cqw,14px);line-height:1.1}
+.ops68 .hCode:before{content:"";height:2px;width:21px;background:currentColor}
+#app .hall3.ops68 .hHero h2{font-size:clamp(32px,min(16.5cqw,8.4cqh),80px)!important;line-height:.95!important;letter-spacing:.015em!important;margin:1.8cqh 0 .25cqh}
+#app .hall3.ops68 .hHero .hFocus{color:#d0d3cb;font-size:clamp(12px,4cqw,18px);font-weight:400}
+#app .ops68 .hWeek{height:clamp(40px,7.4cqh,70px);font-size:clamp(11px,3.2cqw,14px)}
+#app .ops68 .hWeek i{height:4px;background:#363a34}
+#app .ops68 .hWeek .complete{background:var(--gold68)}
+#app .ops68 .hWeek .next{box-shadow:none;outline:none;border:none;background:#363a34}
+#app .ops68 .hWeek .partial{background:linear-gradient(90deg,var(--gold68) 50%,#363a34 50%)}
+#app .hall3.ops68 .hHero .hStart{height:clamp(46px,7.8cqh,64px);margin:0;background:var(--gold68);border-radius:9px;color:#13150e;letter-spacing:.08em;font-size:clamp(14px,4.15cqw,19px)}
+#app .ops68 .short68{height:clamp(58px,13.2cqh,116px);flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+#app .short68 button{display:grid;place-items:center;height:clamp(44px,8cqh,66px);position:relative;color:var(--gold68);border-radius:9px}
+#app .short68 button:active{background:#dfcc9a18}
+#app .short68 button+button:before{content:"";position:absolute;left:0;width:1px;height:23px;background:#dfcc9a33}
+#app .short68 svg{width:clamp(24px,7.9cqw,33px);height:auto}
+#app[data-screen=today] .nav{background:#080a09;border-top:1px solid #dfcc9a26}
+#app[data-screen=today] .nav .in,#app[data-screen=today] .nav button{border:none;box-shadow:none;background:transparent}
+#app[data-screen=today] .nav button.on{color:#dfcc9a}
+@media(orientation:landscape) and (max-height:540px){
+#app .wrap.todayw .hall3.ops68{--edge:4cqw;display:grid;grid-template-columns:40% 60%;grid-template-rows:1fr auto}
+#app .ops68 .hHero{grid-area:1/2/2/3;position:static}
+#app .hall3.ops68 .hHero .vrportrait{left:0;width:44%;height:100%;mask-image:linear-gradient(to right,black 70%,transparent)!important}
+#app .ops68 .short68{grid-area:2/2/3/3;height:50px}
+#app .hall3.ops68 .hHero .hFocus{font-size:13px}
+#app .ops68 .short68 svg{width:24px}
+#app .ops68 .hWeek{height:30px}
+}
+#app[data-screen=today] .nav .in button.on{background:transparent;box-shadow:none}
+#app[data-screen=today] .nav{border:0;border-top:1px solid #dfcc9a26}
+@media (orientation:portrait){
+#app .hall3.ops68 .hHero .vrportrait{top:env(safe-area-inset-top)!important;height:calc(64cqh - env(safe-area-inset-top) * .2);mask-image:linear-gradient(transparent 0,#000 9%,#000 60%,transparent 100%)!important}
+}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3294,7 +3336,7 @@ function fitAll(){document.querySelectorAll("[data-fit]").forEach(el=>{el.style.
 window.addEventListener("resize",()=>{fitAll();fitDaily();});try{document.fonts&&document.fonts.ready.then(()=>{fitAll();fitDaily();});document.fonts&&document.fonts.addEventListener("loadingdone",fitAll);}catch(e){}
 function nav(){
   const t=[["today","Home"],["train","Training"],["food","Nutrition"],["recover","Recovery"],["progress","Progress"]];
-  const cur=U.view==="brain"?"today":["fast","bloods"].includes(U.view)?"food":["body","photos","tests"].includes(U.view)?"progress":U.view==="log"?"recover":U.view==="yoga"?(U.yoga&&U.yoga.mob?"recover":"today"):["programmes","edit","editDay","random","planGen"].includes(U.view)?"train":U.view;
+  const cur=U.view==="brain"?"recover":["fast","bloods"].includes(U.view)?"food":["body","photos","tests"].includes(U.view)?"progress":U.view==="log"?"recover":U.view==="yoga"?"recover":["programmes","edit","editDay","random","planGen"].includes(U.view)?"train":U.view;
   return `<div class="nav" role="navigation" aria-label="Main"><div class="in">${t.map(([k,l])=>`<button data-a="go" data-v="${k}" ${cur===k?'aria-current="page"':""} class="${cur===k?"on":""}">${vNav(k)}<span>${l}</span></button>`).join("")}</div></div>`;
 }
 const brand211='<img class="brand211" src="axes.webp" alt="TIER ONE" width="52" height="31">';
@@ -3318,52 +3360,39 @@ function week50(comps){
  const peak=Math.max(1,...counts);
  return `<div class="chart50"><div class="row between"><b>Last 7 days</b><small>${plural(counts.filter(Boolean).length,"active day")}</small></div>${counts.some(Boolean)?"":'<p class="empty45">Your first logged workout will appear here.</p>'}<div class="plot50">${days.map((k,i)=>`<div aria-label="${fmtDate(k)}, ${counts[i]} sessions"><div><i style="height:${100*counts[i]/peak}%"></i></div><small>${toDate(k).toLocaleDateString("en-GB",{weekday:"short"})}</small></div>`).join("")}</div></div>`
 }
+function recoveryLinks68(){
+ const f=todaysFlow(),done=!!S.yoga[todayKey()];
+ return `<div class="grid2"><button class="btn ghost" data-a="openYoga" data-f="${f.id}">${done?"Yoga complete":"Daily yoga · "+Math.round(flowSecs(f)/60)+" min"}</button><button class="btn ghost" data-a="go" data-v="brain">Mindset · ${bCount()}/${GAMES.length}</button></div>`
+}
+function intensity68(){
+ const w=W(P40),pref=!!state40().prefer66,cur=P().id===R40?dayPlan(P40).current:null;
+ const status=cur?"Current session · "+(hard66(w,cur.id)?"Hard":"Standard or adapted")+". Changes apply to your next session.":"Choose your default for new Selection workouts.";
+ vPanel("Training intensity",`<div class="small muted">${status}</div>
+ ${[["Standard","Follow the weekly effort target."],["Hard","Keep 1–2 clean reps in reserve. Stop power work when speed drops."]].map(([label,info],i)=>`<button class="card pick40" data-a="set68" data-v="${i}" aria-pressed="${pref===!!i}"><b>${label}</b><span>${pref===!!i?"Selected":"Select"}</span><small>${info}</small></button>`).join("")}
+ <small class="muted">${ready66(w)?"Recovery weeks and check-ins can override Hard.":"Hard is paused for recovery. Your preference will be saved."}</small>`)
+}
 function vToday(){
-  const hr=new Date().getHours();const greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
-  const f=todaysFlow();const yDone=!!S.yoga[todayKey()];const ys=yogaStreak();
   const p=P(),w=W(p);const core=coreDays(p);
   const {current,off,next}=paused40(p)?{}:dayPlan(p);
   const doneN=core.filter(d=>isSessionDone(p.id,w,d.id)).length;
-  const act=activity();const st=streakOf(act);
-  const now=new Date();const ws0=weekStart(now);const tk=todayKey(now);const wk=Array.from({length:7},(_,i)=>{const d=new Date(ws0);d.setDate(ws0.getDate()+i);return d;});
-  const ci=checkin();const showCi=ci.any&&S.checkinSeen!==ci.key;
-  const fa=S.fast.active;const rd=dailyAdvice();const T=targets();const ft=totals(dayEntries(tk));
-  const notice=hasOld()&&!S.oldImported&&!S.oldDismissed?`<div class="notice slim"><span class="ell" style="flex:1"><b>Bring over your old app's data</b></span><button class="btn sm" data-a="oldImport">Import</button><button class="del" data-a="oldDismiss" aria-label="Dismiss">×</button></div>`
-    :showCi?`<div class="notice slim tap" data-a="coach60" data-op="week"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>Weekly review</b> <span class="muted">· ${esc(ci.tips[0].t)}</span></span><button class="del" data-a="ciDismiss" aria-label="Dismiss">×</button></div>`:backupDue()?backupNotice():"";
+  const tk=todayKey();
   const pic=Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : portrait62(p,next,off);
-  const name=niceName(PROF().name||"");
-  return `<div class="today hall3">
+  return `<div class="today hall3 ops68">
   <section class="hHero">
     ${skyFor(pic==="push.webp"?"hall.webp":pic)}
     <header class="hCrest">
       <button data-a="vrRaven" aria-label="Ask Overwatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-4a9 9 0 0 1 18 0v4M3 10h4v8H4l-2-2v-4zM21 10h-4v8h3l2-2v-4zM19 18v2l-3 1h-5v-2h3"/></svg></button>
       <span></span><img class="brand211" src="axes.webp" alt="TIER ONE"><span></span>
-      <button data-a="go" data-v="settings" aria-label="Settings">${ICON.gear}</button>
+      <button data-a="go" data-v="settings" class="${backupDue()?"due68":""}" aria-label="${backupDue()?"Settings · backup due":"Settings"}">${ICON.gear}</button>
     </header>
-    <div class="greeting211" data-fit>${greet}${name?",":""}</div>
-    ${name?`<div class="hName" data-fit>${esc(name)}</div>`:""}
-    ${notice}
     <div class="hSpace"></div>
     <div class="hCode ${p.id===R40?"r40":""}">${p.id===R40?`Week ${String(w).padStart(2,"0")} / 52`:`${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}`}</div>
     <h2 data-fit ${!off&&next?`class="runes62" aria-label="${esc(next.name)}"`:""}>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name).replace(/ö/gi,'<span class="dots62">O</span>').replace(/ý/gi,'<span class="acute62">Y</span>'):paused40(p)?"Paused":p.id===R40&&w===52?"Complete":"Week complete"}</h2>
     <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||"")+(p.id===R40?"  ·  "+mode40(w,next.id)+" min":""):paused40(p)?"Your week is saved":"All sessions logged"}</div>
-    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}><span>${off?"Recovery":next?(current?"Resume workout":"Start workout"):paused40(p)?"Open Training":"Review week"}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="hWeek"><div>${core.map(d=>`<i class="${partial65(p,w,d.id)?"partial":isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${p.id===R40?tally65(p,w):doneN+" of "+core.length+" sessions"}</span></div>
+    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}><span>${off?"Recovery":next?(current?"Resume workout":"Start workout"):paused40(p)?"Open Training":"Review week"}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </section>
-  <div class="hStats ${fa?"":"quiet67"}">
- ${!fa?`<button class="fuel67" data-a="go" data-v="food"><span><strong>Nutrition</strong><small>${Math.abs(Math.round(T.kcal-ft.kcal))} kcal ${ft.kcal>T.kcal?"over":"left"}</small></span><span class="line67"><i style="width:${Math.max(0,Math.min(100,100*ft.kcal/(T.kcal||1)))}%"></i></span></button>
- <button class="hScan" aria-label="Scan food barcode" data-a="scanOpen" data-today>${ic("scan",21)}Scan</button>`:`
-    <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Nutrition</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="small muted ell">${Math.abs(Math.round(T.kcal-ft.kcal))} ${ft.kcal>T.kcal?"over":"left"}</div></button>
-    <button class="hScan" aria-label="Scan food barcode" data-a="scanOpen" data-today><span>${ic("scan",17)}</span>Scan</button>
-    <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num ${fa?"":"idle41"}" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"Off"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"View timer";})()}</div></button>
-  `}
-  </div>
-  <div class="hPair">
-    <button class="hHalf" data-a="go" data-v="recover">${vWheel(rd)}<div>Readiness<small>${rd?rd.adv.t:"Check in"}</small></div></button>
-    <button class="hHalf" data-a="go" data-v="brain"><span class="vwheel" aria-hidden="true" style="--pct:${100*bCount()/GAMES.length}%"><b><i></i></b><svg width="26" height="26" viewBox="0 0 24 24" stroke="var(--accent-text)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 0v6M12 18v6M0 12h6M18 12h6"/></svg></span><div>Mindset<small>${bCount()}/${GAMES.length} puzzles</small></div></button>
-  </div>
-  <button class="hFlow yoga45" data-a="openYoga" data-f="${f.id}"><div class="hYoga"><h2>${yDone?"Yoga complete":"Daily yoga"}</h2><div class="small ell">${esc(f.name)} · ${yDone?"Done":Math.round(flowSecs(f)/60)+" min"}</div></div>${ic("chev",18)}</button>
-
+<div class="short68" role="group" aria-label="Quick actions"><button data-a="go" data-v="recover" aria-label="Readiness" title="Readiness"><svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="14" cy="14" r="11.5" opacity=".3"/><path d="M6 22.25A11.5 11.5 0 1 1 24.75 18 M6.5 14h4l2.3-5.5 3 11 2-5.5h3.7"/></svg></button><button data-a="intensity68" aria-label="Intensity" title="Intensity"><svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15.8 2 4.6 15.5h8.1L11.4 26l12-15H15z"/></svg></button><button data-a="go" data-v="fast" aria-label="Fasting" title="Fasting"><svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 3h16M6 25h16M8 3v4Q8 10 14 14Q20 18 20 21v4M20 3v4Q20 10 14 14Q8 18 8 21v4M9.5 9h9M10 22h8l-4-3z"/></svg></button><button data-a="scanOpen" data-today aria-label="Scan food" title="Scan food"><svg aria-hidden="true" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V4h5m12 0h5v5m0 10v5h-5M8 24H3v-5M7 9v10m3-10v10m4-10v10m3-10v10m4-10v10"/><path d="M14 9v10" stroke-width="2.6"/></svg></button></div>
   </div>`;
 }
 const sumMins=(list,days)=>{const cut=Date.now()-days*864e5;return list.filter(c=>toDate(c.date).getTime()>=cut).reduce((a,c)=>a+(+c.mins||0),0);};
@@ -3942,7 +3971,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","TIER ONE","goToday")}
-  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button>${realmRow16()}<div class="grid2">${vBtn("Vault","Backup & transfer")}${vBtn("Updates","Check updates")}</div>${fold62("personal","Profile & goals","Personal details, units & targets",`   <div class="card"><label class="l">You</label>
+  <div class="stack settings50">${identity14()}${backupDue()?backupNotice():""}<button id="flag20" hidden data-a="vrV20" data-task="update"></button>${realmRow16()}<div class="grid2">${vBtn("Vault","Backup & transfer")}${vBtn("Updates","Check updates")}</div>${fold62("personal","Profile & goals","Personal details, units & targets",`   <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
      <div class="small muted" style="margin-top:8px">Used for your greeting, calorie targets, nutrient amounts and fitness-test targets.</div></div>
@@ -3956,7 +3985,7 @@ function vSettings(){
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="dlBackup">Export file</button><label class="btn sm ghost" style="cursor:pointer">Import file<input type="file" accept=".json,application/json" data-file="backup" style="display:none"></label><button class="btn sm ghost" data-a="copyBackup">Copy</button><button class="btn sm ghost" data-a="importOpen">Paste</button></div>
      ${hasOld()?`<button class="btn sm line" style="margin-top:10px" data-a="oldImport">${S.oldImported?"Re-import":"Import"} from old app</button>`:""}
      <div class="small muted" style="margin-top:8px">Old app backup files (.json) import here too.</div></div>
-   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.2</small>
+   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.3</small>
 
 
 
@@ -5751,7 +5780,7 @@ function checkResult62(k){
 }
 function vCheckin(){
  const k=U.recDate||todayKey(),d=recDay(k)||{};
- return `<div class="stack">   <div class="row between"><button class="icon-btn" data-a="recDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="recDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>${checkResult62(k)}
+ return `<div class="stack">   <div class="row between"><button class="icon-btn" data-a="recDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="recDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>${checkResult62(k)}${recoveryLinks68()}
 
 <section class="card daily62">
  <div class="row between"><h3>Daily check-in</h3><small class="muted">Auto-saved</small></div>
@@ -6765,7 +6794,7 @@ function vBrain(){const g=U.bg;const day=bDay();
 function brainAction(a,d){
  switch(a){
   case "brainOpen":U.bg=d.g;U.wsA=null;U.suSel=null;U.jkShow=0;window.scrollTo(0,0);render();return true;
-  case "brainBack":if(U.bg){U.bg=null;if(U.mx&&!U.mx.over)U.mx=null;}else{U.view="today";}window.scrollTo(0,0);render();return true;
+  case "brainBack":if(U.bg){U.bg=null;if(U.mx&&!U.mx.over)U.mx=null;}else{U.view="recover";}window.scrollTo(0,0);render();return true;
   case "wsTap":wsTap(+d.r,+d.c);render();return true;
   case "suTap":U.suSel=+d.i;render();return true;
   case "suNum":suNum(+d.n);render();return true;
@@ -7231,6 +7260,8 @@ document.addEventListener("click",ev=>{
   const a=el.dataset.a,d=el.dataset;const p=P();
   if(a==="mins62"){const field=el.form.elements.mins;field.value=d.min;field.dispatchEvent(new Event("input",{bubbles:true}));return}
   if(a==="goals67"){U.goals67=!U.goals67;return render()}
+  if(a==="intensity68")return intensity68();
+  if(a==="set68"){state40().prefer66=d.v==="1";save();closeModal();render();return toast(state40().prefer66?"Hard selected":"Standard selected")}
   if(a==="push66")return push66(d);
   if(a==="same62")return same62(d,el);
   if(a==="quick62"){U.mealPicked=false;addSheet(defaultMeal(),"quick");document.querySelector('form[data-form="quick"] [name=kcal]')?.focus();return}
@@ -7270,7 +7301,7 @@ document.addEventListener("click",ev=>{
       if(d.v==="recover"){U.recTab="today";U.recDate=null}
     }
     if(d.v==="log"){U.view="recover";U.recTab="cardio";}else if(d.v==="fast"){U.view="food";U.foodTab="fast";}else{U.view=d.v;if(d.v==="food"&&!U.foodTab)U.foodTab="diary";}window.scrollTo(0,0);render();break;
-   case "goToday":U.view="today";U.yogaPick=null;render();break;
+   case "goToday":U.view=U.view==="yoga"?"recover":"today";U.yogaPick=null;render();break;
    case "edDayFromSession":U.edBlock=blockIdx(p,W(p))||1;U.view="editDay";U.edDay=d.d;U.rest=null;window.scrollTo(0,0);render();break;
    case "goTrain":U.view=U.view==="session"&&U.progOverride==="random"?"random":"train";U.rest=null;window.scrollTo(0,0);render();break;
    case "openDay":openDay(d.d);break;
@@ -7926,7 +7957,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.2</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.3</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -8028,15 +8059,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=65;
+const build20=66;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.2</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.3</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.3.3 · Operational","Home shortcuts open Readiness, Intensity, Fasting and Scan. Find daily yoga and Mindset in Recovery.")}
  ${box17("v1.3.2 · Simpler screens","Fewer prompts during training. Tap live stats for calories. Effort controls expand on your last set. Find fasting under Nutrition and Health import in Recovery.")}
  ${box17("v1.3.1 · Hard","Choose Hard before selecting a session length. Set a tougher next target after a clean, easy set. Rate full sessions and see estimated times based on your pace.")}
  ${box17("v1.3.0 · Selection","Shoulder and arm work, core rotation, power primers and weekly cardio targets. Confirm clean effort with one tap. Close short workouts as partial. The 14-day review now needs fewer logs.")}
@@ -8067,7 +8099,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.3.2 is current")
+ }else if(manual)toast("TIER ONE v1.3.3 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
