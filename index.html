@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.3.5">
+<meta name="application-version" content="TIER ONE · 1.3.6">
 
 
 
@@ -3542,8 +3542,25 @@ function vProgrammes(){
 }
 
 /* ---------- SESSION ---------- */
+function savedSession69(p,d,w,c){
+ const log=S.logs?.[p.id]?.[w]?.[d.id]||{},summary=summaryFor(c);
+ const rows=Object.entries(log).filter(([,en])=>Array.isArray(en?.sets)&&doneSets(en).length);
+ return topbar(esc(d.name),summary.title+" · Week "+w,"goTrain")+`
+ <div class="stack">
+ <div class="live15" style="padding-bottom:9px;--sets:1">
+ ${summary.stats.slice(0,3).map(x=>`<span><small>${esc(x.l)}</small><b>${esc(x.v)} ${esc(x.u)}</b></span>`).join("")}
+ </div>
+ <button class="btn line" data-a="openPast" data-id="${esc(c.id)}">Workout summary ›</button>
+ ${rows.map(([name,en])=>`<div class="card"><h3>${esc(en.liftName||name)}</h3>
+ <div class="small muted num">${doneSets(en).map(x=>(+x.w>0?esc(x.w)+" kg × ":"")+esc(x.r||"✓")).join(" · ")}</div></div>`).join("")}
+ <textarea class="f" placeholder="Session notes" data-in="sessNote">${esc(log._note||"")}</textarea>
+ ${finishBtn(p,w,d)}</div>`
+}
 function vSession(){
-  const p=P(),w=W(p);const d=p.days.find(x=>x.id===U.day);const gs=sessionFor(p,d.id,w);
+  const p=P(),w=W(p);const d=p.days.find(x=>x.id===U.day);
+  const saved=S.completions.find(c=>matchesSession(c,p.id,w,d.id));
+  if(saved)return savedSession69(p,d,w,saved);
+  const gs=sessionFor(p,d.id,w);
   U.step=Math.max(0,Math.min(gs.length-1,Number.isInteger(U.step)?U.step:0));
   const stats=sessionStatsP(p,d.id,w),dashboard=live15(stats)+bar17(p,d,w,gs);const head=`<div class="top"><div class="row" style="min-width:0"><button class="icon-btn" data-a="goTrain" aria-label="Back">${ICON.back}</button><div style="min-width:0"><div class="tiny muted ell">${p.id==="random"?"Trials":p.id===R40?"Week "+w:weekLabel(p,w)}</div><h1 class="ell">${esc(d.name)}</h1></div></div>
    <button class="icon-btn" style="flex:none;font-size:18px;font-weight:700" data-a="spOpen" data-d="${d.id}" aria-label="Session playlist">♫</button><div class="seg" style="width:150px;flex:none"><button class="${U.mode==="coach"?"on":""}" data-a="mode" data-m="coach">Coach</button><button class="${U.mode==="overview"?"on":""}" data-a="mode" data-m="overview">Overview</button></div></div>`+dashboard;
@@ -4070,7 +4087,7 @@ function vSettings(){
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="dlBackup">Export file</button><label class="btn sm ghost" style="cursor:pointer">Import file<input type="file" accept=".json,application/json" data-file="backup" style="display:none"></label><button class="btn sm ghost" data-a="copyBackup">Copy</button><button class="btn sm ghost" data-a="importOpen">Paste</button></div>
      ${hasOld()?`<button class="btn sm line" style="margin-top:10px" data-a="oldImport">${S.oldImported?"Re-import":"Import"} from old app</button>`:""}
      <div class="small muted" style="margin-top:8px">Old app backup files (.json) import here too.</div></div>
-   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.5</small>
+   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.6</small>
 
 
 
@@ -7290,7 +7307,22 @@ function finishYoga(){if(U.yoga.mob){const f=flowById(U.yoga.flow);S.stretch.pus
   S.yoga[todayKey()]=U.yoga.flow;save();U.yoga=null;beep();render();openModal(`<div style="text-align:center;padding:10px 0"><div style="color:var(--sage);display:inline-block;width:48px;height:48px">${ICON.lotus}</div><h2 style="margin-top:8px">Flow complete</h2><div class="muted" style="margin-top:6px">${yogaStreak()} day streak. Good start.</div><button class="btn block" style="margin-top:18px" data-a="modalClose">Done</button></div>`);}
 
 /* ================= SESSION ACTIONS ================= */
+// Older builds could leave a running or parked clock behind after viewing a result.
+function clearFinishedClocks69(){
+ if(!S.active&&!Object.keys(S.parked40||{}).length)return;
+ let changed=false;
+ for(const c of S.completions){
+  if((c.cyc||1)!==cycOf(c.prog))continue;
+  const key=[c.prog,c.week,c.day].join("|");
+  if(S.active?.key===key){S.active=null;changed=true}
+  if(S.parked40?.[key]){delete S.parked40[key];changed=true}
+ }
+ if(changed)save()
+}
 function openDay(id,chosen=false){const p=P(),w=W(p);
+ if(isSessionDone(p.id,w,id)){
+  U.view="session";U.day=id;U.rest=null;window.scrollTo(0,0);render();return
+ }
  if(paused40(p)){toast("Resume this programme in Training first");return}
  const key40a=[p.id,w,id].join("|");
  if(p.id===R40&&!chosen&&S.active?.key!==key40a&&!S.parked40?.[key40a]&&!locked40(p,w,id))return choose40(id);
@@ -7403,11 +7435,19 @@ document.addEventListener("click",ev=>{
    case "restAdj":if(U.rest){U.rest.end+= +d.d*1000;U.rest.total=Math.max(U.rest.total,(U.rest.end-Date.now())/1000);}persist20();renderOverlay();break;
    case "restSkip":U.rest=null;persist20();renderOverlay();break;
    case "finish":finishSession(d.d);break;
-   case "unfinish":{const w=W(p);S.completions=S.completions.filter(c=>!matchesSession(c,p.id,w,d.d));save();render();break;}
+   case "unfinish":{
+     const w=W(p),c=S.completions.find(x=>matchesSession(x,p.id,w,d.d));
+     if(!c)break;
+     if(paused40(p)){toast("Resume this programme in Training first");break}
+     S.completions=S.completions.filter(x=>!matchesSession(x,p.id,w,d.d));
+     const key=[p.id,w,d.d].join("|");
+     (S.parked40??={})[key]={key,elapsed40:Math.max(0,Number(c.dur||c.watch?.dur)||0)*1000,raid17:c.raid17};
+     openDay(d.d,true);save();break;
+   }
    case "sumDel":{if(U.sumDel!==d.id){U.sumDel=d.id;renderOverlay();clearTimeout(U.sumDelT);U.sumDelT=setTimeout(()=>{if(U.sumDel===d.id){U.sumDel=null;if(U.summary)renderOverlay();}},4000);break;}
      const c=S.completions.find(x=>x.id===d.id);U.sumDel=null;if(!c)break;S.completions=S.completions.filter(x=>x.id!==c.id);
      if(!S.completions.some(x=>x.prog===c.prog&&x.week===c.week&&x.day===c.day&&(x.cyc||1)===(c.cyc||1))){const lk=(c.cyc||1)===cycOf(c.prog)?c.prog:c.prog+"#"+(c.cyc||1);const L=S.logs[lk];if(L&&L[c.week]){delete L[c.week][c.day];}}
-     U.summary=null;U.shareFile=null;save();renderOverlay();render();toast("Workout deleted");break;}
+     if(U.view==="session"&&matchesSession(c,P().id,W(),U.day))U.view="train";U.summary=null;U.shareFile=null;save();renderOverlay();render();toast("Workout deleted");break;}
    case "sumClose":U.summary=null;U.shareFile=null;renderOverlay();break;
    case "share":previewCard15();break;
    case "watchEdit":watchForm(d.id);break;
@@ -8042,7 +8082,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.5</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.6</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -8144,15 +8184,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=68;
+const build20=69;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.5</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.6</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.3.6 · Workout history","Finished workouts show their saved duration. Reviewing one leaves your current workout running.")}
  ${box17("v1.3.5 · Patch","Slightly larger TIER ONE patch on Home and in page headers.")}
  ${box17("v1.3.4 · Display","Richer portraits and brighter controls. Wider windows place the workout beside your operator and show more of your plan at once.")}
  ${box17("v1.3.3 · Operational","Home shortcuts open Readiness, Intensity, Fasting and Scan. Find daily yoga and Mindset in Recovery.")}
@@ -8186,7 +8227,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.3.5 is current")
+ }else if(manual)toast("TIER ONE v1.3.6 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -8679,7 +8720,7 @@ async function restore14(txt){
  await vStore("readwrite",s=>s.put(JSON.parse(before),"Before restore"));
  clearTimeout(vQueue.timer);
  try{
- if(!handleJSON("backup",txt))throw Error();hug21.clear();
+ if(!handleJSON("backup",txt))throw Error();clearFinishedClocks69();hug21.clear();
  U.view="today";U.rest=null;U.photos=null;U.foodDate=null;U.yoga=null;closeModal();render();
  const stored=localStorage.getItem(KEY);if(!stored||JSON.parse(stored).prog!==S.prog)throw Error();if(o.vPhotos?.length)await vPhotoRestore(o.vPhotos);
  }catch(err){S=original;U.busy14=false;if(!unreadable64)save();closeModal();render();throw err}
@@ -9413,7 +9454,7 @@ function workout(minutes){
  if(S.active&&S.active.key!==key)return show(msg("Another session is in progress. Review it in Training before switching."));
  review(p.name+" · "+d.name+(minutes?"\nRaid · "+minutes+" min budget":"")+"\n"+(sessionFor(p,d.id,W()).length)+" groups in the current plan",()=>{
  closeModal();if(!inSession)openDay(d.id);
- if(minutes){S.active.raid17=minutes;U.step=0;U.mode="overview";save();render()}
+ if(minutes&&active20()){S.active.raid17=minutes;U.step=0;U.mode="overview";save();render()}
  },minutes?"Apply Raid":S.active?"Resume":"Start")
 }
 function setLog(w,r,q){
@@ -9607,6 +9648,7 @@ trackMeals15.ready=true;let mealCount15=S.food?.entries?.length||0,mealWin15=awa
  if(!U.busy14&&win&&!mealWin15&&n>prev&&U.view==="food")queueMicrotask(()=>show15([{j:2}]));
  mealWin15=win
  }
+clearFinishedClocks69();
 legacy65(1,"thor");
 let lastDayKey=todayKey();
 const dayCheck=()=>{const k=todayKey();if(k!==lastDayKey){if(U.foodDate===lastDayKey&&!U.modal)U.foodDate=null;if(U.recDate===lastDayKey&&!U.modal)U.recDate=null;lastDayKey=k;U.dailyOff=0;U.jkOff=0;U.jkShow=0;if(!document.querySelector(".modal")&&U.view!=="session"&&!U.bg&&!U.yoga)render();}};
