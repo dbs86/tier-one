@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.3.6">
+<meta name="application-version" content="TIER ONE · 1.4.0">
 
 
 
@@ -2585,7 +2585,7 @@ function hub60(){
  const k=todayKey(),sun=shiftDay(todayKey(weekStart(new Date())),new Date().getDay()===0?6:-1);
  const pending=S.coach60?.seen?.week!==sun;
  return `<div class="card c60 review45"><h3>Adaptive coaching</h3>
- ${[["week","Weekly review","Sunday",pending],["food","Nutrition","14 days",due60("food",7)],["month","Performance","4 weeks",due60("month",28)],["body","Physique","Measurements",false]].map(([op,title,sub,due])=>button60(op,fieldIcon(op)+'<span class="reviewLabel">'+title+'<small>'+sub+'</small></span>'+(due?'<em>'+(op==="week"?"New":"Review")+'</em>':'')+ic("chev",15))).join("")}
+ ${[["week","Weekly review","Sunday",pending],["food","Nutrition","14 days",due60("food",14)],["month","Performance","4 weeks",due60("month",28)],["body","Physique","Measurements",false]].map(([op,title,sub,due])=>button60(op,fieldIcon(op)+'<span class="reviewLabel">'+title+'<small>'+sub+'</small></span>'+(due?'<em>'+(op==="week"?"New":"Review")+'</em>':'')+ic("chev",15))).join("")}
  </div>`
 }
 function seen60(kind,k=todayKey()){(c60().seen??={})[kind]=k;save();if(U.view==="progress")render()}
@@ -2624,7 +2624,7 @@ function body60(){
  const rows=sites13.map((n,i)=>{
  const x=byMetric13(n),old=x.filter(y=>y.date<=end).at(-1),last=x.at(-1);
  return `<button class="vrow" data-a="pxMeasure" data-i="${i}"><span>${esc(n)}<small>${last?last.date:"No entry"}${!last||last.date<=end?" · Due":""}</small></span><b>${last?last.v+" cm":"Add"} ${old&&old!==last?"· "+delta60(last.v-old.v):""} ›</b></button>`}).join("");
- vPanel("Physique tracker",`${dashboard63()}<div class="small muted">Measure every four weeks at the same points, before training. Latest circumference and change from the last reading at least 28 days before today. No photos required.</div><div class="card c60">${rows}</div>
+ vPanel("Physique tracker",`${dashboard63()}<div class="small muted">Measure waist weekly and other sites every four weeks at the same points, before training. Latest circumference and change from the last reading at least 28 days before today. No photos required.</div><div class="card c60">${rows}</div>
  <p>Track shoulder and upper chest circumference, relaxed arms, waist and legs. Use rows, pulldowns and shrugs in the four-week report to monitor back and trap training. Tape alone cannot identify fat loss or muscle gain.</p>
  ${btn20("physic","Set measurement goals")}${button60("month","Review training")}`,true)
 }
@@ -2632,6 +2632,9 @@ function fuel60(){
  const last=shiftDay(todayKey(),-1),x=compare60(last,7),{a,b,kg,cm,lifts,fall}=x,t=targets(),w=W(P40),phase=phase40(w),food=[...a.foods,...b.foods],kcal=avg60(food.map(y=>y.kcal));
  const out={...x,phase,t,kcal,days:food.length,change:0};
  const stay=why=>({...out,why});
+ const anchor=FD().plan.anchor70;
+ if(t.review70)return stay("Review your adaptive targets first.");
+ if(anchor&&todayKey()<shiftDay(anchor.date,14))return stay("Next adjustment review · "+shiftDay(anchor.date,14));
  const lastChange=S.coach60?.fuel?.at(-1);
  if(lastChange&&todayKey()<shiftDay(lastChange.date,14))return stay("Review again on "+shiftDay(lastChange.date,14)+". Allow two full weeks between changes.");
  if(S.prog!==R40||paused40(P40))return stay("Automatic suggestions require an active Selection phase.");
@@ -2640,13 +2643,22 @@ function fuel60(){
  if(food.some(y=>y.kcal<.7*t.kcal||y.kcal>1.4*t.kcal)||Math.abs(kcal-t.kcal)>.08*t.kcal)return stay("Intake varies too far from target. Check for partial food days before changing targets.");
  if(isDeload(P40,w)||fall||b.score!=null&&b.score<55||Math.abs(kg)>.0075*a.kg||Math.abs(cm)>2)return stay("Recovery, performance or fast body changes warrant a review. Check measurements and discuss persistent concerns with a sports dietitian.");
  if(!b.weight.every(y=>+y.kg>0)||PROF().age<18||!Number.isFinite(t.tdee)||!Number.isFinite(t.kcal))return stay("Review your data first.");
- const trim=[5,21].includes(phase.from)&&["cut","recomp"].includes(t.goal.id)&&kg>=0&&cm>=0;
+ const stepMean=z=>avg60(z.dates.map(d=>+recDay(d)?.steps).filter(v=>v>0));
+ const sa=stepMean(a),sb=stepMean(b);
+ if(sa&&sb&&Math.abs(sa-sb)>.25*sa)return stay("Activity changed by over 25%. Review steps before adjusting food.");
+ const trim=[5,21,41].includes(phase.from)&&["cut","recomp"].includes(t.goal.id)&&kg>=0&&cm>=0;
  const gain=phase.from===33&&t.goal.id==="bulk"&&kg<=0&&cm<=0;
  if(!trim&&!gain)return stay("Your phase, Nutrition goal and body trends do not jointly indicate a change. Keep the current targets.");
- const change=trim?-100:100;
+ if(S.goalRange70&&(trim&&b.kg<=S.targetKg+1||gain&&b.kg>=S.targetKg-1))return stay("Review your weight goal before changing calories.");
+ const amount=food.length===14&&Math.abs(kg)>=a.kg*.003?150:100;
+ const change=trim?-amount:amount;
  const next={kcal:t.kcal+change,p:t.p,f:t.f,c:Math.round((t.kcal+change-4*t.p-9*t.f)/4)};
  if(b.kg/(S.height/100)**2<20||next.kcal<Math.max(2000,t.bmr*1.25,t.tdee*.85)||next.kcal>t.tdee*1.12||next.c<130||t.p<1.2*b.kg||t.p>2.5*b.kg||t.f<.6*b.kg||Math.abs(t.p*4+t.f*9+t.c*4-t.kcal)>40)return stay("The proposed targets fall outside the coach’s conservative limits. Review your current plan with a qualified dietitian.");
  return {...out,change,next,why:trim?"Waist and average weight held or rose with stable lifting. Your phase and Nutrition goal both favour leaning out.":"Weight has not risen and waist is stable or down. Your growth phase and Nutrition goal both favour gaining."}
+}
+function canUndo70(item){
+ const pl=FD().plan;
+ return item.anchor70?!pl.custom&&JSON.stringify(pl.anchor70)===JSON.stringify(item.anchor70):JSON.stringify(pl.custom)===JSON.stringify(item.next)
 }
 function food60(){
  const r=fuel60(),{a,b,t,change,next}=r,last=S.coach60?.fuel?.at(-1);
@@ -2654,9 +2666,10 @@ function food60(){
  const macros=x=>x.kcal+" kcal · "+x.p+" g protein · "+x.c+" g carbs · "+x.f+" g fat";
  vPanel("14-day review",`<span class="small muted">${a.dates[0]} – ${b.dates.at(-1)} · complete days</span>
  ${block60(change?delta60(change," kcal"):"Keep targets",`<p>${r.why}</p><p>Current · ${macros(t)}</p>${change?"<p>Proposed · "+macros(next)+"</p>":""}`)}
+ ${block60("Maintenance estimate","<p>"+maintenance70()+"</p>"+row17("Formula",t.tdee+" kcal")+row17("Average steps · week 1",steps70(a.dates))+row17("Average steps · week 2",steps70(b.dates))+"<p>Steps and workouts inform the review. No extra calories are added for exercise.</p>"+(S.prog===R40?"<p>"+esc(r.phase.name)+" · "+esc(r.phase.food)+"</p>":""))}
  ${fuel63(r)}${block60("Week one → week two",row17("Daily mean",r.kcal?Math.round(r.kcal)+" kcal":"—")+row17("Mean weight change",delta60(r.kg," kg"))+row17("Mean waist change",delta60(r.cm," cm"))+row17("Matched lifts",r.lifts.length)+row17("Nutrition goal",esc(t.goal.name))+(S.prog===R40?row17("Phase",r.phase.name):""))}
  ${change?`<p>For healthy adults only. Skip if pregnant, breastfeeding, managing an eating disorder or medical diet, or experiencing persistent fatigue. Seek professional guidance.</p><label><input type="checkbox" id="approve60"> I’ve checked my profile and complete food logs, including typical rest and training days. These cautions don’t apply to me.</label>${button60("apply","Apply to Nutrition","",true)}${button60("keep","Keep my targets")}`:""}
- ${last&&!last.undone&&JSON.stringify(FD().plan.custom)===JSON.stringify(last.next)?button60("undo","Undo adjustment · "+last.date):""}
+ ${last&&!last.undone&&canUndo70(last)?button60("undo","Undo adjustment · "+last.date):""}
  ${button60("body","Update measurements")}`,true)
 }
 
@@ -2676,17 +2689,19 @@ function coachAction60(d){
  case "month":return report60(true,+d.page||0);
  case "council":return openModal(checkinHTML());
  case "body":return body60();
+ case "setup70":return setup70();
  case "food":return food60();
  case "partial65":if(U.view==="session"&&id===U.day){closeModal();return finishSession(id,true)}return;
  case "keep":return closeModal();
  case "apply":{
  const r=fuel60();if(!r.change||U.fuel60!==JSON.stringify([todayKey(),r.t,r.next]))return food60();
  if(!$("#approve60")?.checked)return toast("Check eligibility and logs first");
- (c60().fuel??=[]).push({date:todayKey(),old:FD().plan.custom||null,next:r.next});
- FD().plan.custom={...r.next};save();render();food60();return toast("Nutrition targets updated")}
+ const pl=FD().plan,anchor70={date:todayKey(),kg:r.t.kg,base:calcPlan().kcal,kcal:r.next.kcal,p:r.next.p,f:r.next.f};
+ (c60().fuel??=[]).push({date:todayKey(),old:pl.custom||null,oldAnchor:pl.anchor70||null,next:r.next,anchor70});
+ pl.custom=null;pl.anchor70=anchor70;save();render();food60();return toast("Nutrition targets updated")}
  case "undo":{
- const prev=c60().fuel?.at(-1);if(!prev||prev.undone||JSON.stringify(FD().plan.custom)!==JSON.stringify(prev.next))return food60();
- FD().plan.custom=prev.old;prev.undone=true;save();render();food60();return toast("Prior plan restored")}
+ const prev=c60().fuel?.at(-1);if(!prev||prev.undone||!canUndo70(prev))return food60();
+ FD().plan.custom=prev.old;FD().plan.anchor70=prev.oldAnchor||null;prev.undone=true;save();render();food60();return toast("Prior plan restored")}
  case "intensity66":state40().prefer66=d.v==="1";save();return choose40(id);
  case "rate66":{
  const c=S.completions.find(x=>x.id===U.summary?.id&&x.prog===R40);
@@ -3965,7 +3980,7 @@ function vProgress(){
    </div>
    </div>
 <div class="quickWeight62"><button data-a="addBody">Log weight</button><button data-a="go" data-v="body">Body stats</button><button data-a="go" data-v="photos">Photos</button></div>
-</div>${tile54()}${fold62("coach","Coaching","Weekly review, nutrition & measurements",`   ${hub60()}   <div class="card tap council50" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">Weekly snapshot</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>`)}${fold62("records","Milestones & analysis","Trophy hall, training history & muscle map",`   <div class="grid2 x17">${bt17("campaign","Campaign · 12 weeks")}${bt17("mimir","Intelligence · Review")}</div>${vSaga()}`)}${fold62("measure","Fitness checks","Measurements & fitness tests",`   ${keyNumbersCard()}
+${targetCard70()}</div>${tile54()}${fold62("coach","Coaching","Weekly review, nutrition & measurements",`   ${hub60()}   <div class="card tap council50" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">Weekly snapshot</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>`)}${fold62("records","Milestones & analysis","Trophy hall, training history & muscle map",`   <div class="grid2 x17">${bt17("campaign","Campaign · 12 weeks")}${bt17("mimir","Intelligence · Review")}</div>${vSaga()}`)}${fold62("measure","Fitness checks","Measurements & fitness tests",`   ${keyNumbersCard()}
    ${testsCard()}`)}${fold62("history","Activity & records","Recent workouts, best lifts & totals",`   <div class="card"><div class="row between"><span class="tiny muted">Recent workouts</span><span class="small muted">Tap to share</span></div>
      ${comps.length?`<div class="list" style="margin-top:4px">${comps.slice(-8).reverse().map(c=>{const pp=progById(c.prog);const dd=pp.days.find(x=>x.id===c.day);const v=fmtVol(c.volume||0);return `<button class="li" style="width:100%;text-align:left" data-a="openPast" data-id="${c.id}"><div style="min-width:0"><div class="ell" style="font-weight:700">${esc(dd?dd.name:c.day)} <span class="small muted" style="font-weight:500">· ${esc(pp.name)}</span></div><div class="small muted">${fmtDate(c.date)}${c.prog==="random"?" · Random":` · Week ${c.week}`}${c.volume?` · ${v.v} ${v.u}`:""}</div></div><span class="muted">${ic("share",16)}</span></button>`;}).join("")}</div>`:`<div class="empty">Finished workouts show here</div>`}</div>
    <div class="card"><div class="row between"><span class="tiny muted">Gym records</span><span class="small muted">Est. 1RM</span></div>
@@ -4087,7 +4102,7 @@ function vSettings(){
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="dlBackup">Export file</button><label class="btn sm ghost" style="cursor:pointer">Import file<input type="file" accept=".json,application/json" data-file="backup" style="display:none"></label><button class="btn sm ghost" data-a="copyBackup">Copy</button><button class="btn sm ghost" data-a="importOpen">Paste</button></div>
      ${hasOld()?`<button class="btn sm line" style="margin-top:10px" data-a="oldImport">${S.oldImported?"Re-import":"Import"} from old app</button>`:""}
      <div class="small muted" style="margin-top:8px">Old app backup files (.json) import here too.</div></div>
-   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.3.6</small>
+   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.4.0</small>
 
 
 
@@ -4263,14 +4278,95 @@ const CHECKS=[
  {id:"dental",n:"Dental check",every:12,why:"Gum health is linked with heart health."},
  {id:"skin",n:"Skin / mole check",every:12,why:"Check yourself monthly; see your GP about any changing mole."},
 ];
-const FD=()=>{S.food=S.food||{};const f=S.food;f.entries=f.entries||[];f.foods=f.foods||[];f.water=f.water||{};f.micros=f.micros||{};f.supps=f.supps||[{id:"creatine",name:"Creatine",dose:"5 g"},{id:"vitd",name:"Vitamin D",dose:"10 µg"}];f.suppLog=f.suppLog||{};f.plan=Object.assign({goal:"recomp",age:40,act:1.55,custom:null},f.plan||{});return f;};
+const FD=()=>{S.food=S.food||{};const f=S.food;f.entries=f.entries||[];f.foods=f.foods||[];f.water=f.water||{};f.micros=f.micros||{};f.supps=f.supps||[{id:"creatine",name:"Creatine",dose:"5 g"},{id:"vitd",name:"Vitamin D",dose:"10 µg"}];f.suppLog=f.suppLog||{};f.plan??={};f.plan.goal??="recomp";f.plan.age??=40;f.plan.act??=1.55;f.plan.custom??=null;return f;};
 const r10=v=>Math.round(v/10)*10;
-function latestKg(){const b=S.body.slice().sort((a,c)=>a.date.localeCompare(c.date));return b.length?b[b.length-1].kg:(S.targetKg||84);}
+function weight70(end=todayKey()){
+ const start=shiftDay(end,-6),days=new Map();let latest;
+ for(const x of S.body)if(x.date<=end&&+x.kg>0){
+  if(!latest||latest.date<=x.date)latest=x;
+  if(x.date>=start)days.set(x.date,+x.kg)
+ }
+ return {latest,mean:avg60([...days.values()]),count:days.size}
+}
+function latestKg(){const x=weight70();return x.mean||+x.latest?.kg||84}
+function steps70(dates){
+ const a=dates.map(d=>+recDay(d)?.steps).filter(x=>x>0);
+ return a.length?Math.round(avg60(a)).toLocaleString("en-GB")+" · "+a.length+"d":"—"
+}
+function maintenance70(){
+ const end=shiftDay(todayKey(),-1),weeks=[21,14,7,0].map(n=>weight70(shiftDay(end,-n)));
+ const food=days60(end,28).map(k=>totals(dayEntries(k)).kcal);
+ if(weeks.some(x=>x.count<3)||food.some(x=>x<=0||x<avg60(food)*.55||x>avg60(food)*1.8))return "Needs 28 full food days and 3 weigh-ins each week.";
+ const kg=weeks.map(x=>x.mean);
+ if(Math.max(...kg)-Math.min(...kg)>.005*avg60(kg))return "Weight is moving. Waiting for four stable weeks.";
+ return "About "+Math.round(avg60(food)/50)*50+" kcal/day from 28 days of stable weight. Only reliable with complete logs and similar activity."
+}
+function targetCard70(){
+ const x=weight70(),last=S.body.filter(y=>y.date<=todayKey()&&y.bf>0&&y.bf<100&&y.kg>0).sort(byDay13).at(-1);
+ const prior=weight70(shiftDay(todayKey(),-7)),a=S.goalRange70;
+ const diff=x.count>=3&&prior.count>=3?delta60(x.mean-prior.mean," kg"):"—";
+ const goal=(v,r,u)=>v>0?(r?n1(+v-1)+"–"+n1(+v+1):v)+u:"—";
+ const first=S.body.filter(y=>y.kg>0&&y.date<=todayKey()).sort(byDay13)[0],base=a?.kg||+first?.kg,now=x.mean||+x.latest?.kg;
+ const left=now&&S.targetKg?Math.max(0,Math.abs(now-S.targetKg)-(a?1:0)):null;
+ const gap=Math.abs(base-S.targetKg)-(a?1:0),pct=gap>0&&left!=null?Math.max(0,Math.min(100,100*(1-left/gap))):null;
+ return `<details class="card c60"><summary style="cursor:pointer;color:var(--accent-text)"><strong>Physique Target</strong> · ${x.mean?n1(x.mean)+" kg avg":"Log weight"}</summary>
+ ${row17("Weight goal",goal(+S.targetKg,a," kg"))}${row17("Body fat goal",goal(+S.targetBf,a,"%"))}
+ ${left!=null?row17("To weight goal",left?n1(left)+" kg":"In range"):""}
+ ${pct!=null?'<div class="mbar"><i style="width:'+pct+'%"></i></div>':""}
+ ${row17("7-day mean",x.mean?n1(x.mean)+" kg · "+x.count+"d":"—")}${row17("vs prior week",diff)}
+ ${last?row17("Fat mass",n1(last.kg*last.bf/100)+" kg")+row17("Lean mass",n1(last.kg*(1-last.bf/100))+" kg")+'<p class="small muted">Estimated from '+esc(last.date)+' · '+n1(last.bf)+'%. Scale readings vary. Lean mass includes water.</p>':"<p>Log weight and body fat together for estimates.</p>"}
+ ${button60("setup70","Set targets")}${button60("week","Weekly review")}${button60("food","Nutrition review")}</details>`
+}
+function setup70(){
+ const t=targets(),x=weight70(),today=x.latest?.date===todayKey()?x.latest:null;
+ const field=(k,l,v)=>`<label class="l">${l}<input class="f" name="${k}" inputmode="decimal" value="${esc(v??"")}" ${k==="bf"||k==="kg"?"":"required"}></label>`;
+ vPanel("Physique Target",`<form class="stack" data-form="aim70">
+ <label class="l">Quick setup · optional<input class="f" id="paste70" autocomplete="off" placeholder="Paste your 10 figures here"></label>
+ <small id="pasteHelp70">Height, age, kg, fat %, steps, goal kg, goal %, kcal, protein, fat. Separate with spaces.</small>
+ <div class="grid3">${field("height","Height cm",S.height)}${field("age","Age",PROF().age)}<label class="l">Profile<select class="f" name="sex"><option value="m">Male</option><option value="f" ${isF()?"selected":""}>Female</option></select></label></div>
+ <div class="grid3">${field("kg","Today kg",today?.kg)}${field("bf","Fat %",today?.bf)}${field("steps","Steps goal",RECD().cardio.steps)}</div>
+ <small>Optional weigh-in updates today's reading. Leave both blank to use your existing weight trend.</small>
+ <div class="grid2">${field("goal","Goal kg ±1",S.targetKg)}${field("fat","Goal % ±1",S.targetBf)}</div>
+ <div class="grid3">${field("kcal","Daily kcal",t.kcal)}${field("p","Protein g",t.p)}${field("f","Fat g",t.f)}</div>
+ <small>Carbs fill the balance. Replaces current nutrition targets and follows your 7-day average weight. Choose your goal and activity in Plan before setup. Changing either resets nutrition to calculated.</small>
+ <div role="alert" class="small"></div><button class="btn block">Save adaptive targets</button></form>`,true)
+}
+document.addEventListener("input",e=>{
+ if(e.target.id!=="paste70")return;
+ const values=e.target.value.trim().split(/\s+/),form=e.target.form;
+ const ok=values.length===10&&values.every(x=>/^\d+([.,]\d+)?$/.test(x));
+ form.querySelector("#pasteHelp70").textContent=ok?"Check the values and profile below, then save.":"Paste 10 numbers separated by spaces or clear this field.";
+ if(ok)["height","age","kg","bf","steps","goal","fat","kcal","p","f"].forEach((k,i)=>form.elements.namedItem(k).value=values[i]);
+ e.target.setCustomValidity(ok||!e.target.value.trim()?"":"Check the 10 numbers or clear this field.")
+});
+function save70(fd,form){
+ const fail=m=>{form.querySelector('[role=alert]').textContent=m;return true};
+ const v=k=>Number(String(fd[k]).trim().replace(",","."));
+ const [height,age,kg,bf,steps,goal,fat,kcal,p,f]=["height","age","kg","bf","steps","goal","fat","kcal","p","f"].map(v);
+ if(!(height>=120&&height<=240&&age>=18&&age<100&&Number.isInteger(age)&&steps>=1&&steps<=250000&&Number.isInteger(steps)))return fail("Check height, adult age and steps.");
+ if((fd.kg&&!(kg>=30&&kg<=300))||(fd.bf&&!(kg&&bf>0&&bf<100))||(!kg&&!weight70().latest))return fail("Check today's weight and optional body fat.");
+ const mass=kg||latestKg();
+ if(!(goal>=30&&goal<=300&&(goal-1)/(height/100)**2>=18.5&&fat>1&&fat<99))return fail("Check both goal ranges.");
+ const c=Math.round((kcal-4*p-9*f)/4);
+ if(!(kcal>=1500&&kcal<=6000&&p>=mass&&p<=2.5*mass&&f>=.6*mass&&c>=130))return fail("Check daily calories, protein and fat. Allow at least 130 g carbs.");
+ const k=todayKey(),old=S.body.find(x=>x.date===k);
+ if(kg){S.body=S.body.filter(x=>x.date!==k);S.body.push({...old,id:old?.id||uid(),date:k,kg,bf:bf||old?.bf||null})}
+ S.height=height;PROF().age=age;PROF().sex=fd.sex==="f"?"f":"m";S.targetKg=goal;S.targetBf=fat;S.goalRange70={kg:latestKg()};VP().steps20=steps;RECD().cardio.steps=steps;
+ const pl=FD().plan;pl.custom=null;pl.anchor70={date:k,kg:latestKg(),base:calcPlan().kcal,kcal,p,f};
+ save();closeModal();render();toast("Adaptive targets saved · "+c+" g carbs");return true
+}
+function adaptive70(c,a){
+ const p=Math.round(a.p*c.kg/a.kg),f=Math.round(a.f*c.kg/a.kg),kcal=a.kcal+c.kcal-a.base;
+ if(!(kcal>=1500&&kcal<=6000&&kcal-4*p-9*f>=520))return {...c,review70:true};
+ return {...c,kcal,p,f,c:Math.round((kcal-4*p-9*f)/4),adaptive:true}
+}
+
+
 function calcPlan(){const f=FD();const pl=f.plan;const kg=latestKg();const g=GOALS.find(x=>x.id===pl.goal)||GOALS[1];
   const bmr=10*kg+6.25*(S.height||170)-5*PROF().age+(isF()?-161:5);const tdee=bmr*(pl.act||1.55);const kcal=r10(tdee*g.f);
   const p=Math.round(kg*g.p),fat=Math.round(kg*.9),c=Math.max(50,Math.round((kcal-p*4-fat*9)/4));
   return {kg,bmr:Math.round(bmr),tdee:r10(tdee),kcal,p,c,f:fat,fib:30,water:Math.round(kg*35/250)*250+500,goal:g};}
-function targets(){const c=calcPlan();const cu=FD().plan.custom;return cu?{...c,kcal:+cu.kcal||c.kcal,p:+cu.p||c.p,c:+cu.c||c.c,f:+cu.f||c.f,custom:true}:c;}
+function targets(){const c=calcPlan();const {custom:cu,anchor70}=FD().plan;if(!cu&&anchor70)return adaptive70(c,anchor70);return cu?{...c,kcal:+cu.kcal||c.kcal,p:+cu.p||c.p,c:+cu.c||c.c,f:+cu.f||c.f,custom:true}:c;}
 const dayEntries=k=>FD().entries.filter(e=>e.date===k);
 function totals(list){const t={kcal:0,p:0,c:0,f:0,fib:0,sug:0,salt:0};list.forEach(e=>{for(const k in t)t[k]+=+e[k]||0;});return t;}
 const n1=v=>Math.round(v*10)/10;
@@ -4292,7 +4388,7 @@ function vDiary(){
   return `<div class="stack pair69"><div class="duo69">
    <div class="row between"><button class="icon-btn" data-a="foodDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="foodDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>
 
-   ${feastRings(t,T,w)}${list.some(e=>e.partial)?'<small class="muted">Some items have no published macros. Daily macro totals are partial.</small>':""}
+   ${feastRings(t,T,w)}${T.adaptive?'<div class="row between small muted"><span>Steps · '+(+recDay(k)?.steps>0?(+recDay(k).steps).toLocaleString("en-GB"):"—")+' / '+RECD().cardio.steps.toLocaleString("en-GB")+'</span><span>Activity included</span></div>':""}${list.some(e=>e.partial)?'<small class="muted">Some items have no published macros. Daily macro totals are partial.</small>':""}
 <div class="fast62"><button class="btn" data-a="addFood">＋ Add food</button><button class="btn ghost" data-a="scanOpen">${ic("scan",17)} Scan</button><button class="btn ghost" data-a="quick62">Quick add</button></div>
 ${recent62(k)}</div>
 <div class="rail41"><h3>Meals</h3><button class="mealToggle67" data-a="goals67" aria-pressed="${!!U.goals67}">${U.goals67?"Hide targets":"Targets"}</button>${bt17("banquet","Meal planner")}</div>
@@ -4308,12 +4404,14 @@ ${fold62("kitchen","Food tools","Kitchen, eating out, drinks & budget",`   <div 
 function vNutritionPlan(){
   const f=FD();const pl=f.plan;const c=calcPlan();const T=targets();
   return `<div class="stack">
-   ${button60("food","Coach · 14-day nutrition review")}
+   <div class="card c60"><h3>${T.custom?"Fixed":T.review70?"Check":T.adaptive?"Adaptive":"Calculated"} targets</h3>
+ <p>${T.review70?"Review your plan. Using calculated values until updated.":T.custom?"Manual values stay fixed.":T.adaptive?"Follows your average weight. Editing individual macros switches to fixed targets.":"Uses your weight, height, age, profile and training level."}</p>
+ ${button60("setup70","Set adaptive targets","",true)}${button60("food","14-day nutrition review")}</div>
    <div class="card"><label class="l">Goal</label><div class="seg">${GOALS.map(g=>`<button class="${pl.goal===g.id?"on":""}" data-a="planGoal" data-g="${g.id}">${g.name}</button>`).join("")}</div><div class="small muted" style="margin-top:8px">${esc(c.goal.why)}</div>
     <div class="grid3" style="margin-top:12px"><div><label class="l">Weight</label><input class="f num" disabled value="${n1(c.kg)} kg" style="background:var(--surface2);opacity:1"></div><div><label class="l">Height cm</label><input class="f" inputmode="numeric" value="${S.height}" data-in="cfg" data-k="height"></div><div><label class="l">Age</label><input class="f" inputmode="numeric" value="${PROF().age}" data-in="planAge"></div></div>
     <label class="l" style="margin-top:12px">Training</label><div class="seg">${ACTS.map(a=>`<button class="${pl.act===a.v?"on":""}" data-a="planAct" data-v="${a.v}">${a.l.split(" ")[0]}</button>`).join("")}</div>
-    <div class="small muted" style="margin-top:8px">Weight comes from your latest Body entry. Maintenance ≈ ${c.tdee} kcal.</div></div>
-   <div class="card"><div class="row between"><label class="l" style="margin:0">Daily targets</label>${T.custom?`<button class="btn sm ghost" data-a="planReset">Use calculated</button>`:`<span class="small muted">Calculated · tap to adjust</span>`}</div>
+    <div class="small muted" style="margin-top:8px">${weight70().mean?"7-day average · "+weight70().count+" weigh-in days":weight70().latest?"Last weigh-in · "+weight70().latest.date:"No weight recorded · using 84 kg placeholder"}. Formula maintenance ≈ ${c.tdee} kcal.</div></div>
+   <div class="card"><div class="row between"><label class="l" style="margin:0">Daily targets</label>${T.custom||pl.anchor70?`<button class="btn sm ghost" data-a="planReset">Use calculated</button>`:`<span class="small muted">Calculated · tap to adjust</span>`}</div>
     <div class="edrow" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px">${[["kcal","Calories"],["p","Protein g"],["c","Carbs g"],["f","Fat g"]].map(([k,l])=>`<div><label class="l">${l}</label><input class="f num" inputmode="numeric" value="${T[k]}" data-in="planCustom" data-k="${k}"></div>`).join("")}</div>
     <div class="row wrapx small muted" style="gap:4px 14px;margin-top:10px"><span>Fibre 30 g</span><span>Water ${(c.water/1000).toFixed(1)} L</span><span>Salt under 6 g</span><span>Protein ${n1(T.p/c.kg)} g/kg</span></div></div>
    <div class="card"><div class="row between"><label class="l" style="margin:0">Your day · 12:00–20:00</label><span class="small muted">16:8 fast</span></div>
@@ -5778,9 +5876,9 @@ function foodAction(a,d){
    case "repeatMeal":{const k=U.foodDate||todayKey();const y=shiftDay(k,-1);const prev=f.entries.filter(e=>e.date===y&&e.meal===d.m);if(!prev.length){toast("Nothing logged for that meal yesterday");return true;}
      if(!dayEntries(k).some(e=>e.meal===d.m))copy62(prev,k);return true;}
    case "water":{const k=U.foodDate||todayKey();f.water[k]=Math.max(0,(f.water[k]||0)+ +d.v);save();render();return true;}
-   case "planGoal":f.plan.goal=d.g;f.plan.custom=null;save();render();return true;
-   case "planAct":f.plan.act=+d.v;f.plan.custom=null;save();render();return true;
-   case "planReset":f.plan.custom=null;save();render();return true;
+   case "planGoal":f.plan.goal=d.g;f.plan.custom=null;delete f.plan.anchor70;save();render();return true;
+   case "planAct":f.plan.act=+d.v;f.plan.custom=null;delete f.plan.anchor70;save();render();return true;
+   case "planReset":f.plan.custom=null;delete f.plan.anchor70;save();render();return true;
    case "microTick":{const k=todayKey();f.micros[k]=f.micros[k]||{};f.micros[k][d.id]=!f.micros[k][d.id];save();render();return true;}
    case "microInfo":{const m=MICROS.find(x=>x.id===d.id);openModal(`<h2>${esc(m.n)}</h2><div class="pill acc" style="margin-top:8px">${esc(microT(m))} a day</div><p style="margin:14px 0 6px">${esc(m.why)}</p><div class="tiny muted" style="margin-top:12px">Good sources</div><div style="margin-top:4px;font-weight:600">${esc(m.src)}</div><button class="btn block" style="margin-top:18px" data-a="modalClose">Got it</button>`);return true;}
    case "suppTick":{const k=todayKey();f.suppLog[k]=f.suppLog[k]||{};f.suppLog[k][d.id]=!f.suppLog[k][d.id];vib(12);save();render();return true;}
@@ -5812,7 +5910,7 @@ function foodInput(k,el){
   if(k==="porQty"){const v=Number(el.value.replace(",","."));if(Number.isFinite(v)&&v>0&&U.portion){U.portion.qty=v;document.querySelectorAll('[data-a="pour"]').forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.size===portionCalc().g)));const b=$("#porTot");if(b)b.innerHTML=porTiles(portionCalc());}return true;}
   if(k==="mineQ"){U.feastLimit=30;updateFeast();return true;}
   if(k==="planAge"){const v=parseInt(el.value);if(v>12&&v<100){PROF().age=v;f.plan.age=v;f.plan.custom=null;save();}return true;}
-  if(k==="planCustom"){const v=parseFloat(el.value);if(v>0){const T=targets();f.plan.custom=f.plan.custom||{kcal:T.kcal,p:T.p,c:T.c,f:T.f};f.plan.custom[el.dataset.k]=v;save();}return true;}
+  if(k==="planCustom"){const v=parseFloat(el.value);if(v>0){const T=targets();delete f.plan.anchor70;f.plan.custom=f.plan.custom||{kcal:T.kcal,p:T.p,c:T.c,f:T.f};f.plan.custom[el.dataset.k]=v;save();}return true;}
   return false;
 }
 
@@ -7560,6 +7658,7 @@ function normProg(o){
 }
 document.addEventListener("submit",ev=>{
   if(ev.target.id==="hero14")return;ev.preventDefault();const f=ev.target;const t=f.dataset.form;const fd=Object.fromEntries(new FormData(f).entries());const p=P();
+  if(t==="aim70")return save70(fd,f);
   if(foodSubmit(t,fd,f))return;
   if(recSubmit(t,fd))return;
   if(moreSubmit(t,fd))return;
@@ -8082,7 +8181,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.3.6</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.4.0</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -8184,15 +8283,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=69;
+const build20=70;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.3.6</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.4.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.4.0 · Adaptive nutrition","Set your starting macros in Nutrition → Plan. Track estimated body composition in Progress. Review calories every 14 days.")}
  ${box17("v1.3.6 · Workout history","Finished workouts show their saved duration. Reviewing one leaves your current workout running.")}
  ${box17("v1.3.5 · Patch","Slightly larger TIER ONE patch on Home and in page headers.")}
  ${box17("v1.3.4 · Display","Richer portraits and brighter controls. Wider windows place the workout beside your operator and show more of your plan at once.")}
@@ -8227,7 +8327,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.3.6 is current")
+ }else if(manual)toast("TIER ONE v1.4.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
