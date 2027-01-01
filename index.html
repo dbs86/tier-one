@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>TIER ONE</title>
 
-<meta name="application-version" content="TIER ONE · 1.4.0">
+<meta name="application-version" content="TIER ONE · 1.4.1">
 
 
 
@@ -4102,7 +4102,7 @@ function vSettings(){
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="dlBackup">Export file</button><label class="btn sm ghost" style="cursor:pointer">Import file<input type="file" accept=".json,application/json" data-file="backup" style="display:none"></label><button class="btn sm ghost" data-a="copyBackup">Copy</button><button class="btn sm ghost" data-a="importOpen">Paste</button></div>
      ${hasOld()?`<button class="btn sm line" style="margin-top:10px" data-a="oldImport">${S.oldImported?"Re-import":"Import"} from old app</button>`:""}
      <div class="small muted" style="margin-top:8px">Old app backup files (.json) import here too.</div></div>
-   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.4.0</small>
+   <div class="card"><button class="btn sm line" data-a="resetAll">Reset all data</button></div>`)}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<div class="grid2 x17">${btn20("changes","Release notes")}${btn20("preview","Replay opening")}</div><small class="muted" style="text-align:center">TIER ONE · v1.4.1</small>
 
 
 
@@ -5540,11 +5540,61 @@ function feastText(x){
  return t+more
 }
 COMMON.forEach(x=>{x._n=normQ(x.name);x._s=feastText(x)});
+let worker71,expiry71,request71=0,sequence71=0;
+const pending71=new Map();
+function stop71(){
+ worker71?.terminate();worker71=null;
+ for(const resolve of pending71.values())resolve({});
+ pending71.clear()
+}
+function ask71(data){
+ try{
+  if(!worker71){
+   worker71=new Worker("./catalogue71.js");
+   worker71.onmessage=({data})=>{pending71.get(data.id)?.(data);pending71.delete(data.id)};
+   worker71.onerror=stop71
+  }
+  clearTimeout(expiry71);expiry71=setTimeout(stop71,120000);
+  const id=++request71;
+  return new Promise(resolve=>{
+   const timeout=setTimeout(()=>{pending71.delete(id);resolve({})},12000);
+   pending71.set(id,value=>{clearTimeout(timeout);resolve(value)});
+   worker71.postMessage({id,...data})
+  })
+ }catch{return Promise.resolve({})}
+}
+function ukItem71(k,row){
+ const [name,brand,kcal,p,c,f,fib,sug,salt,ml,g]=row;
+ const code=k.startsWith("000000")?k.slice(6):k.startsWith("0")?k.slice(1):k;
+ return {name,brand,code,ml:!!ml,per100:{kcal,p,c,f,fib,sug,salt},serving:g?{g,label:g+(ml?" ml":" g")}:null,source:"Open Food Facts UK"}
+}
+async function products71(q,limit=6,kind="all"){
+ const el=$("#products71");if(!el)return;
+ const seq=++sequence71;U.limit71=limit;
+ q=q.trim();
+ if(q.length<2){el.innerHTML="";return}
+ const code=retailCode(q);
+ if(limit===6)el.innerHTML='<div class="small muted" role="status">Checking UK products…</div>';
+ const out=await ask71({q,kind,limit,code:code?scanKey(code):null});
+ if(seq!==sequence71||!el.isConnected)return;
+ if(code){
+  const item=getLocal(code)||(out.row&&ukItem71(scanKey(code),out.row));
+  U.items71=item?[item]:[]
+ }else U.items71=(out.hits||[]).map(([k,v])=>ukItem71(k,v));
+ const left=(out.total||0)-limit;
+ const empty=$("#empty71");if(empty)empty.hidden=!!(code||U.items71.length);
+ if(!code&&out.count!==145102)el.title="UK catalogue incomplete. Reopen online to retry.";
+ el.innerHTML=U.items71.length?'<div class="tiny muted feastCaption">UK products</div><div class="list">'+U.items71.map((x,i)=>{
+  const g=x.serving?.g||100;
+  return '<div class="li"><button class="feastRow" data-a="product71" data-i="'+i+'"><strong>'+esc(x.name)+'</strong><small>'+esc([x.brand,g+(x.ml?" ml":" g")].filter(Boolean).join(" · "))+'</small></button><span class="small num" style="white-space:nowrap">'+Math.round(x.per100.kcal*g/100)+' kcal</span></div>'
+ }).join("")+'</div>'+(left>0?'<button class="btn ghost sm block" data-a="more71">More UK products · '+left+' left</button>':""):code?'<p class="small muted">No local match. Try Scan for an online lookup.</p>':"";
+}
+
 function feastBrowse(q=""){
- return `<div class="feastBrowse"><input class="f" type="search" autocomplete="off" value="${esc(q)}" data-in="mineQ" placeholder="Search by food, brand or drink" aria-label="Search foods and drinks">
+ return `<div class="feastBrowse"><input class="f" type="search" autocomplete="off" value="${esc(q)}" data-in="mineQ" placeholder="Food, brand or barcode" aria-label="Search foods and drinks">
  <div class="feastKinds">${[["all","All"],["food","Food"],["drink","Drinks"],["beer","Beer & cider"]].map(([k,v])=>`<button data-a="feastKind" data-k="${k}" aria-pressed="${k===(U.feastKind||"all")}">${v}</button>`).join("")}</div></div>
  <div id="feastRows">${feastResults(q)}</div><button class="btn sm ghost" style="margin-top:12px" data-a="newFood">+ Create a food</button>
- <div class="small muted" style="margin-top:14px">Includes UK CoFID 2021 estimates. Check branded values against your pack. <a href="./food-data.txt" target="_blank" rel="noopener">Sources</a></div>`
+ <div class="small muted" style="margin-top:14px">UK products from Open Food Facts · UK CoFID 2021 estimates. Check branded values against your pack. <a href="./food-data.txt" target="_blank" rel="noopener">Sources</a></div>`
 }
 function feastResults(q){
  const kind=U.feastKind||"all",terms=normQ(q).split(" ").filter(Boolean),has=!!terms.length;
@@ -5565,13 +5615,14 @@ function feastResults(q){
  const note=x.source&&x.source!=="Linked by you"?x.source:"";
  return `<div class="li"><button class="feastRow" data-a="${mine?"pickFood":"pickCommon"}" data-id="${esc(x.id)}"><strong>${esc(x.ml&&!has?drinkTitle(x):x.name)}</strong><small>${esc([x.brand||note,amt].filter(Boolean).join(" · "))}</small></button><span class="small num" style="white-space:nowrap">${Math.round(x.per100.kcal*size/100)} kcal</span>${mine?`<button class="del" data-a="delFood" data-id="${esc(x.id)}" aria-label="Forget">×</button>`:""}</div>`};
  return `${mine.length?`<div class="tiny muted feastCaption">Saved</div><div class="list">${mine.slice(0,limit).map(x=>row(x,true)).join("")}</div>`:""}
+ <div id="products71"></div>
  ${list.length&&mine.length<limit?`<div class="tiny muted feastCaption">${quick?"Quick picks":list.length.toLocaleString("en-GB")+" matches"}</div><div class="list">${list.slice(0,limit-mine.length).map(x=>row(x,false)).join("")}</div>`:""}
- ${!total?`<div class="empty small">No matches here. Try All or use Search for branded products.</div>`:""}
+ ${!total?`<div id="empty71" class="empty small">No matches. Try fewer words or use Search online.</div>`:""}
  ${total>limit?`<button class="btn ghost sm" style="margin-top:10px;width:100%" data-a="feastMore">Show more · ${total-limit} left</button>`:""}`
 }
 function updateFeast(){
  const input=$('[data-in="mineQ"]');if(!input)return;
- $("#feastRows").innerHTML=feastResults(input.value);
+ $("#feastRows").innerHTML=feastResults(input.value);products71(input.value,6,U.feastKind||"all");
  document.querySelectorAll('[data-a=feastKind]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===(U.feastKind||"all"))));
 }
 function feastSizes(fd,p){
@@ -5590,15 +5641,16 @@ const commonMatch=q=>{q=normQ(q);if(!q)return [];const words=q.split(" ");const 
 const commonRow=x=>`<div class="li"><button style="text-align:left;flex:1;min-width:0" data-a="pickCommon" data-id="${x.id}"><div class="ell" style="font-weight:600">${esc(x.name)}</div><div class="small muted ell">${x.serving?`${esc(x.serving.label)} · ${Math.round(x.per100.kcal*x.serving.g/100)} kcal`:`${Math.round(x.per100.kcal)} kcal /100${x.ml?"ml":"g"}`}</div></button></div>`;
 
 function addSheet(meal,tab="mine",q=""){
+  if(tab!=="quick")ask71({q:"",kind:"all",limit:0});
   U.addMeal=meal||U.addMeal||defaultMeal();const f=FD();
   const mine=f.foods.slice().sort((a,b)=>(b.last||0)-(a.last||0)).filter(x=>!q||(x.name+" "+(x.brand||"")).toLowerCase().includes(q.toLowerCase()));
   const tabs=`<div class="seg" style="margin-top:12px">${[["mine","My foods"],["search","Search"],["quick","Quick add"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-a="addTab" data-t="${k}">${l}</button>`).join("")}</div>`;
   const mealSel=`<div class="seg meal61" style="margin-top:10px">${MEALS.map(m=>`<button class="${U.addMeal===m.id?"on":""}" data-a="addMeal" aria-pressed="${U.addMeal===m.id}" data-m="${m.id}" data-t="${tab}">${mShort(m)}</button>`).join("")}</div>`;
   let body="";
   if(tab==="mine")body=feastBrowse(q);
-  else if(tab==="search")body=`<form data-form="foodSearch" class="row" style="gap:8px;margin-top:12px"><input class="f" name="q" placeholder="e.g. Fage 0% yoghurt" value="${esc(q)}"><button class="btn sm" style="height:44px">Search</button></form><div id="searchRes" class="list" style="margin-top:6px"><div class="empty small">Searches the Open Food Facts database</div></div>`;
+  else if(tab==="search")body=`<form data-form="foodSearch" class="row" style="gap:8px;margin-top:12px"><input class="f" name="q" placeholder="e.g. Fage 0% yoghurt" value="${esc(q)}"><button class="btn sm" style="height:44px">Search</button></form><div id="products71"></div><div id="searchRes" class="list" style="margin-top:6px"><div class="empty small">Searches the Open Food Facts database</div></div>`;
   else body=`<form data-form="quick" class="stack" style="margin-top:12px"><input class="f" name="name" placeholder="Name (optional)"><div class="edrow" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><label class="l">kcal</label><input class="f" name="kcal" inputmode="numeric" required></div><div><label class="l">Protein</label><input class="f" name="p" inputmode="decimal"></div><div><label class="l">Carbs</label><input class="f" name="c" inputmode="decimal"></div><div><label class="l">Fat</label><input class="f" name="f" inputmode="decimal"></div></div><button class="btn block">Add</button></form>`;
-  openModal(`<div class="row between"><h2>Add food</h2><button class="del" data-a="modalClose" aria-label="Close">×</button></div>${mealSel}${tabs}${body}`);
+  openModal(`<div class="row between"><h2>Add food</h2><button class="del" data-a="modalClose" aria-label="Close">×</button></div>${mealSel}${tabs}${body}`);if(q&&tab==="mine")products71(q,6,U.feastKind||"all");
 }
 function portionSheet(food,entry){
   const per=food.per100;const hasSv=food.serving&&food.serving.g>0;
@@ -5644,13 +5696,15 @@ function offMap(p){if(!p)return null;const n=p.nutriments||{};const g=k=>{const 
   const isMl=!/\d\s*(kg|g|grams?)\b/i.test(p.serving_size||"")&&/\b\d+(\.\d+)?\s*(ml|cl|l|litre|liter)s?\b/i.test((p.quantity||"")+" "+(p.serving_size||""));return {name,ml:isMl,brand:(p.brands||"").split(",")[0].trim(),code:p.code||"",per100:{kcal:+kcal,p:g("proteins"),c:g("carbohydrates"),f:g("fat"),fib:g("fiber"),sug:g("sugars"),salt:g("salt")},serving:sq>0?{g:sq,label:p.serving_size||sq+" g"}:null};}
 function offFetch(url,ms=9000){const ctl=typeof AbortController!=="undefined"?new AbortController():null;const t=setTimeout(()=>ctl&&ctl.abort(),ms);return fetch(url,ctl?{signal:ctl.signal}:{}).finally(()=>clearTimeout(t));}
 
-async function offSearch(q){const box=$("#searchRes");if(!box)return;box.innerHTML=`<div class="empty small">Searching…</div>`;
+async function offSearch(q){const box=$("#searchRes");if(!box)return;products71(q);
+ box.dataset.query=q;if(navigator.onLine===false||retailCode(q)){box.innerHTML=commonMatch(q).slice(0,30).map(commonRow).join("");return}
+ box.innerHTML=`<div class="empty small">Searching online…</div>`;
   try{const qs=`/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=30&sort_by=unique_scans_n&fields=${OFF_FIELDS}`;
     let prods=[];try{const r=await offFetch(`https://uk.openfoodfacts.org${qs}`,12000);const d=await r.json();prods=d.products||[];}catch(e){}
     if(prods.length<8){try{const r=await offFetch(`${OFF}${qs}`,12000);const d=await r.json();const seen=new Set(prods.map(x=>x.code));prods=prods.concat((d.products||[]).filter(x=>!seen.has(x.code)));}catch(e){if(!prods.length)throw e;}}
-    const res=prods.map(offMap).filter(Boolean).slice(0,40);U.searchRes=res;
-    if(!$("#searchRes"))return;const cmq=commonMatch(q);$("#searchRes").innerHTML=(cmq.length?`<div class="tiny muted" style="margin-top:6px">Common</div>${cmq.slice(0,30).map(commonRow).join("")}${res.length?`<div class="tiny muted" style="margin-top:12px">Products</div>`:""}`:"")+(res.length?res.map((x,i)=>`<div class="li"><button style="text-align:left;flex:1;min-width:0" data-a="pickSearch" data-i="${i}"><div class="ell" style="font-weight:600">${esc(x.name)}</div><div class="small muted ell">${x.brand?esc(x.brand)+" · ":""}${Math.round((x.per100||{}).kcal||0)} kcal /100g · P ${n1(x.per100.p)}</div></button></div>`).join(""):(cmq.length?"":`<div class="empty small">Nothing found. Try fewer words, or create the food.</div>`));}
-  catch(e){const b=$("#searchRes");const cmq=commonMatch(q);if(b)b.innerHTML=(cmq.length?cmq.slice(0,30).map(commonRow).join(""):"")+`<div class="empty small">Couldn't reach the food database${cmq.length?" for branded products":""}. Check your connection.</div>`;}
+    if(!box.isConnected||box.dataset.query!==q)return;const res=prods.map(offMap).filter(Boolean).slice(0,40);U.searchRes=res;
+    if(!$("#searchRes"))return;const cmq=commonMatch(q);$("#searchRes").innerHTML=(cmq.length?`<div class="tiny muted" style="margin-top:6px">Common</div>${cmq.slice(0,30).map(commonRow).join("")}${res.length?`<div class="tiny muted" style="margin-top:12px">Products</div>`:""}`:"")+(res.length?res.map((x,i)=>`<div class="li"><button style="text-align:left;flex:1;min-width:0" data-a="pickSearch" data-i="${i}"><div class="ell" style="font-weight:600">${esc(x.name)}</div><div class="small muted ell">${x.brand?esc(x.brand)+" · ":""}${Math.round((x.per100||{}).kcal||0)} kcal /100g · P ${n1(x.per100.p)}</div></button></div>`).join(""):(cmq.length?"":`<div class="empty small">No additional online results.</div>`));}
+  catch(e){if(!box.isConnected||box.dataset.query!==q)return;const b=$("#searchRes");const cmq=commonMatch(q);if(b)b.innerHTML=(cmq.length?cmq.slice(0,30).map(commonRow).join(""):"")+`<div class="empty small">Couldn't reach the food database${cmq.length?" for branded products":""}. Check your connection.</div>`;}
 }
 
 /* ---- barcode scanner ---- */
@@ -5749,6 +5803,9 @@ async function lookupCode(raw){
  if(!ukIndex)await Promise.race([ukReady,new Promise(r=>setTimeout(r,160))]);
  if(token!==scanToken||panel!==U.modal)return;
  hit=getLocal(code);if(hit){scanSaved(hit);portionSheet(hit);return}
+ const found71=await ask71({code:scanKey(code)});
+ if(token!==scanToken||panel!==U.modal)return;
+ if(found71.row){const product=ukItem71(scanKey(code),found71.row);product.code=code;scanSaved(product);portionSheet(product);return}
  if(navigator.onLine===false){noScan(code,true);return}
  const ctl=scanCtl=new AbortController(),item=await queryProduct(code,ctl.signal);
  ctl.abort();if(token!==scanToken||panel!==U.modal)return;
@@ -5796,13 +5853,14 @@ async function readFrame(src,canvas,index){
  return decodePixels(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height)
 }
 async function openScanner(){
+ ask71({q:"",kind:"all",limit:0});
  stopScan();const token=scanToken;
  openModal(`<div class="row between"><h2>Scan barcode</h2><button class="del" data-a="modalClose" aria-label="Close">×</button></div>
  <div class="scanbox"><video id="scanVid" playsinline muted autoplay></video><div class="scanframe"><i></i></div></div>
  <div class="small muted" role="status" id="scanStatus" style="text-align:center;margin:10px 0">Starting camera…</div>
  <div class="row" style="justify-content:center;gap:8px"><button class="btn ghost sm" hidden data-a="scanTorch" id="scanTorch">Light on</button><button class="btn ghost sm" hidden data-a="scanZoom" id="scanZoom">Zoom in</button></div>
  <form data-form="code" class="row" style="gap:8px;margin-top:10px"><input class="f num" name="code" inputmode="numeric" autocomplete="off" placeholder="Type barcode number" aria-label="Barcode number" required><button class="btn sm" style="height:44px">Look up</button></form>
- <div class="small muted" style="margin-top:12px">Saved foods · 380 offline UK products · <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (<a href="./food-data.txt" target="_blank" rel="noopener">ODbL</a>)</div>`);
+ <div class="small muted" style="margin-top:12px">Saved foods · 145,102 UK barcodes · <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (<a href="./food-data.txt" target="_blank" rel="noopener">ODbL</a>)</div>`);
  const vid=$("#scanVid"),active=()=>token===scanToken&&vid.isConnected;
  const fail=msg=>{if(active()){stopScan();vid.parentElement.hidden=true;setScanStatus(msg)}};
  const reader=loadReader();nativeReader();
@@ -5863,6 +5921,8 @@ function foodAction(a,d){
     }
     return true;
    case "pickFood":{const x=f.foods.find(z=>z.id===d.id);if(x)portionSheet(x);return true;}
+   case "product71":{const x=U.items71?.[+d.i];if(x)portionSheet(getLocal(x.code)||x);return true;}
+   case "more71":{const mine=$('[data-in="mineQ"]');products71(mine?.value||$('form[data-form=foodSearch] [name=q]')?.value||"",(U.limit71||6)+20,mine?U.feastKind||"all":"all");return true;}
    case "pickCommon":{const x=COMMON.find(z=>z.id===d.id);if(x)portionSheet(x);return true;}
    case "pickSearch":{const x=U.searchRes&&U.searchRes[+d.i];if(x)portionSheet(x);return true;}
    case "delFood":f.foods=f.foods.filter(z=>z.id!==d.id);save();updateFeast();return true;
@@ -8181,7 +8241,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.4.0</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">TIER ONE · v1.4.1</small>${[["silent54","Silent mode · mute app cues and haptics"],["click54","Button clicks"],["radio54","Rest complete · Radio chirp"],["promote54","Rank promotion",true],["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & achievements",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · Horn"],["anvil","Record · Strike"],["shield","Workout complete · Impact"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -8283,15 +8343,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="${operatorPhoto("reward-"+f+".webp")}" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Home",i)}</div>`:""}).join("");
  panel17("Monthly challenges",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Operator gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=70;
+const build20=71;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.4.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Updates",`<div class="hero17"><small>INSTALLED · TIER ONE v1.4.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("v1.4.1 · UK food search","Search 145,102 UK barcodes by product, brand or number. Available offline after the catalogue downloads. Check the label before logging.")}
  ${box17("v1.4.0 · Adaptive nutrition","Set your starting macros in Nutrition → Plan. Track estimated body composition in Progress. Review calories every 14 days.")}
  ${box17("v1.3.6 · Workout history","Finished workouts show their saved duration. Reviewing one leaves your current workout running.")}
  ${box17("v1.3.5 · Patch","Slightly larger TIER ONE patch on Home and in page headers.")}
@@ -8327,7 +8388,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("TIER ONE v1.4.0 is current")
+ }else if(manual)toast("TIER ONE v1.4.1 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){

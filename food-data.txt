@@ -28,3 +28,12 @@ Greggs nutrition guide https://a.storyblok.com/f/94904/x/7dd8489dab/nutritional-
 McDonald's UK burger nutrition via published product pages https://www.mcdonalds.com/gb/en-gb/menu/burgers.html
 Nando's UK https://www.nandos.co.uk/food/menu/ and Wetherspoon https://www.jdwetherspoon.com/wp-content/uploads/menus/currentmenus/MENU_480.pdf supply calories here. Additional sides, drinks and extras are separate. Check the venue's current menu.
 UK alcohol units use volume in ml × ABV percentage / 1000. Confirm strength from the label. https://www.cpft.nhs.uk/download/mm36-alcohol-detox-prescribing-guideline.pdf
+
+Expanded UK barcode catalogue, Open Food Facts contributors. Same ODbL and Database Contents License as above.
+Source https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz (28 December 2026 export).
+Filtered to UK products with valid barcodes, no listed data quality errors, energy and core macros, and basic nutrient consistency checks. Community data can be incomplete or stale. Check the label. Volume inferred from package or serving units.
+The adapted database consists of uk-foods.json plus these four gzip-compressed UTF-8 JSON arrays of [14-digit GTIN, values] pairs, using the same field order as above.
+./catalogue71-0.bin
+./catalogue71-1.bin
+./catalogue71-2.bin
+./catalogue71-3.bin
